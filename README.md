@@ -38,7 +38,8 @@ python3 -m http.server 5173
 | `assets/search.js` | 搜索升级：多关键词排序匹配、别称/容错、筛选排序、最近搜索、键盘与 / 、Ctrl/⌘+K 快捷键 |
 | `assets/seplan.js` | 肝它升级：「最省钱方案」目标 + 采购清单（全程最省积分路线），结果缓存在浏览器 |
 | `assets/se-worker.js` | 在后台线程里跑求解器，返回整理好的采购清单 |
-| `assets/se-route.js` | 求解器，从 Codex 采购计算器 `optimizer/v3/route.js` 原样复制（由 `tools/seplan.js` 更新） |
+| `assets/se-route.js` | 求解器，来自 Codex 采购计算器 `optimizer/v3/route.js`，在本仓库里加了按 PR 公式过锁（`exactTargets`），之后在这里维护，不再从 Codex 覆盖 |
+| `assets/se-prformula.js` | 车库 PR 公式（最终三围 → 车库 PR），从 Codex `optimizer/v4-prformula/prformula.js` 原样复制（由 `tools/seplan.js` 更新） |
 | `data/seplan/` | 采购清单数据：`index.json`（小程序车 → 赛事版本）+ `ev/<赛事>.json`（单个赛事求解数据，按需加载） |
 | `assets/shell.js` | 桌面外壳：左侧导航、顶栏、弹窗/提示/看图 |
 | `assets/theme.css` | 设计变量（颜色、圆角、深色模式）+ 外壳样式 |
@@ -49,7 +50,7 @@ python3 -m http.server 5173
 | `source/unpacked/` | 解包出来的原小程序 |
 | `source/wxml/` | 反编译出来的可读 WXML（仅供参考） |
 | `tools/build.js` | 构建脚本 |
-| `tools/seplan.js` | 生成 `data/seplan/`，并复制求解器到 `assets/se-route.js` |
+| `tools/seplan.js` | 生成 `data/seplan/`，并复制 PR 公式到 `assets/se-prformula.js` |
 | `tools/wxdec.py` | 解密 PC/Mac 微信缓存里的 `.wxapkg` |
 
 ## 在线访问
@@ -69,7 +70,7 @@ node --expose-internals tools/build.js
 
 （`--expose-internals` 用来调用 Node 自带的 JS 解析器，不需要额外安装。）
 
-采购清单数据来自 Codex 采购计算器项目（`/Users/williamlin/Documents/Codex/NFS mod/NFSNL-SE-PR-20261121`，只在这台 Mac 上）。那边更新了数据或求解器之后，先跑上面的构建，再运行：
+采购清单数据来自 Codex 采购计算器项目（`/Users/williamlin/Documents/Codex/NFS mod/NFSNL-SE-PR-20261121`，只在这台 Mac 上）。那边更新了数据或 PR 公式之后，先跑上面的构建，再运行：
 
 ```bash
 node tools/seplan.js

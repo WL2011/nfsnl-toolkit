@@ -34,7 +34,7 @@
       title="按过最后一道锁、商店采购最少所需的材料来记录" @click="__e($event, 'selectMode', { idx: 'cheap' }, 'view', '')">
       <span class="aim-name">最省钱方案</span>
       <span class="aim-desc" v-if="aimState == 'ok'">{{ aimPlan.tier[0] }}灰{{ aimPlan.tier[1] }}绿{{ aimPlan.tier[2] }}套件 · 商店采购 {{ aimPlan.shop.toLocaleString('zh-CN') }} 积分</span>
-      <span class="aim-desc" v-else-if="aimState == 'busy'"><span class="spinner sm"></span>正在计算全程最省路线…</span>
+      <span class="aim-desc" v-else-if="aimState == 'busy'"><span class="spinner sm"></span>正在计算最省方案…</span>
       <span class="aim-desc" v-else>该赛事暂时算不出，见下方采购清单</span>
     </button>
     <template v-for="(item, index) in __list(aims)" :key="item.id">
@@ -99,7 +99,7 @@
       <template v-else-if="plan?.ok">
         <div class="plan-head">
           <h3>{{ plan.scope == 'route' ? '开赛到' : '过' }}第 {{ plan.last.day }} 天第 {{ plan.last.race }} 场（{{ plan.last.wall }} PR）最少 <b>{{ (planMode == 'shop' ? plan.shop : plan.total).toLocaleString('zh-CN') }}</b> {{ planMode == 'shop' ? '采购积分' : '积分' }}</h3>
-          <span class="plan-badge" :class="{ warn: !plan.optimal }">{{ plan.optimal ? '已证明是这套标准下的最低' : plan.why }}</span>
+          <span class="plan-badge" :class="{ warn: !plan.optimal }">{{ plan.optimal ? '已证明是最低' : plan.why }}</span>
         </div>
         <div class="plan-kpis">
           <div><span>总支出</span><b>{{ plan.total.toLocaleString('zh-CN') }}</b></div>
@@ -110,16 +110,13 @@
         <p v-if="plan.scope != 'route'" class="note">只算这一道锁：它之前各关的必得材料都已扣除，不管前面的锁怎么过。<template v-if="plan.ref && (planMode == 'shop' ? plan.ref.shop : plan.ref.total) > (planMode == 'shop' ? plan.shop : plan.total)">如果每道锁都要过，最少 {{ (planMode == 'shop' ? plan.ref.shop : plan.ref.total).toLocaleString('zh-CN') }}，多出的部分是为了先过前面的锁、在奖励发下来之前提前买的。</template></p>
         <p v-else-if="plan.ref && (planMode == 'shop' ? plan.ref.shop : plan.ref.total) < (planMode == 'shop' ? plan.shop : plan.total)" class="note">
           只看这一道锁、不管前面的锁，最低是 {{ (planMode == 'shop' ? plan.ref.shop : plan.ref.total).toLocaleString('zh-CN') }}；多出的 {{ ((planMode == 'shop' ? plan.shop - plan.ref.shop : plan.total - plan.ref.total)).toLocaleString('zh-CN') }} 是为了先过前面的锁、在奖励发下来之前提前买的。</p>
-        <p v-if="plan.guided.length" class="plan-warn">{{ plan.guided.join('、') }}：数据里只有这一关的推荐三围，没有同车达到这道锁的参考，按推荐三围计算，不保证能过。</p>
-        <p v-if="plan.forced?.length" class="plan-warn">数据证明不了能过、按当时星级六件全部升满计算的锁（不保证过锁，升满后看车库 PR）：<template v-for="(t, n) in plan.forced" :key="n"><br>{{ t }}</template></p>
-        <p v-if="plan.maxed.length" class="plan-warn">{{ plan.maxed.join('、') }}：当时星级下六件全部升满才勉强够（估算），请升满后看车库 PR。</p>
 
         <div class="plan-sub">{{ plan.scope == 'route' ? '逐锁采购' : '这道锁要买' }} <span class="muted">{{ plan.scope == 'route' ? '每段只买刚好够过这道锁的' : '六件升到能过这道锁的最省状态' }}</span></div>
         <div class="plan-table">
           <table>
-            <thead><tr><th>设锁关卡</th><th>PR 锁</th><th>这一段要买</th><th class="r">本段采购</th><th class="r">累计{{ planMode == 'shop' ? '采购' : '总支出' }}</th><th>过锁依据</th></tr></thead>
+            <thead><tr><th>设锁关卡</th><th>PR 锁</th><th>这一段要买</th><th class="r">本段采购</th><th class="r">累计{{ planMode == 'shop' ? '采购' : '总支出' }}</th><th>升级后车库 PR</th></tr></thead>
             <tbody>
-              <tr v-for="(l, n) in plan.locks" :key="n" :class="{ warn: l.basis == 'guide' || l.basis == 'max' || l.basis == 'forced' }">
+              <tr v-for="(l, n) in plan.locks" :key="n">
                 <td class="nowrap">第 {{ l.day }} 天 · 第 {{ l.race }} 场</td>
                 <td><b>{{ l.wall }}</b> <span class="muted">{{ l.star }}★</span></td>
                 <td>{{ l.buys }}
@@ -127,7 +124,7 @@
                 </td>
                 <td class="r">{{ l.shop.toLocaleString('zh-CN') }}</td>
                 <td class="r">{{ l.cum.toLocaleString('zh-CN') }}</td>
-                <td class="basis">{{ l.basisText }}</td>
+                <td class="basis"><b>{{ l.pr }}</b> <span class="muted nowrap">{{ l.stats.join(' / ') }}</span></td>
               </tr>
             </tbody>
           </table>
@@ -154,7 +151,7 @@
           <p class="note">从赛事原厂件起，低于下列目标层的材料槽依次装满并重建；到目标层只装列出的槽位。</p>
           <div class="plan-parts"><div v-for="x in plan.final" :key="x.part"><b>{{ x.part }}</b><span>{{ x.desc }}</span></div></div>
         </details>
-        <p class="note">过锁标准来自同车 2 万多条关卡数据的拟合，不是游戏真正的 PR 公式，结果是估算。每次升级后看车库 PR，达到门槛就可以停。随机翻牌、付费刷新、额外蓝图不预支。</p>
+        <p class="note">过锁按游戏 9.6.0 的车库 PR 公式计算（最终三围算出 PR，已与 2 万多条关卡数据核对），表里的三围是极速 / 加速 / 氮气。三围由部件数据推算，升级后看一眼车库 PR，达到门槛就可以停。随机翻牌、付费刷新、额外蓝图不预支。</p>
       </template>
     </section>
   </template>

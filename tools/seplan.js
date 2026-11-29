@@ -2,11 +2,11 @@
  * 生成「最省钱方案 / 采购清单」用的数据（data/seplan/）。
  * 数据来自 Codex 采购计算器项目（只在这台 Mac 上）：
  *   optimizer/v2/data.json        赛事、部件配方、星级曲线、材料名
- *   optimizer/v3/refs/*.json      每张车卡的过锁参考点、PR 拟合系数、PR-时间表
- *   optimizer/v3/route.js         求解器（复制到 assets/se-route.js）
+ *   optimizer/v4-prformula/prformula.js  车库 PR 公式（复制到 assets/se-prformula.js）
  *   site/dist/index.html (#db)    赛事列表（车名、年份、版本、日期）
+ * 求解器 assets/se-route.js 来自 optimizer/v3/route.js，已在本仓库里加上按 PR 公式过锁（exactTargets），不再覆盖。
  * 输出：
- *   data/seplan/index.json        小程序车 ID → 可选赛事版本；材料名；PR-时间表
+ *   data/seplan/index.json        小程序车 ID → 可选赛事版本；材料名
  *   data/seplan/ev/<key>.json     单个赛事求解所需的全部数据（按需加载）
  * 运行：node tools/seplan.js   （需要先跑过 build.js，生成 generated/modules.js）
  */
@@ -24,13 +24,10 @@ const mpData = req('x.js')('data/data.js'), mpSes = req('x.js')('data/ses.js').s
 
 // ---- Codex data ----------------------------------------------------------------------------------
 const model = JSON.parse(fs.readFileSync(path.join(CODEX, 'optimizer/v2/data.json'), 'utf8'));
-const refs = JSON.parse(fs.readFileSync(path.join(CODEX, 'optimizer/v3/refs/saferefs.json'), 'utf8'));
-const prm = JSON.parse(fs.readFileSync(path.join(CODEX, 'optimizer/v3/refs/prm_slim.json'), 'utf8'));
-const prtime = JSON.parse(fs.readFileSync(path.join(CODEX, 'optimizer/v3/refs/prtime.json'), 'utf8'));
 const html = fs.readFileSync(path.join(CODEX, 'site/dist/index.html'), 'utf8');
 const blob = id => { const a = html.indexOf('<script id="' + id + '" type="application/json">'); const s = html.indexOf('>', a) + 1; return JSON.parse(html.slice(s, html.indexOf('</script>', s))); };
 const rows = blob('db').rows;
-fs.copyFileSync(path.join(CODEX, 'optimizer/v3/route.js'), path.join(ROOT, 'assets/se-route.js'));
+fs.copyFileSync(path.join(CODEX, 'optimizer/v4-prformula/prformula.js'), path.join(ROOT, 'assets/se-prformula.js'));
 
 // ---- match mini program cars to event rows -------------------------------------------------------
 const norm = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -48,17 +45,6 @@ function match(car) {
   if (!ms.length) ms = cands.filter(c => brandOk(c) && c.m && (c.m.startsWith(bare) || bare.startsWith(c.m)));
   if (ms.length > 1 && year) { const y = ms.filter(c => c.y === year); if (y.length) ms = y; }
   return ms.length === 1 ? ms[0].rs : null;
-}
-
-// A reference's PR label comes from that race's difficulty time, which can include a race-specific bonus
-// (e.g. Jaguar C-X75: identical stats labelled 764 and 794, one second apart). Stats never lower PR, so a label
-// higher than that of another reference with >= stats in every axis is not credible: use the lower one.
-function monotone(rs) {
-  return (rs || []).map(a => {
-    let pr = a[3];
-    for (const b of rs) if (b !== a && b[0] >= a[0] && b[1] >= a[1] && b[2] >= a[2] && b[3] < pr) pr = b[3];
-    return pr === a[3] ? a : [a[0], a[1], a[2], pr];
-  });
 }
 
 const safeName = k => k.replace(/[^A-Za-z0-9_.-]/g, '_');
@@ -79,14 +65,14 @@ for (const id of Object.keys(mpSes)) {
     const e = model.events[v.k], nodes = {}, curves = {};
     for (const start of e.stock || []) { let n = start; const seen = new Set(); while (n && !seen.has(n) && model.nodes[n]) { seen.add(n); nodes[n] = model.nodes[n]; n = model.nodes[n].next; } }
     for (const ck of [e.ck, ...e.gates.map(g => g.ck)]) if (ck && model.curves[ck]) curves[ck] = model.curves[ck];
-    const slim = { ...e, gates: e.gates.map(({ guide, guidePR, targets, ...g }) => ({ ...g, guide, guidePR, targets })) };
-    fs.writeFileSync(path.join(OUT, 'ev', v.f + '.json'), JSON.stringify({ k: v.k, event: slim, nodes, curves, refs: monotone(refs[e.cid]), prm: prm[e.cid] || null }));
+    const slim = { ...e, gates: e.gates.map(({ guide, guidePR, targets, ...g }) => g) }; // lock targets come from the PR formula
+    fs.writeFileSync(path.join(OUT, 'ev', v.f + '.json'), JSON.stringify({ k: v.k, event: slim, nodes, curves }));
   }
 }
 // version tag for cache-busting the per-event files and the worker scripts
 const crypto = require('crypto'), h = crypto.createHash('md5');
-for (const f of ['assets/se-route.js', 'assets/se-worker.js']) if (fs.existsSync(path.join(ROOT, f))) h.update(fs.readFileSync(path.join(ROOT, f)));
+for (const f of ['assets/se-route.js', 'assets/se-worker.js', 'assets/se-prformula.js']) if (fs.existsSync(path.join(ROOT, f))) h.update(fs.readFileSync(path.join(ROOT, f)));
 for (const f of fs.readdirSync(path.join(OUT, 'ev')).sort()) h.update(fs.readFileSync(path.join(OUT, 'ev', f)));
-fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ ver: h.digest('hex').slice(0, 8), cars, names: model.names, prtime }));
+fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify({ ver: h.digest('hex').slice(0, 8), cars, names: model.names }));
 const size = fs.readdirSync(path.join(OUT, 'ev')).reduce((s, f) => s + fs.statSync(path.join(OUT, 'ev', f)).size, 0);
 console.log('seplan:', Object.keys(cars).length, 'cars,', written.size, 'events,', (size / 1e6).toFixed(2), 'MB; unmatched:', unmatched.join(', ') || 'none');

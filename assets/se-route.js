@@ -6,6 +6,8 @@
  *  - part value = lo + (hi-lo)*min(1, sum of filled slot weights); axis stat = project(curve of that star, partA+partB);
  *  - a lock is passed when the three axis stats are each >= one safe reference point of the same car card whose PR
  *    (PRTimeCurve of the race's difficulty time) is >= the lock (stats never lower PR, so this is conservative);
+ *    with opts.pr (the exact garage PR formula, 2026-11-28, nfsnl-toolkit) the targets are instead the cheapest
+ *    reachable stat combinations whose exact PR reaches the lock (exactTargets) — no references, no estimate;
  *  - materials received before a lock are free; everything else is bought at the event shop price; material bought
  *    earlier is not refunded, so purchase of material m = max over locks of (needed by then - free by then);
  *  - cost('total') = shop purchases + fit fees + rebuild fees of the final state; cost('shop') = shop purchases only.
@@ -245,6 +247,38 @@ const SERoute = (() => {
     return best;
   }
 
+  /* ---------- exact PR targets for one lock ----------
+   * Per axis, the stat values worth considering at lock g are those of the cheapest pairs of part states (any other
+   * pair costs more for no more stat). For every speed value and acceleration value of these fronts, take the lowest
+   * nitro value of its front whose exact PR reaches the lock (PR never drops when a stat rises, so the lowest nitro
+   * only falls as acceleration rises: one sweep per speed value). With a single lock this set contains the optimum.
+   * cap > 0 thins the speed and acceleration fronts to about cap values (earlier locks of a full route). */
+  function exactTargets(C, axes, g, gt, pr, cap) {
+    const fronts = [0, 1, 2].map(j => {
+      const [ia, ib] = axes[j];
+      const cut = list => { const o = list.slice().sort((x, y) => x.cost[0] - y.cost[0]); let mx = -Infinity; return o.filter(c => c.prof[g] > mx + EPS && (mx = c.prof[g], true)); };
+      const A = cut(C[ia].list), B = cut(C[ib].list), pts = [];
+      for (const a of A) for (const b of B) pts.push([a.prof[g] + b.prof[g], a.cost[0] + b.cost[0]]);
+      pts.sort((x, y) => x[1] - y[1] || y[0] - x[0]);
+      const vals = []; let mx = -Infinity, last = -Infinity;
+      for (const [v] of pts) if (v > mx + EPS) { mx = v; const st = project(gt.cs[j], v); if (st > last + 1e-6) { vals.push(st); last = st; } }
+      return vals;
+    });
+    const thin = v => { if (!(cap < v.length)) return v; const o = []; for (let i = 0; i < cap; i++) o.push(v[Math.round(i * (v.length - 1) / (cap - 1))]); return [...new Set(o)]; };
+    const [S, A, N] = [thin(fronts[0]), thin(fronts[1]), fronts[2]], out = [], top = N.length - 1;
+    if (top < 0) return out;
+    for (const s of S) {
+      let k = top;
+      for (const a of A) {
+        if (k === top && pr([s, a, N[top]]) < gt.wall) continue;
+        while (k > 0 && pr([s, a, N[k - 1]]) >= gt.wall) k--;
+        out.push([s, a, N[k], pr([s, a, N[k]]), 'exact']);
+        if (k === 0) break; // higher acceleration needs no more nitro and only costs more
+      }
+    }
+    return pareto(out);
+  }
+
   /* ---------- whole route ---------- */
   function solve(data, k, last, extra = {}, mode = 'total', opts = {}) {
     const base = data.events[k];
@@ -257,13 +291,17 @@ const SERoute = (() => {
     const L = base.stock.map(id => chain(data.nodes, id, base.currency));
     if (L.some(l => !l.length)) return { error: '部件配方数据不完整。' };
     const gatesN = gatesAll.length;
+    // opts.pr: exact garage PR of final stats [speed, acceleration, nitro] (integer, never lower when a stat rises).
+    // With it a lock's targets are built from the stats the car can really reach (see exactTargets), not references.
+    const exact = typeof opts.pr === 'function';
     for (const [gi, g] of gatesAll.entries()) {
       g.cs = data.curves[g.ck];
       if (!g.cs || !g.star) return { error: '第 ' + g.day + ' 天第 ' + g.race + ' 场的车辆星级曲线不完整。' };
+      if (exact) continue;
       g.targets = opts.codexTargets ? (g.targets.length ? g.targets : (g.guide ? [[...g.guide, g.guidePR, 'guide']] : [])) : lockTargets(data, base.cid, g, { ...opts, ...(gi < gatesN - (opts.fineLast ?? 3) ? { tradeSteps: opts.coarseSteps ?? 7, tradeRefs: opts.coarseRefs ?? 6 } : {}), top: g.cs ? topStats(L, g.cs, g.star) : null });
       if (!g.targets.length) return { error: '第 ' + g.day + ' 天第 ' + g.race + ' 场（' + g.wall + ' PR）找不到同车达到这道锁的关卡参考三围，无法估算。', gate: g };
     }
-    if (opts.debugTargets) return { targets: gatesAll.map(g => g.targets) };
+    if (opts.debugTargets && !exact) return { targets: gatesAll.map(g => g.targets) };
     const G = gatesAll.length, prices = base.prices;
     const axisOf = L.map(l => AX.indexOf(l[0].attr));
     const axes = AX.map((_, j) => axisOf.map((a, i) => a === j ? i : -1).filter(i => i >= 0));
@@ -271,6 +309,15 @@ const SERoute = (() => {
     const owner = {}; L.forEach((l, i) => l.forEach(lv => lv.slots.forEach(s => { (owner[s.m] = owner[s.m] || new Set()).add(i); })));
     const shared = Object.entries(owner).filter(([, s]) => s.size > 1).map(([m]) => m);
     const C = L.map(l => partCandidates(l, gatesAll, prices, extra, mode, opts.limit || 4000));
+    if (exact) {
+      for (const [g, gt] of gatesAll.entries()) {
+        const top = topStats(L, gt.cs, gt.star), topPR = opts.pr(top);
+        if (topPR < gt.wall) return { error: '第 ' + gt.day + ' 天第 ' + gt.race + ' 场（' + gt.wall + ' PR）：当时 ' + gt.star + '★ 六件全部升满也只有 ' + topPR + ' PR，过不了这道锁。', gate: gt, top, topPR };
+        gt.targets = exactTargets(C, axes, g, gt, opts.pr, g < gatesN - 1 ? opts.frontCap ?? 40 : Infinity);
+        if (!gt.targets.length) return { error: '第 ' + gt.day + ' 天第 ' + gt.race + ' 场（' + gt.wall + ' PR）：在现有积分货架、锁前奖励与星级下凑不出能过这道锁的升级（全部升满 ' + topPR + ' PR，但有材料买不到）。', gate: gt, top, topPR };
+      }
+      if (opts.debugTargets) return { targets: gatesAll.map(g => g.targets) };
+    }
     // branch and bound over "which reference point per lock": a lock not yet assigned contributes, per axis, its
     // least demanding reference (a valid relaxation because the real choice uses one point for all three axes)
     const thrOf = (g, t, j) => need(gatesAll[g].cs[j], t[j]);
@@ -321,7 +368,7 @@ const SERoute = (() => {
     let bestAll = null, nodes = 0;
     const started = Date.now(), limit = opts.timeLimit ?? 8000; let timedOut = false;
     let upper = Infinity, coarse = null;
-    if (!opts._coarse && !opts.samplesOnly && !opts.codexTargets) {
+    if (!exact && !opts._coarse && !opts.samplesOnly && !opts.codexTargets) {
       const q = solve(data, k, last, extra, mode, { ...opts, _coarse: true, fineLast: 0, coarseSteps: 7, coarseRefs: 6 });
       if (!q.error && q.optimum) { upper = q.optimum[0]; coarse = q; }
     }
@@ -361,7 +408,7 @@ const SERoute = (() => {
     // the coarse plan also passes every lock under the fine references; use it when the fine search found nothing better
     if (coarse && (!bestAll || bestAll.cost[0] > upper + EPS)) return { ...coarse, optimal: coarse.optimal && !searchCut, searchCut };
     if (!bestAll) return { error: '在现有积分货架、锁前奖励与星级下，找不到能过每道锁的六件升级路线；这不代表实际过不去。' };
-    return report(base, gatesAll, L, bestAll, extra, mode, { shared, truncated: C.some(x => x.truncated) || searchCut });
+    return report(base, gatesAll, L, bestAll, extra, mode, { shared, truncated: C.some(x => x.truncated) || searchCut, approx: exact && G > 1 });
   }
 
   /* ---------- turn the chosen routes into a purchase plan ---------- */
@@ -415,7 +462,7 @@ const SERoute = (() => {
     last.forEach((s, i) => { const l = L[i][s.lv]; let f = l.fit; for (const x of l.slots) if (s.mask & (1 << x.i)) f += x.fee; fit += f; rebuild += l.rebuild; });
     const res = { items, shop: end.paid, fit, rebuild, total: end.paid + fit + rebuild, history, stats: end.stats, target: end.target,
       final: last.map((s, i) => ({ id: L[i][s.lv].id, mask: s.mask })),
-      optimal: !flags.shared.length && !flags.truncated, shared: flags.shared, truncated: flags.truncated, mode, optimum: sol.cost };
+      optimal: !flags.shared.length && !flags.truncated && !flags.approx, shared: flags.shared, truncated: flags.truncated, approx: !!flags.approx, mode, optimum: sol.cost };
     // self-check: re-timing must not beat the optimum (that would mean the search missed a cheaper route)
     const got = mode === 'shop' ? res.shop : res.total;
     if (got < sol.cost[0] - 1e-6 && res.optimal) res.selfcheck = 'lazy plan beat the search: ' + got + ' < ' + sol.cost[0];
@@ -423,7 +470,7 @@ const SERoute = (() => {
   }
 
   /* exposed for the independent MILP check */
-  const _internal = { chain, order, finals, stateOf, pareto, need, lockTargets, topStats, best, modelPR };
+  const _internal = { chain, order, finals, stateOf, pareto, need, lockTargets, exactTargets, topStats, best, modelPR };
   return { solve, project, need, _internal };
 })();
 if (typeof module !== 'undefined' && module.exports) module.exports = SERoute;
