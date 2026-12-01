@@ -515,8 +515,11 @@ fs.writeFileSync(path.join(GEN, 'legacy.css'), cssOut);
 
 /* ============================== data overrides ============================== */
 // data/overrides.json: cars and UGR weeks from the Reddit patch notes, for before the mini program updates.
-// Code is appended inside the data/data.js and data/under.js modules. It skips a car whose name the mini
-// program already has, and a UGR week whose date it already has, so a mini program update takes over.
+// Code is appended inside the data/data.js and data/under.js modules. It skips a car when a mini program car
+// name contains its name (e.g. a later "… (2026)"), and a UGR week whose date the mini program already has,
+// so a mini program update takes over.
+// It also turns every multi-choice UGR slot (an array of car ids) into its first car: the site no longer
+// expands those slots.
 const OVR_FILE = path.join(ROOT, 'data', 'overrides.json');
 const ovr = fs.existsSync(OVR_FILE) ? JSON.parse(fs.readFileSync(OVR_FILE, 'utf8')) : {};
 const noMeta = o => JSON.stringify(o || [], (k, v) => (k.startsWith('_') ? undefined : v));
@@ -524,15 +527,16 @@ const OVR_KEY = 'var key=function(s){return String(s).toUpperCase().replace(/[^A
 const DATA_INJECT = {
   'data/data.js': `;(function(cars,extra){${OVR_KEY}var names=Object.keys(cars).map(function(k){return key(cars[k].Name)});`
     + `var id=Math.max.apply(null,Object.keys(cars).map(Number));`
-    + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0||n.indexOf(m)>=0}))cars[++id]=c})`
+    + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0}))cars[++id]=c})`
     + `})(module.exports.cars,${noMeta(ovr.cars)});`,
-  'data/under.js': `;(function(ug,extra){if(!extra.length)return;${OVR_KEY}var cars=require("./data.js").cars;`
-    + `var find=function(s){var n=key(s),hit;for(var k in cars){var m=key(cars[k].Name);if(m===n)return+k;if(hit===undefined&&(m.indexOf(n)>=0||n.indexOf(m)>=0))hit=+k}return hit};`
+  'data/under.js': `;(function(ex,extra){${OVR_KEY}var cars=require("./data.js").cars;`
+    + `var find=function(s){var n=key(s),hit;for(var k in cars){var m=key(cars[k].Name);if(m===n)return+k;if(hit===undefined&&m.indexOf(n)>=0)hit=+k}return hit};`
     + `var res=function(v){return Array.isArray(v)?v.map(res):typeof v==="string"?find(v):v};`
-    + `var have={};ug.forEach(function(w){have[w.Date]=1});`
+    + `var ug=ex.underground,have={};ug.forEach(function(w){have[w.Date]=1});`
     + `extra.forEach(function(w){if(!have[w.Date])ug.push(Object.assign({},w,{cars:res(w.cars)}))});`
-    + `ug.sort(function(a,b){return a.Date<b.Date?-1:a.Date>b.Date?1:0})`
-    + `})(module.exports.underground,${noMeta(ovr.underground)});`,
+    + `ug.sort(function(a,b){return a.Date<b.Date?-1:a.Date>b.Date?1:0});`
+    + `[ex.underground,ex.underground2].forEach(function(l){(l||[]).forEach(function(w){w.cars=w.cars.map(function(r){return r.map(function(c){return Array.isArray(c)?c[0]:c})})})})`
+    + `})(module.exports,${noMeta(ovr.underground)});`,
 };
 
 /* ============================== JS modules ============================== */

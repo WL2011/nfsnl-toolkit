@@ -1,6 +1,6 @@
 <!--
   地下 (pages/underground/underground) — desktop layout.
-  Original handlers: bigswitchTab, carselected (click: highlight a car across weeks / expand a multi-choice slot),
+  Original handlers: bigswitchTab, carselected (click: highlight a car across weeks),
   carNavi (right click → car page), ScrollIntoView, ToggleIndex, ToggleAscending, FoldTeam, Copy, ToggleMission, EndRace.
 -->
 <div class="v-page v-under" v-scrolltop="currentNavName">
@@ -37,31 +37,21 @@
         <div class="wk-cars">
           <template v-for="(row, rank) in __list(weekitem.cars)" :key="rank">
             <template v-for="(carid, j) in __list(row)" :key="j">
-              <div class="wk-cell" :class="['rk' + rank, { sel: carid == carselected, same: weekitem.IsSameCar?.[rank]?.[j], multi: carid?.length > 0 }]"
+              <div class="wk-cell" :class="['rk' + rank, { sel: carid == carselected, same: weekitem.IsSameCar?.[rank]?.[j] }]"
                 @click="__e($event, 'carselected', { idx: carid, idy: weekitem.Date }, 'view', '')"
                 @contextmenu.prevent="__e($event, 'carNavi', { idx: carid, idy: weekitem.Date }, 'view', '')">
-                <template v-if="carid?.length > 0">
-                  <span class="wk-name"><span class="multi-ico" title="该位置有多种选择，点击展开">⇄</span>{{ cars?.[carid[0]]?.ShortName }}</span>
-                  <div v-if="CarList?.[weekitem.Date]" class="wk-alts">
-                    <template v-for="(alt, k) in __list(carid)" :key="k">
-                      <button v-if="k > 0" type="button" class="car-link" @click.stop="__e($event, 'carNavi', { idx: alt }, 'view', '')">{{ cars?.[alt]?.ShortName }}</button>
-                    </template>
-                  </div>
-                </template>
-                <template v-else>
-                  <span v-if="weekitem.IsNew?.[rank]?.[j]" class="new-dot" title="新车"></span>
-                  <span class="wk-name" :class="{ full: currentNavName == 0 && MyGarage?.[carid]?.isFull }">{{ cars?.[carid]?.ShortName }}</span>
-                  <span class="wk-badges">
-                    <img v-if="weekitem.HasRR?.[rank]?.[j]" src="img/icon20_rr.png" title="当周有重跑活动" alt="">
-                    <img v-if="currentNavName == 0 && weekitem.IsVault?.[rank]?.[j]" src="img/vault.png" title="在赛事库中" alt="">
-                    <img v-if="weekitem.HasPC?.[rank]?.[j]" src="img/icon20_premiumcrate.png" title="码头金箱子里能开到" alt="">
-                    <img v-if="currentNavName == 0 && MyGarage?.[carid]?.isFull" src="img/crown.png" title="车库中该车全满" alt="">
-                  </span>
-                  <div v-if="currentNavName == 0 && MyGarage?.[carid] && !MyGarage?.[carid]?.isFull" class="wk-garage">
-                    <span class="wk-stars">{{ MyGarage[carid].starstring }}</span>
-                    <span class="wk-parts"><img v-for="(p, k) in __list(MyGarage[carid].parts)" :key="k" :src="'img/parts_small/' + p + '.gif'" alt=""></span>
-                  </div>
-                </template>
+                <span v-if="weekitem.IsNew?.[rank]?.[j]" class="new-dot" title="新车"></span>
+                <span class="wk-name" :class="{ full: currentNavName == 0 && MyGarage?.[carid]?.isFull }">{{ cars?.[carid]?.ShortName }}</span>
+                <span class="wk-badges">
+                  <img v-if="weekitem.HasRR?.[rank]?.[j]" src="img/icon20_rr.png" title="当周有重跑活动" alt="">
+                  <img v-if="currentNavName == 0 && weekitem.IsVault?.[rank]?.[j]" src="img/vault.png" title="在赛事库中" alt="">
+                  <img v-if="weekitem.HasPC?.[rank]?.[j]" src="img/icon20_premiumcrate.png" title="码头金箱子里能开到" alt="">
+                  <img v-if="currentNavName == 0 && MyGarage?.[carid]?.isFull" src="img/crown.png" title="车库中该车全满" alt="">
+                </span>
+                <div v-if="currentNavName == 0 && MyGarage?.[carid] && !MyGarage?.[carid]?.isFull" class="wk-garage">
+                  <span class="wk-stars">{{ MyGarage[carid].starstring }}</span>
+                  <span class="wk-parts"><img v-for="(p, k) in __list(MyGarage[carid].parts)" :key="k" :src="'img/parts_small/' + p + '.gif'" alt=""></span>
+                </div>
               </div>
             </template>
           </template>
@@ -79,7 +69,6 @@
       <div class="legend-grid">
         <div><span class="lg-now">本周</span>当周赛程高亮显示</div>
         <div><span class="lg-sel">已选</span>点击过的赛车在每一周都会高亮</div>
-        <div><span class="multi-ico">⇄</span>该位置有多种选择，点击展开</div>
         <div><span class="new-dot static"></span>新车</div>
         <div><img class="ico" src="img/icon20_rr.png" alt="">当周有重跑活动</div>
         <div><img class="ico" src="img/vault.png" alt="">在赛事库中</div>
