@@ -94,7 +94,7 @@
     "250": "https://preview.redd.it/2pvtwrzpm6vh1.png?width=1080&crop=smart&auto=webp&s=0a5aa322e98508093640440e437bd6218e384783",
     "251": "https://preview.redd.it/jqqxtf9tm6vh1.png?width=1080&crop=smart&auto=webp&s=2ff13df35c49d4f12cda683b65b3c17a4c38069b"
   },
-  "_seCovers": "SE page cover (car id or Name -> URL): the cover image of the Reddit patch notes, for the car shown on it (checked by eye, usually the version's first new SE). Patch notes by u/Super_TJ from 2022-10, by u/Tar-Ton 2021-07 to 2022-07. The Tar-Ton covers had a \"TUxx PATCH NOTES\" label baked in, so they are kept in img/secovers/ with the label cropped off (Jesko and Speedtail: label area filled instead).",
+  "_seCovers": "SE page cover (car id or Name -> URL): the cover image of the Reddit patch notes, for the car shown on it (checked by eye, usually the version's first new SE). Patch notes by u/Super_TJ from 2022-10, by u/Tar-Ton 2021-07 to 2022-07. The Tar-Ton covers had a \"TUxx PATCH NOTES\" label baked in, so they are kept in img/secovers/ with the label removed (box tint undone, letters inpainted, Poisson-blended; full frame kept).",
   "seCovers": {
     "135": "img/secovers/135.jpg",
     "138": "img/secovers/138.jpg",
