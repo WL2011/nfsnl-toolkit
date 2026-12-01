@@ -547,6 +547,7 @@ const DATA_INJECT = {
     + `acts.slice().reverse().forEach(function(a){var se=a.acts.filter(function(x){return x.type===0}).map(function(x){return x.Date});`
     + `if(ex.activity.some(function(v){return v.ver===a.ver||v.acts.some(function(x){return x.type===0&&se.indexOf(x.Date)>=0})}))return;`
     + `ex.activity.unshift({ver:a.ver,acts:a.acts.map(function(x){return x.cars===undefined?x:Object.assign({},x,{cars:res(x.cars)})})})})`
+    + `;ex.seCovers=${JSON.stringify(ovr.seCovers || {})}`
     + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.sesNew || {})))},${noMeta(ovr.activity)});`,
   'data/under.js': `;(function(ex,extra){${OVR_RES}`
     + `var ug=ex.underground,have={};ug.forEach(function(w){have[w.Date]=1});`

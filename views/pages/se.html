@@ -7,8 +7,8 @@
 <div class="v-page v-se">
   <!-- ================= hero ================= -->
   <div class="se-hero">
-    <div class="se-hero-cover" @click="__e($event, 'imgclick', {}, 'image', 'cover_img')">
-      <img :src="ImageUrl + 'specials/' + cur_id + '/cover.jpg'" alt="" @error="$event.target.closest('.se-hero-cover').classList.add('noimg')">
+    <div class="se-hero-cover" @click="__preview(__seCover(cur_id))">
+      <img :src="__seCover(cur_id)" alt="" @error="$event.target.closest('.se-hero-cover').classList.add('noimg')">
     </div>
     <div class="se-summary">
       <div class="se-title-row">

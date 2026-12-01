@@ -330,6 +330,19 @@
   window.__preview = url => wx.previewImage({ urls: [url], current: url });
   // car cover: a car added from data/overrides.json may carry its own image URL (`img`)
   window.__carImg = id => { const c = requireModule('data/data.js').cars[id]; return (c && c.img) || 'https://nfsnl.oss-cn-beijing.aliyuncs.com/car/' + id + '.jpg'; };
+  // SE page cover: the cover image of the Reddit patch notes for the version the SE first appeared in
+  // (data/overrides.json seCovers, keyed by the version's start date), else the mini program's own cover
+  let seDebut = null;
+  window.__seCover = id => {
+    const act = requireModule('data/activity.js'), covers = act.seCovers || {};
+    if (!seDebut) {
+      seDebut = {};
+      Object.keys(act.sesNew).sort((a, b) => (act.sesNew[a].Date < act.sesNew[b].Date ? -1 : act.sesNew[a].Date > act.sesNew[b].Date ? 1 : 0))
+        .forEach(v => act.sesNew[v].events.forEach(e => e.events.forEach(x => { const k = Math.abs(x); if (!(k in seDebut)) seDebut[k] = v; })));
+    }
+    const v = act.sesNew[seDebut[Math.abs(id)]];
+    return (v && covers[v.Date]) || 'https://nfsnl.oss-cn-beijing.aliyuncs.com/specials/' + id + '/cover.jpg';
+  };
   window.__nav = function (evt, url, openType, delta) {
     const inst = instFromEl(evt && evt.currentTarget);
     const from = inst ? inst.route : currentRoute();
