@@ -94,7 +94,7 @@
     "250": "https://preview.redd.it/2pvtwrzpm6vh1.png?width=1080&crop=smart&auto=webp&s=0a5aa322e98508093640440e437bd6218e384783",
     "251": "https://preview.redd.it/jqqxtf9tm6vh1.png?width=1080&crop=smart&auto=webp&s=2ff13df35c49d4f12cda683b65b3c17a4c38069b"
   },
-  "_seCovers": "SE page cover by game version start date (sesNew Date): the cover image of that version's Reddit patch notes. An SE uses the version it first appeared in.",
+  "_seCovers": "SE page cover by game version start date (sesNew Date): the cover image of that version's Reddit patch notes. Only the version's headline SE (its first new SE, the car on the cover) uses it; checked for all versions listed.",
   "seCovers": {
     "2022-10-25": "https://preview.redd.it/ettqm5uiv4v91.png?width=1080&crop=smart&auto=webp&s=14f82c7c2de2b9cb71684a6f843b8df002e6785d",
     "2023-01-24": "https://preview.redd.it/m98na55u06da1.png?width=1080&crop=smart&auto=webp&s=f8cf89c670c7a1ba1191f485fd59dc2e8b82e803",
