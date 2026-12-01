@@ -330,20 +330,9 @@
   window.__preview = url => wx.previewImage({ urls: [url], current: url });
   // car cover: a car added from data/overrides.json may carry its own image URL (`img`)
   window.__carImg = id => { const c = requireModule('data/data.js').cars[id]; return (c && c.img) || 'https://nfsnl.oss-cn-beijing.aliyuncs.com/car/' + id + '.jpg'; };
-  // SE page cover: for a version's headline SE (the first new SE of the version), the cover image of that version's Reddit patch notes
-  // (data/overrides.json seCovers, keyed by the version's start date), else the mini program's own cover
-  let seDebut = null;
-  window.__seCover = id => {
-    const act = requireModule('data/activity.js'), covers = act.seCovers || {};
-    if (!seDebut) {
-      seDebut = {};
-      Object.keys(act.sesNew).sort((a, b) => (act.sesNew[a].Date < act.sesNew[b].Date ? -1 : act.sesNew[a].Date > act.sesNew[b].Date ? 1 : 0))
-        .forEach(v => act.sesNew[v].events.forEach(e => e.events.forEach(x => { const k = Math.abs(x); if (!(k in seDebut)) seDebut[k] = v; })));
-    }
-    // the cover shows that version's headline car: the first new SE of the version
-    const v = act.sesNew[seDebut[Math.abs(id)]], lead = v && Math.abs(v.events[0].events[0]);
-    return (v && lead === Math.abs(id) && covers[v.Date]) || 'https://nfsnl.oss-cn-beijing.aliyuncs.com/specials/' + id + '/cover.jpg';
-  };
+  // SE page cover: the Reddit patch notes cover image for the car shown on it (data/overrides.json seCovers,
+  // resolved to car ids when the data loads), else the mini program's own cover
+  window.__seCover = id => (requireModule('data/activity.js').seCovers || {})[Math.abs(id)] || 'https://nfsnl.oss-cn-beijing.aliyuncs.com/specials/' + id + '/cover.jpg';
   window.__nav = function (evt, url, openType, delta) {
     const inst = instFromEl(evt && evt.currentTarget);
     const from = inst ? inst.route : currentRoute();
