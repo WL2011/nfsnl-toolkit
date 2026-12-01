@@ -8,7 +8,7 @@
   <div class="car-hero">
     <div class="car-cover-card">
       <div class="car-cover">
-        <img :src="ImageUrl + 'car/' + id + '.jpg'" alt="" @click="__preview(ImageUrl + 'car/' + id + '.jpg')" @error="$event.target.closest('.car-cover').classList.add('noimg')">
+        <img :src="__carImg(id)" alt="" @click="__preview(__carImg(id))" @error="$event.target.closest('.car-cover').classList.add('noimg')">
       </div>
       <div class="car-actions">
         <button v-if="carcollected" type="button" class="act-btn" :class="{ on: carcollected == 1 }" @click="__e($event, 'AddToCollection', { idx: id }, 'image', '')">

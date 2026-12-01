@@ -16,7 +16,7 @@
       </div>
       <button v-for="(name, j) in __list(carsdata[1].datas)" :key="j" type="button" class="cmp-card" :class="'r-' + carsdata[0].datas[j]"
         @click="__nav($event, '../car/car?id=' + carsdata[2].datas[j], 'navigate')">
-        <span class="cmp-cover"><img :src="'https://nfsnl.oss-cn-beijing.aliyuncs.com/car/' + carsdata[2].datas[j] + '.jpg'" alt="" loading="lazy" @error="$event.target.closest('.cmp-cover').classList.add('noimg')"></span>
+        <span class="cmp-cover"><img :src="__carImg(carsdata[2].datas[j])" alt="" loading="lazy" @error="$event.target.closest('.cmp-cover').classList.add('noimg')"></span>
         <span class="cmp-card-text">
           <span class="cmp-card-name">{{ name }}</span>
           <span class="cmp-card-type">{{ carsdata[3]?.datas?.[j] }}</span>

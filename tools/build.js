@@ -520,18 +520,34 @@ fs.writeFileSync(path.join(GEN, 'legacy.css'), cssOut);
 // so a mini program update takes over.
 // It also turns every multi-choice UGR slot (an array of car ids) into its first car: the site no longer
 // expands those slots.
+// Activity: a version's sesNew entry is skipped when the mini program has one with the same start date; an
+// activity version is skipped when the mini program has that version or an SE (type 0) starting on the same day.
 const OVR_FILE = path.join(ROOT, 'data', 'overrides.json');
 const ovr = fs.existsSync(OVR_FILE) ? JSON.parse(fs.readFileSync(OVR_FILE, 'utf8')) : {};
 const noMeta = o => JSON.stringify(o || [], (k, v) => (k.startsWith('_') ? undefined : v));
 const OVR_KEY = 'var key=function(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,"")};';
+// car given by id or by Name (exact, else the first mini program name that contains it)
+const OVR_RES = `${OVR_KEY}var cars=require("./data.js").cars;`
+  + `var find=function(s){var n=key(s),hit;for(var k in cars){var m=key(cars[k].Name);if(m===n)return+k;if(hit===undefined&&m.indexOf(n)>=0)hit=+k}return hit};`
+  + `var res=function(v){return Array.isArray(v)?v.map(res):typeof v==="string"?find(v):v};`;
 const DATA_INJECT = {
   'data/data.js': `;(function(cars,extra){${OVR_KEY}var names=Object.keys(cars).map(function(k){return key(cars[k].Name)});`
     + `var id=Math.max.apply(null,Object.keys(cars).map(Number));`
     + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0}))cars[++id]=c})`
     + `})(module.exports.cars,${noMeta(ovr.cars)});`,
-  'data/under.js': `;(function(ex,extra){${OVR_KEY}var cars=require("./data.js").cars;`
-    + `var find=function(s){var n=key(s),hit;for(var k in cars){var m=key(cars[k].Name);if(m===n)return+k;if(hit===undefined&&m.indexOf(n)>=0)hit=+k}return hit};`
-    + `var res=function(v){return Array.isArray(v)?v.map(res):typeof v==="string"?find(v):v};`
+  // SEs known only by name and length (no stage data yet): sesX, so lists show "7 天『name』" without an SE page
+  'data/ses.js': `;(function(ex,list){${OVR_RES}`
+    + `list.forEach(function(s){var id=res(s.car);if(id===undefined||ex.ses[id]||ex.sesX[id])return;`
+    + `ex.sesX[id]={Type:s.Type,Name:s.Name,drops:Array.apply(null,Array(s.days)).map(function(_,i){return i+1})}})`
+    + `})(module.exports,${noMeta(ovr.sesX)});`,
+  'data/activity.js': `;(function(ex,sn,acts){${OVR_RES}`
+    + `Object.keys(sn).forEach(function(v){var o=sn[v];if(Object.keys(ex.sesNew).some(function(k){return ex.sesNew[k].Date===o.Date}))return;`
+    + `ex.sesNew[v]={Date:o.Date,events:o.events.map(function(e){return{Date:e.Date,events:res(e.events)}})}});`
+    + `acts.slice().reverse().forEach(function(a){var se=a.acts.filter(function(x){return x.type===0}).map(function(x){return x.Date});`
+    + `if(ex.activity.some(function(v){return v.ver===a.ver||v.acts.some(function(x){return x.type===0&&se.indexOf(x.Date)>=0})}))return;`
+    + `ex.activity.unshift({ver:a.ver,acts:a.acts.map(function(x){return x.cars===undefined?x:Object.assign({},x,{cars:res(x.cars)})})})})`
+    + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.sesNew || {})))},${noMeta(ovr.activity)});`,
+  'data/under.js': `;(function(ex,extra){${OVR_RES}`
     + `var ug=ex.underground,have={};ug.forEach(function(w){have[w.Date]=1});`
     + `extra.forEach(function(w){if(!have[w.Date])ug.push(Object.assign({},w,{cars:res(w.cars)}))});`
     + `ug.sort(function(a,b){return a.Date<b.Date?-1:a.Date>b.Date?1:0});`

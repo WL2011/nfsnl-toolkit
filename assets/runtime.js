@@ -328,6 +328,8 @@
   window.__rpx = rpxStyle;
   window.__s = v => (v == null ? '' : v);
   window.__preview = url => wx.previewImage({ urls: [url], current: url });
+  // car cover: a car added from data/overrides.json may carry its own image URL (`img`)
+  window.__carImg = id => { const c = requireModule('data/data.js').cars[id]; return (c && c.img) || 'https://nfsnl.oss-cn-beijing.aliyuncs.com/car/' + id + '.jpg'; };
   window.__nav = function (evt, url, openType, delta) {
     const inst = instFromEl(evt && evt.currentTarget);
     const from = inst ? inst.route : currentRoute();
