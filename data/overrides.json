@@ -1,0 +1,46 @@
+{
+  "_note": "Data published in the Reddit patch notes before the mini program updates. tools/build.js merges it into data/data.js and data/under.js. Cars are added only when no car with the same name exists. UGR weeks are added only when the mini program has no week with that date. In weeks, cars may be given by id or by exact Name. Delete an entry once the mini program has it.",
+  "cars": [
+    {
+      "_source": "TU89 patch notes (2026-11-30). Stock and tuned stats are not published yet (the tuned rows in the notes are wrong), so Orig and Tuned are 0.",
+      "Name": "BUGATTI Tourbillon",
+      "Name1041": "BUGATTI Tourbillon",
+      "Name3076": "BUGATTI Tourbillon",
+      "ShortName": "Tourbillon",
+      "Name2052": "布加迪 Tourbillon",
+      "BPs": [0, 0, 60, 45, 45, 60, 60, 85],
+      "Orig": [0, 0, 0],
+      "Max": [12464, 13320, 13150],
+      "Tuned": [0, 0, 0],
+      "PR": [1030, 1238, 0],
+      "PR3": [1129, 1179, 1210],
+      "Type": 5,
+      "BPColor": 4,
+      "colorIndex": -2,
+      "MechExps": [0, 0, 600, 450, 450, 600, 600, 850],
+      "TunedExp": 0,
+      "marketSold": -1,
+      "inPC": false,
+      "Startup": [0, 0, 0, 0, 0, 0, 0, 1, 2, 0],
+      "Waste": 0,
+      "NeedTools": 20
+    }
+  ],
+  "underground": [
+    {
+      "_source": "TU89 patch notes, Jetstream; matches the 9.6.0 client data",
+      "Date": "2026-12-07", "round": 31, "themeid": 13, "seq": 2,
+      "cars": [[139, 173, 184], [228, 39, 168], [[10, 3, 2, 4, 43, 5, 7], 42, 132]]
+    },
+    {
+      "_source": "TU89 patch notes, Limit Break; matches the 9.6.0 client data",
+      "Date": "2026-12-14", "round": 31, "themeid": 2, "seq": 3,
+      "cars": [[250, 97, "BUGATTI Tourbillon"], [154, 110, 182], [[239, 3, 2, 4, 43, 5, 7], 80, 52]]
+    },
+    {
+      "_source": "TU89 patch notes, Undertow; matches the 9.6.0 client data",
+      "Date": "2026-12-21", "round": 31, "themeid": 3, "seq": 4,
+      "cars": [[238, 204, "BUGATTI Tourbillon"], [170, 225, 106], [[105, 3, 2, 4, 43, 5], 29, 70]]
+    }
+  ]
+}
