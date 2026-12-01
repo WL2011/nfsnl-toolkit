@@ -81,11 +81,8 @@
       "crew": true
     }
   ],
-  "_images": "Cover images for mini program cars (car id -> URL), from the per-car pictures in the Reddit patch notes (posted since TU86, 2026-04). The mini program's own image is used for every other car.",
+  "_images": "Cover images for mini program cars (car id -> URL), from the per-car pictures in the Reddit patch notes (Convergence, 2026-08, and later; the Fractal Flux pictures are in-game screenshots with UI and are not used). The mini program's own image is used for every other car.",
   "images": {
-    "238": "https://preview.redd.it/ls09lsijpbug1.png?width=1080&crop=smart&auto=webp&s=47d17011f0c1b8dd39b831ba9665fa42b06d1913",
-    "239": "https://preview.redd.it/0bo07g0lpbug1.png?width=1080&crop=smart&auto=webp&s=5c87912024f16a51d37ec90f534c277198732e93",
-    "240": "https://preview.redd.it/ov9y9izlpbug1.png?width=1080&crop=smart&auto=webp&s=ef9fb6770a9c52456e3cf8b939d672497a3bc8de",
     "245": "https://preview.redd.it/edyguv7uzokh1.png?width=1080&crop=smart&auto=webp&s=b10e74cfda915b21e53103d1db4ee9ce248a6230",
     "246": "https://preview.redd.it/h5mdpjdwzokh1.png?width=1080&crop=smart&auto=webp&s=f7a68d146c53d2d5ba95ccc1ee8d0cd845290fd7",
     "247": "https://preview.redd.it/vba6khxxzokh1.png?width=1080&crop=smart&auto=webp&s=d0ee31487bd9ea0d491be037accaac8919cc0441",
