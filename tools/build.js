@@ -531,10 +531,11 @@ const OVR_RES = `${OVR_KEY}var cars=require("./data.js").cars;`
   + `var find=function(s){var n=key(s),hit;for(var k in cars){var m=key(cars[k].Name);if(m===n)return+k;if(hit===undefined&&m.indexOf(n)>=0)hit=+k}return hit};`
   + `var res=function(v){return Array.isArray(v)?v.map(res):typeof v==="string"?find(v):v};`;
 const DATA_INJECT = {
-  'data/data.js': `;(function(cars,extra){${OVR_KEY}var names=Object.keys(cars).map(function(k){return key(cars[k].Name)});`
+  'data/data.js': `;(function(cars,extra,imgs){${OVR_KEY}var names=Object.keys(cars).map(function(k){return key(cars[k].Name)});`
     + `var id=Math.max.apply(null,Object.keys(cars).map(Number));`
-    + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0}))cars[++id]=c})`
-    + `})(module.exports.cars,${noMeta(ovr.cars)});`,
+    + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0}))cars[++id]=c});`
+    + `Object.keys(imgs).forEach(function(k){if(cars[k]&&!cars[k].img)cars[k].img=imgs[k]})`
+    + `})(module.exports.cars,${noMeta(ovr.cars)},${JSON.stringify(ovr.images || {})});`,
   // SEs known only by name and length (no stage data yet): sesX, so lists show "7 天『name』" without an SE page
   'data/ses.js': `;(function(ex,list){${OVR_RES}`
     + `list.forEach(function(s){var id=res(s.car);if(id===undefined||ex.ses[id]||ex.sesX[id])return;`
