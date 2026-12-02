@@ -11,6 +11,9 @@
  *  - materials received before a lock are free; everything else is bought at the event shop price; material bought
  *    earlier is not refunded, so purchase of material m = max over locks of (needed by then - free by then);
  *  - cost('total') = shop purchases + fit fees + rebuild fees of the final state; cost('shop') = shop purchases only.
+ *  - ties (2026-12-02): among plans of the same cost, the one whose shop spending is spread most evenly over the six
+ *    parts wins (smallest sum of squared per-part spend), then the other cost figure. It adds up over the three axes,
+ *    so the per-axis pairing and the whole route use the same rule.
  *
  * Exactness: for a part, fix the final state F and the purchase totals B. Then at every lock the best reachable state
  * (highest value, <= F, affordable with free+B, star allowed) is unique up to ties and these states form a valid chain,
@@ -234,15 +237,19 @@ const SERoute = (() => {
   }
 
   /* ---------- pair the two parts of one axis ---------- */
+  // order of two plans: cost, then evenness of the spending (bal), then the other cost figure
+  const better = (c, bal, best) => c[0] < best.cost[0] - EPS || (Math.abs(c[0] - best.cost[0]) <= EPS &&
+    (bal < best.bal - EPS || (Math.abs(bal - best.bal) <= EPS && c[1] < best.cost[1] - EPS)));
   function pair(A, Bl, thr) {
     let best = null;
     for (const a of A) {
       if (best && a.cost[0] + Bl[0].cost[0] > best.cost[0] + EPS) break;
       for (const b of Bl) {
-        const c0 = a.cost[0] + b.cost[0];
-        if (best && (c0 > best.cost[0] + EPS || (Math.abs(c0 - best.cost[0]) <= EPS && a.cost[1] + b.cost[1] >= best.cost[1]))) { if (c0 > best.cost[0] + EPS) break; continue; }
+        const c = [a.cost[0] + b.cost[0], a.cost[1] + b.cost[1]], bal = a.shop * a.shop + b.shop * b.shop;
+        if (best && c[0] > best.cost[0] + EPS) break; // lists are sorted by cost
+        if (best && !better(c, bal, best)) continue;
         let ok = true; for (let g = thr.length - 1; g >= 0; g--) if (a.prof[g] + b.prof[g] < thr[g] - 1e-9) { ok = false; break; }
-        if (ok) { best = { a, b, cost: [c0, a.cost[1] + b.cost[1]] }; break; }
+        if (ok) best = { a, b, cost: c, bal };
       }
     }
     return best;
@@ -335,13 +342,13 @@ const SERoute = (() => {
       return memo.get(key);
     };
     const evalPick = (pick, hint) => {
-      let tot = [0, 0]; const sel = [], pairs = [];
+      let tot = [0, 0], bal = 0; const sel = [], pairs = [];
       for (let j = 0; j < 3; j++) {
         const thr = gatesAll.map((_, g) => pick[g] ? thrOf(g, pick[g], j) : loose[g][j]);
         const p = axisCost(j, thr, hint && hint[j]); if (!p) return null;
-        tot = [tot[0] + p.cost[0], tot[1] + p.cost[1]]; const [ia, ib] = axes[j]; sel[ia] = p.a; sel[ib] = p.b; pairs[j] = p;
+        tot = [tot[0] + p.cost[0], tot[1] + p.cost[1]]; bal += p.bal; const [ia, ib] = axes[j]; sel[ia] = p.a; sel[ib] = p.b; pairs[j] = p;
       }
-      return { cost: tot, sel, pairs };
+      return { cost: tot, bal, sel, pairs };
     };
     // per lock and axis: cheapest pair meeting a threshold at that lock only (lower bound for branching)
     const fronts = new Map();
@@ -389,7 +396,7 @@ const SERoute = (() => {
         if (gap > worstGap) { worstGap = gap; worst = g; }
       }
       if (worst < 0) {
-        if (!bestAll || r.cost[0] < bestAll.cost[0] - EPS || (Math.abs(r.cost[0] - bestAll.cost[0]) <= EPS && r.cost[1] < bestAll.cost[1])) bestAll = { ...r, pick: full };
+        if (!bestAll || better(r.cost, r.bal, bestAll)) bestAll = { ...r, pick: full };
         return;
       }
       // cheap valid bound per choice: the relaxed cost of this node, and the cost of meeting only this lock's
