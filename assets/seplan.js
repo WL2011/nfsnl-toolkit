@@ -2,7 +2,8 @@
  * 肝它（特殊赛零件计算器）升级：
  *  - 零件目标去掉最左侧的配置，新增「最省钱方案」：目标 = 全程最省积分路线（Codex 采购计算器 v3 求解器）所需的材料
  *  - 新增「采购清单」：每道 PR 锁前要买什么、累计花费、六件最终状态；可选赛事版本、目标锁、优先省总积分 / 商店采购
- *  - 「计入已获得」：把材料记录里已获得（已买）的材料当作手里已有，改动记录后零件目标（最省钱方案）和采购清单都自动重算
+ *  - 「计入已获得」：把材料记录里已获得（已买）的材料当作手里已有。买的是方案里本来要买的：数字立刻更新、不重算；
+ *    买多了、买了方案外的、撤销或重置：停止点击 1.2 秒后零件目标（最省钱方案）和采购清单一起重算
  * 求解在 Web Worker（assets/se-worker.js）里跑，结果按参数缓存在浏览器里。数据：data/seplan/（tools/seplan.js 生成）
  */
 (function () {
@@ -119,7 +120,7 @@
         const i = ev.currentTarget.dataset.idx, owned = { ...this.data.OwnedSEMaterials };
         const wasDone = this.data.sumcredit[3] === 0;
         owned[i] = (owned[i] || 0) + 1;
-        this.setData({ OwnedSEMaterials: owned }); this.saveOwned(owned); this.refreshNeed(); this.ownedChanged();
+        this.setData({ OwnedSEMaterials: owned }); this.saveOwned(owned); this.ownedChanged(i, 1); this.refreshNeed();
         if (!wasDone && this.data.sumcredit[3] === 0) {
           const self = this;
           wx.showModal({
@@ -131,14 +132,14 @@
       sub(ev) {
         const i = ev.currentTarget.dataset.idx, owned = { ...this.data.OwnedSEMaterials };
         if (!(owned[i] > 0)) return;
-        owned[i]--; this.setData({ OwnedSEMaterials: owned }); this.saveOwned(owned); this.refreshNeed(); this.ownedChanged();
+        owned[i]--; this.setData({ OwnedSEMaterials: owned }); this.saveOwned(owned); this.ownedChanged(i, -1); this.refreshNeed();
       },
       reset() {
         const self = this;
         wx.showModal({
           title: '是否重置', content: '是否重置正在跑的[' + (this.data.carname || '') + ']赛事？【注意】重置后所有记录的材料数据将被清空。',
           confirmText: '重置', confirmColor: '#ff0000', cancelText: '取消',
-          success(r) { if (!r.confirm) return; const z = {}; for (const i of SLOTS) z[i] = 0; self.setData({ OwnedSEMaterials: z }); self.saveOwned(z); self.refreshNeed(); self.ownedChanged(); },
+          success(r) { if (!r.confirm) return; const z = {}; for (const i of SLOTS) z[i] = 0; self.setData({ OwnedSEMaterials: z }); self.saveOwned(z); self.ownedChanged(null, -1); self.refreshNeed(); },
         });
       },
       finishRace() {
@@ -181,10 +182,50 @@
       planPickScope(ev) { this.setData({ planScope: ev.currentTarget.dataset.v }); this.runPlan(); },
       planPickMode(ev) { this.setData({ planMode: ev.currentTarget.dataset.v }); this.runPlan(); },
       planPickOwned(ev) { this.setData({ planOwned: ev.currentTarget.dataset.v === 'on' }); this.runAim(true); this.runPlan(); },
-      // the material record changed: re-plan the target and the list shortly after the last tap (when they count it)
-      ownedChanged() {
+      // the material record changed (slot i, +1 got / -1 undo). A material the plan was going to buy anyway leaves
+      // that plan the cheapest one, so it is just moved from "to buy" to "got" at once, with no re-plan. Anything else
+      // (bought beyond the plan or outside it, undo, reset) re-plans once the taps stop.
+      ownedChanged(i, delta) {
         if (!this.data.planOn || !this.data.planOwned) return;
-        clearTimeout(this._ownedT); this._ownedT = setTimeout(() => { this.runAim(true); this.runPlan(); }, 700);
+        const stale = this._stale || (this._stale = {});
+        for (const k of ['aimPlan', 'plan']) {
+          const p = this.data[k];
+          if (delta > 0 && p && p.ok && this.takeFromPlan(k, p, i)) continue;
+          stale[k] = true;
+        }
+        clearTimeout(this._ownedT);
+        if (stale.aimPlan || stale.plan) this._ownedT = setTimeout(() => {
+          const s = this._stale; this._stale = {};
+          if (s.aimPlan) this.runAim(true);
+          if (s.plan) this.runPlan();
+        }, 1200);
+      },
+      // one more of slot i is in hand: if plan k still had it to buy, update k in place and return true
+      takeFromPlan(k, p, i) {
+        const it = p.items.find(x => x.idx == i);
+        if (!it) return false;
+        // a plan made without the record subtracts 已获得 itself when it is shown: only check it is still within the plan
+        if (!p.withOwned) return (this.data.OwnedSEMaterials[i] || 0) <= it.buy;
+        if (!(it.buy > 0)) return false;
+        const unit = it.unit || 0;
+        const items = p.items.map(x => (x === it ? { ...x, buy: x.buy - 1, used: (x.used || 0) + 1 } : x));
+        // the first lock that buys it now buys one less; that lock and every later one cost one unit less in total
+        let from = -1;
+        const locks = (p.locks || []).map((l, j) => {
+          let buys = l.buys, shop = l.shop;
+          if (from < 0) {
+            const parts = l.buys === '无' ? [] : l.buys.split('、'), at = parts.findIndex(x => x.startsWith(it.name + ' ×'));
+            if (at >= 0) {
+              from = j; const n = +parts[at].slice(it.name.length + 2) - 1;
+              if (n > 0) parts[at] = it.name + ' ×' + n; else parts.splice(at, 1);
+              buys = parts.join('、') || '无'; shop -= unit;
+            }
+          }
+          return from >= 0 ? { ...l, buys, shop, cum: l.cum - unit } : l;
+        });
+        const tier = (p.tier || [0, 0, 0]).slice(); tier[cls(i)] = Math.max(0, tier[cls(i)] - 1);
+        this.setData({ [k]: { ...p, items, locks, tier, shop: p.shop - unit, total: p.total - unit } });
+        return true;
       },
       // recorded material (已获得) as a plain object for the worker — the page data is a reactive proxy
       ownedMsg() { return this.data.planOwned ? Object.fromEntries(Object.entries(this.data.OwnedSEMaterials || {}).filter(([, n]) => n > 0)) : null; },
