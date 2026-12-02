@@ -2,7 +2,7 @@
   "_note": "Data published in the Reddit patch notes before the mini program updates. tools/build.js merges it into data/data.js and data/under.js. A car is added only when no mini program car name contains its name. A UGR week is added only when the mini program has no week with that date. In weeks, cars may be given by id or by Name. Remove entries once the mini program has them.",
   "cars": [
     {
-      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP). PR from TU89 patch notes.",
+      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP). Stock PR from the garage PR formula (the notes say 1030/770); max PR and PR3 from TU89 patch notes.",
       "Name": "BUGATTI Tourbillon",
       "Name1041": "BUGATTI Tourbillon",
       "Name3076": "BUGATTI Tourbillon",
@@ -13,7 +13,7 @@
       "Orig": [8565, 10000, 9468],
       "Max": [12464, 13320, 13150],
       "Tuned": [13156, 15540, 15585],
-      "PR": [1030, 1238, 0],
+      "PR": [980, 1238, 0],
       "PR3": [1129, 1179, 1210],
       "Type": 5,
       "BPColor": 4,
@@ -30,7 +30,7 @@
       "TunedNitro": [13758, 14367, 14976]
     },
     {
-      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP). PR from TU89 patch notes.",
+      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP). Stock PR from the garage PR formula (the notes say 1030/770); max PR and PR3 from TU89 patch notes.",
       "Name": "FORD Mustang GTD",
       "Name1041": "FORD Mustang GTD",
       "Name3076": "FORD Mustang GTD",
@@ -41,7 +41,7 @@
       "Orig": [5400, 6900, 7073],
       "Max": [8631, 11236, 11423],
       "Tuned": [11587, 13420, 15124],
-      "PR": [770, 1052, 0],
+      "PR": [725, 1052, 0],
       "PR3": [906, 958, 998],
       "Type": 4,
       "BPColor": 3,

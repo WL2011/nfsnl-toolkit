@@ -27,7 +27,21 @@ const model = JSON.parse(fs.readFileSync(path.join(CODEX, 'optimizer/v2/data.jso
 const html = fs.readFileSync(path.join(CODEX, 'site/dist/index.html'), 'utf8');
 const blob = id => { const a = html.indexOf('<script id="' + id + '" type="application/json">'); const s = html.indexOf('>', a) + 1; return JSON.parse(html.slice(s, html.indexOf('</script>', s))); };
 const rows = blob('db').rows;
-fs.copyFileSync(path.join(CODEX, 'optimizer/v4-prformula/prformula.js'), path.join(ROOT, 'assets/se-prformula.js'));
+// SEs newer than Codex's model, built from a newer game data pack (data/seplan-extra.json): same event shape,
+// Codex's part nodes. An entry is skipped once Codex's model has that event.
+const EXTRA_FILE = path.join(ROOT, 'data/seplan-extra.json');
+const extra = fs.existsSync(EXTRA_FILE) ? JSON.parse(fs.readFileSync(EXTRA_FILE, 'utf8')) : { events: {}, curves: {}, rows: [] };
+const extraCards = [];
+for (const [k, e] of Object.entries(extra.events)) {
+  if (model.events[k]) continue;
+  model.events[k] = e; extraCards.push(e.cid);
+  for (const ck of [e.ck, ...e.gates.map(g => g.ck)]) if (!model.curves[ck]) model.curves[ck] = extra.curves[ck];
+  rows.push(...extra.rows.filter(r => r.k === k));
+}
+// the PR formula does not depend on the card; it only refuses cards missing from its 9.6.0 list, so add the new ones
+let prf = fs.readFileSync(path.join(CODEX, 'optimizer/v4-prformula/prformula.js'), 'utf8');
+if (extraCards.length) prf = prf.replace('known=new Set([', 'known=new Set([' + extraCards.map(c => JSON.stringify(c) + ',').join(''));
+fs.writeFileSync(path.join(ROOT, 'assets/se-prformula.js'), prf);
 
 // ---- match mini program cars to event rows -------------------------------------------------------
 const norm = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
