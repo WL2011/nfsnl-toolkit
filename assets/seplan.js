@@ -2,7 +2,7 @@
  * 肝它（特殊赛零件计算器）升级：
  *  - 零件目标去掉最左侧的配置，新增「最省钱方案」：目标 = 全程最省积分路线（Codex 采购计算器 v3 求解器）所需的材料
  *  - 新增「采购清单」：每道 PR 锁前要买什么、累计花费、六件最终状态；可选赛事版本、目标锁、优先省总积分 / 商店采购
- *  - 「计入已获得」：把上方材料记录里已获得（已买）的材料当作手里已有，改动记录后自动重算剩下最省怎么买
+ *  - 「计入已获得」：把材料记录里已获得（已买）的材料当作手里已有，改动记录后零件目标（最省钱方案）和采购清单都自动重算
  * 求解在 Web Worker（assets/se-worker.js）里跑，结果按参数缓存在浏览器里。数据：data/seplan/（tools/seplan.js 生成）
  */
 (function () {
@@ -85,10 +85,14 @@
         if (d.SESelectedPartMode === 'cheap') {
           const p = d.aimPlan && d.aimPlan.ok ? d.aimPlan : null;
           for (const i of SLOTS) { need[i] = 0; drop[i] = 0; }
+          const used = {};
           if (p) for (const it of p.items) {
             if (it.idx == null) { if (it.buy) extra.push(it.name + ' ×' + it.buy); continue; }
-            need[it.idx] += it.gross; drop[it.idx] += it.free;
+            need[it.idx] += it.gross; drop[it.idx] += it.free; used[it.idx] = (used[it.idx] || 0) + (it.used || 0);
           }
+          // plan made with the recorded material: owned material it does not use still counts as "got", so the
+          // target grows by that much and the remaining number per slot is exactly what is left to buy
+          if (p && p.withOwned) for (const i of SLOTS) need[i] += Math.max(0, (owned[i] || 0) - (used[i] || 0));
           for (const i of SLOTS) {
             const r = Math.max(0, need[i] - drop[i] - (owned[i] || 0)); rest[cls(i)] += r;
             const it = p && p.items.find(x => x.idx === i && x.unit != null);
@@ -176,17 +180,20 @@
       planPickGate(ev) { this.setData({ planGate: Number(ev.detail.value) }); this.runPlan(); },
       planPickScope(ev) { this.setData({ planScope: ev.currentTarget.dataset.v }); this.runPlan(); },
       planPickMode(ev) { this.setData({ planMode: ev.currentTarget.dataset.v }); this.runPlan(); },
-      planPickOwned(ev) { this.setData({ planOwned: ev.currentTarget.dataset.v === 'on' }); this.runPlan(); },
-      // the material record changed: re-plan shortly after the last tap (only when the list counts it)
+      planPickOwned(ev) { this.setData({ planOwned: ev.currentTarget.dataset.v === 'on' }); this.runAim(true); this.runPlan(); },
+      // the material record changed: re-plan the target and the list shortly after the last tap (when they count it)
       ownedChanged() {
         if (!this.data.planOn || !this.data.planOwned) return;
-        clearTimeout(this._ownedT); this._ownedT = setTimeout(() => this.runPlan(), 700);
+        clearTimeout(this._ownedT); this._ownedT = setTimeout(() => { this.runAim(true); this.runPlan(); }, 700);
       },
-      // aim = the last lock only, fewest shop credits (same as the purchase list's default)
-      runAim() {
+      // recorded material (已获得) as a plain object for the worker — the page data is a reactive proxy
+      ownedMsg() { return this.data.planOwned ? Object.fromEntries(Object.entries(this.data.OwnedSEMaterials || {}).filter(([, n]) => n > 0)) : null; },
+      // aim = the last lock only, fewest shop credits (same as the purchase list's default), with the recorded
+      // material counted as in hand; keep = leave the current target on screen until the new one is ready
+      runAim(keep) {
         const x = this.vers[this.data.planVer];
-        this.setData({ aimState: 'busy', aimPlan: null }); this.refreshNeed();
-        solve('aim:' + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: 'last' }).then(r => {
+        if (!keep) { this.setData({ aimState: 'busy', aimPlan: null }); this.refreshNeed(); }
+        solve('aim:' + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: 'last', owned: this.ownedMsg() }).then(r => {
           r = withNote(x.k, r);
           this.setData({ aimPlan: r, aimState: r.ok ? 'ok' : 'err' }); this.refreshNeed();
         }, () => {});
@@ -194,8 +201,7 @@
       runPlan() {
         const x = this.vers[this.data.planVer];
         this.setData({ planBusy: true });
-        // plain copy: the page data is a reactive proxy, which a worker message cannot carry
-        const owned = this.data.planOwned ? Object.fromEntries(Object.entries(this.data.OwnedSEMaterials || {}).filter(([, n]) => n > 0)) : null;
+        const owned = this.ownedMsg();
         solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned }).then(r => {
           r = withNote(x.k, r);
           this.setData({ plan: r, planBusy: false });
