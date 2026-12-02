@@ -40,23 +40,58 @@ function ownedExtra(owned, event) {
   return out;
 }
 
+/* ---------- smart plan ----------
+ * The event shop shows 2 grey-material slots, 2 green and 1 upgrade-kit slot per refresh, each a random one of the
+ * six part types with equal odds (marketdata + reward_distributions). Buying n of one grey type therefore takes about
+ * 3n refreshes, n of one kit type about 6n, however many other types are bought. The smart plan is the one that needs
+ * the fewest refreshes (R) while costing at most SMART_TOL more than the cheapest: each material is capped at what R
+ * refreshes offer of it, and R is the smallest multiple of 3 whose capped cheapest plan is within the tolerance. */
+const SMART_TOL = 0.05;
+const slotsOf = id => (/CONV_/.test(id) ? 1 : 2);
+const refreshesOf = v => Math.max(0, ...Object.entries(v.items).map(([id, z]) => Math.ceil((z.buy || 0) * 6 / slotsOf(id))));
+const capsFor = (prices, R) => Object.fromEntries(Object.keys(prices).map(id => [id, Math.floor(R * slotsOf(id) / 6)]));
+function smartPlan(data, k, last, extra, mode, opts, prices) {
+  const cost = v => (mode === 'shop' ? v.shop : v.total);
+  // the refresh budget is chosen on the target lock alone (fast); the requested scope then uses those caps
+  const one = { ...opts, single: true }, base = SERoute.solve(data, k, last, extra, mode, one);
+  if (base.error) return base;
+  const R0 = refreshesOf(base), want = cost(base) * (1 + SMART_TOL);
+  let lo = 1, hi = Math.ceil(R0 / 3), best = null; // R = 3 * step; step hi is the cheapest plan itself
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1, v = SERoute.solve(data, k, last, extra, mode, { ...one, maxBuy: capsFor(prices, mid * 3) });
+    if (!v.error && cost(v) <= want + 1e-6) { hi = mid; best = v; } else lo = mid + 1;
+  }
+  const R = hi * 3;
+  let v = opts.single ? best || base : SERoute.solve(data, k, last, extra, mode, { ...opts, maxBuy: capsFor(prices, R) });
+  if (v.error) v = SERoute.solve(data, k, last, extra, mode, opts); // route scope: the caps may not fit earlier locks
+  if (v.error) return v;
+  // compared with the cheapest only for one lock: the full-route search is time-limited, so its "cheapest" is not
+  // always below a capped route
+  const most = p => Math.max(0, ...Object.values(p.items).map(z => z.buy || 0));
+  v.smart = opts.single ? { refreshes: refreshesOf(v), cheapRefreshes: R0, cheap: cost(base), cheapMost: most(base) } : { refreshes: refreshesOf(v) };
+  return v;
+}
+
 self.onmessage = async ev => {
   // scope 'last': only the target lock (all earlier rewards counted, earlier locks ignored) — the default;
   // scope 'route': every lock up to the target must be passed
   // owned: material the player already has (counted as free at every lock), to re-plan after buying
-  const { f, last, mode, scope = 'last', owned } = ev.data, single = scope !== 'route';
+  // smart: the smart plan (see smartPlan) instead of the cheapest one
+  const { f, last, mode, scope = 'last', owned, smart } = ev.data, single = scope !== 'route';
   try {
     if (!index) index = await getJSON('../data/seplan/index.json?v=' + VER);
     const s = await getJSON('../data/seplan/ev/' + f + '.json?v=' + VER);
     const pr = prOf(s.event.cid);
     const data = { events: { [s.k]: s.event }, nodes: s.nodes, curves: s.curves };
     const extra = ownedExtra(owned, s.event), withOwned = Object.keys(extra).length > 0;
-    const v = SERoute.solve(data, s.k, last, extra, mode, single ? { pr, single: true, extraAll: true } : { pr, extraAll: true });
+    const opts = single ? { pr, single: true, extraAll: true } : { pr, extraAll: true };
+    const v = smart ? smartPlan(data, s.k, last, extra, mode, opts, s.event.prices) : SERoute.solve(data, s.k, last, extra, mode, opts);
     if (v.error) { postMessage({ error: v.error }); return; }
-    // the other scope, as a reference figure (optional)
+    // the other scope, as a reference figure (optional; not for the smart plan)
     let ref = null;
-    try { const q = SERoute.solve(data, s.k, last, extra, mode, single ? { pr, timeLimit: 4000, extraAll: true } : { pr, single: true, extraAll: true }); if (!q.error) ref = { shop: q.shop, total: q.total }; } catch (e) { /* optional */ }
+    if (!smart) try { const q = SERoute.solve(data, s.k, last, extra, mode, single ? { pr, timeLimit: 4000, extraAll: true } : { pr, single: true, extraAll: true }); if (!q.error) ref = { shop: q.shop, total: q.total }; } catch (e) { /* optional */ }
     const out = view(v, ref, s, data, mode, pr);
+    if (v.smart) out.smart = { ...v.smart, most: Math.max(0, ...out.items.map(it => it.buy)) };
     // owned material this plan does not use (bought too many, or not needed)
     const name = id => String(index.names[id] || id).replace(/^限时\s*/, '');
     const spare = withOwned ? Object.entries(extra).map(([id, n]) => [id, n - ((v.items[id] || {}).bonus || 0)]).filter(([, n]) => n > 0).map(([id, n]) => name(id) + ' ×' + n) : [];

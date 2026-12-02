@@ -193,7 +193,8 @@ const SERoute = (() => {
 
   /* ---------- candidates per part ---------- */
   // extraAll: the extra material is already in hand, so it counts at every lock (not only the last one)
-  function partCandidates(L, gates, prices, extra, mode, limit, extraAll) {
+  // maxBuy (optional): most of each material the plan may buy (shop slots are random, so a lot of one type is hard to get)
+  function partCandidates(L, gates, prices, extra, mode, limit, extraAll, maxBuy) {
     const ords = L.map(order), G = gates.length, mats = new Set();
     L.forEach(l => l.slots.forEach(s => mats.add(s.m)));
     const M = [...mats];
@@ -207,6 +208,7 @@ const SERoute = (() => {
         const r = cap.req[m] || 0; lo[m] = Math.max(0, r - F[G - 1][m]);
         hi[m] = Math.max(0, ...F.map(f => r - f[m]));
         if (prices[m] == null) { if (lo[m] > 0) ok = false; hi[m] = 0; }
+        const most = maxBuy && maxBuy[m]; if (most != null) { if (lo[m] > most) ok = false; hi[m] = Math.min(hi[m], most); }
       }
       if (!ok) continue;
       let count = 1; for (const m of M) count *= hi[m] - lo[m] + 1;
@@ -316,7 +318,8 @@ const SERoute = (() => {
     if (axes.some(a => a.length !== 2)) return { error: '零件属性组合未识别。' };
     const owner = {}; L.forEach((l, i) => l.forEach(lv => lv.slots.forEach(s => { (owner[s.m] = owner[s.m] || new Set()).add(i); })));
     const shared = Object.entries(owner).filter(([, s]) => s.size > 1).map(([m]) => m);
-    const C = L.map(l => partCandidates(l, gatesAll, prices, extra, mode, opts.limit || 4000, !!opts.extraAll));
+    const C = L.map(l => partCandidates(l, gatesAll, prices, extra, mode, opts.limit || 4000, !!opts.extraAll, opts.maxBuy));
+    if (opts.maxBuy && C.some(c => !c.list.length)) return { error: '每种材料限购下凑不出升级路线。', capped: true };
     if (exact) {
       for (const [g, gt] of gatesAll.entries()) {
         const top = topStats(L, gt.cs, gt.star), topPR = opts.pr(top);

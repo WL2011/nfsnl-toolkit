@@ -4,6 +4,9 @@
  *  - 新增「采购清单」：每道 PR 锁前要买什么、累计花费、六件最终状态；可选赛事版本、目标锁、优先省总积分 / 商店采购
  *  - 「计入已获得」：把材料记录里已获得（已买）的材料当作手里已有。买的是方案里本来要买的：数字立刻更新、不重算；
  *    买多了、买了方案外的、撤销或重置：停止点击 1.2 秒后零件目标（最省钱方案）和采购清单一起重算
+ *  - 零件目标：最省钱方案 / 智能配置 / 全紫 4（全紫 5 不再显示）。智能配置 = 比最省钱至多贵 5%、但每种材料买得最少
+ *    的方案（商店每次刷新只有 2 个灰、2 个绿、1 个套件格子，随机六种之一，同一种买太多很难刷到），见 se-worker.js
+ *    smartPlan；选它时下方采购清单也按智能方案算
  * 求解在 Web Worker（assets/se-worker.js）里跑，结果按参数缓存在浏览器里。数据：data/seplan/（tools/seplan.js 生成）
  */
 (function () {
@@ -29,7 +32,7 @@
   const jobs = {};
   function solve(tag, ver, msg) {
     const own = msg.owned ? Object.entries(msg.owned).filter(([, n]) => n > 0).sort().map(([k, n]) => k + ':' + n).join(',') : '';
-    const key = [ver, msg.f, msg.last, msg.mode, msg.scope, own].join('|');
+    const key = [ver, msg.f, msg.last, msg.mode, msg.scope, own, msg.smart ? 'smart' : ''].join('|');
     const hit = cacheGet(key); if (hit) return Promise.resolve(hit);
     if (jobs[tag]) { jobs[tag].w.terminate(); jobs[tag].reject(new Error('cancelled')); }
     return new Promise((resolve, reject) => {
@@ -51,8 +54,8 @@
     if (!def) return;
     const orig = { onLoad: def.onLoad };
     Object.assign(def.data, {
-      planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'last', planOwned: true, planBusy: false, plan: null,
-      aimState: '', aimPlan: null, need: {}, dropOf: {}, boardExtra: [],
+      planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'last', planOwned: true, planSmart: false, planBusy: false, plan: null,
+      aimState: '', aimPlan: null, smartState: '', aimSmart: null, need: {}, dropOf: {}, boardExtra: [],
     });
 
     Object.assign(def, {
@@ -60,18 +63,23 @@
         const id = o && o.id, notes = wx.getStorageSync('SENoteMulti') || {}, savedAim = id && notes[id] && notes[id].aim;
         orig.onLoad.call(this, o);
         if (!this.data.se_item) return;
-        const shown = (this.data.aims || []).slice(-2).map(a => a.id);
-        if (savedAim === 'cheap') this.setAim('cheap', true); // the original onLoad resets unknown aims and saves that, so save it back
-        else if (!shown.includes(this.data.SESelectedPartMode) && shown.length) this.setAim(shown[shown.length - 1], true);
+        // of the mini program's aims only 全紫 4 (second to last) is shown; a saved 全紫 5 or older aim becomes the smart plan
+        if (savedAim === 'cheap' || savedAim === 'smart') this.setAim(savedAim, true); // the original onLoad resets unknown aims and saves that, so save it back
+        else if (this.data.SESelectedPartMode !== this.purpleAim()) this.setAim('smart', true);
         else this.refreshNeed();
         this.planInit();
       },
       // ---- aims ---------------------------------------------------------------------------
       selectMode(ev) { this.setAim(ev.currentTarget.dataset.idx, true); },
+      purpleAim() { const a = this.data.aims || []; return a.length > 1 ? a[a.length - 2].id : a.length ? a[0].id : null; },
       setAim(aim, save) {
-        const upd = { SESelectedPartMode: aim };
-        if (aim !== 'cheap') upd.partModeSum = this.data.partModeSumObj[aim];
+        const upd = { SESelectedPartMode: aim }, smart = aim === 'smart';
+        if (aim !== 'cheap' && !smart) upd.partModeSum = this.data.partModeSumObj[aim];
+        // the purchase list follows the chosen target: smart target -> smart list, cheapest -> cheapest list
+        const relist = (smart || aim === 'cheap') && smart !== this.data.planSmart;
+        if (relist) upd.planSmart = smart;
         this.setData(upd);
+        if (relist && this.data.planOn) this.runPlan();
         if (save) {
           const m = wx.getStorageSync('SENoteMulti') || {}, id = this.data.cur_id;
           m[id] ? (m[id].aim = aim) : (m[id] = { aim, m: this.data.OwnedSEMaterials, d: new Date() });
@@ -83,8 +91,8 @@
       refreshNeed() {
         const d = this.data, owned = d.OwnedSEMaterials || {}, need = {}, drop = {}, extra = [];
         let rest = [0, 0, 0], credit = 0;
-        if (d.SESelectedPartMode === 'cheap') {
-          const p = d.aimPlan && d.aimPlan.ok ? d.aimPlan : null;
+        if (d.SESelectedPartMode === 'cheap' || d.SESelectedPartMode === 'smart') {
+          const p0 = d.SESelectedPartMode === 'smart' ? d.aimSmart : d.aimPlan, p = p0 && p0.ok ? p0 : null;
           for (const i of SLOTS) { need[i] = 0; drop[i] = 0; }
           const used = {};
           if (p) for (const it of p.items) {
@@ -156,7 +164,7 @@
         const vers = idx.cars[this.data.cur_id] || [];
         // data version + solver code version (generated/config.js): a new solver must not reuse old workers or old cached results
         this.ver = idx.ver + '.' + ((window.__APPCFG__ || {}).seplanCode || ''); this.vers = vers;
-        if (!vers.length) { this.setData({ planOn: false, aimState: 'none' }); if (this.data.SESelectedPartMode === 'cheap') this.setAim((this.data.aims || []).slice(-1)[0].id, true); return; }
+        if (!vers.length) { this.setData({ planOn: false, aimState: 'none', smartState: 'none' }); if (['cheap', 'smart'].includes(this.data.SESelectedPartMode)) this.setAim(this.purpleAim(), true); return; }
         const saved = (wx.getStorageSync('SEPlanVer') || {})[this.data.cur_id];
         const v = Math.max(0, vers.findIndex(x => x.k === saved));
         this.setData({
@@ -182,21 +190,23 @@
       planPickScope(ev) { this.setData({ planScope: ev.currentTarget.dataset.v }); this.runPlan(); },
       planPickMode(ev) { this.setData({ planMode: ev.currentTarget.dataset.v }); this.runPlan(); },
       planPickOwned(ev) { this.setData({ planOwned: ev.currentTarget.dataset.v === 'on' }); this.runAim(true); this.runPlan(); },
+      planPickSmart(ev) { this.setData({ planSmart: ev.currentTarget.dataset.v === 'smart' }); this.runPlan(); },
       // the material record changed (slot i, +1 got / -1 undo). A material the plan was going to buy anyway leaves
       // that plan the cheapest one, so it is just moved from "to buy" to "got" at once, with no re-plan. Anything else
       // (bought beyond the plan or outside it, undo, reset) re-plans once the taps stop.
       ownedChanged(i, delta) {
         if (!this.data.planOn || !this.data.planOwned) return;
         const stale = this._stale || (this._stale = {});
-        for (const k of ['aimPlan', 'plan']) {
+        for (const k of ['aimPlan', 'aimSmart', 'plan']) {
           const p = this.data[k];
           if (delta > 0 && p && p.ok && this.takeFromPlan(k, p, i)) continue;
           stale[k] = true;
         }
         clearTimeout(this._ownedT);
-        if (stale.aimPlan || stale.plan) this._ownedT = setTimeout(() => {
+        if (stale.aimPlan || stale.aimSmart || stale.plan) this._ownedT = setTimeout(() => {
           const s = this._stale; this._stale = {};
-          if (s.aimPlan) this.runAim(true);
+          if (s.aimPlan) this.runAim(true, 'cheap');
+          if (s.aimSmart) this.runAim(true, 'smart');
           if (s.plan) this.runPlan();
         }, 1200);
       },
@@ -231,19 +241,23 @@
       ownedMsg() { return this.data.planOwned ? Object.fromEntries(Object.entries(this.data.OwnedSEMaterials || {}).filter(([, n]) => n > 0)) : null; },
       // aim = the last lock only, fewest shop credits (same as the purchase list's default), with the recorded
       // material counted as in hand; keep = leave the current target on screen until the new one is ready
-      runAim(keep) {
+      // which: 'cheap' / 'smart' / both (default)
+      runAim(keep, which) {
         const x = this.vers[this.data.planVer];
-        if (!keep) { this.setData({ aimState: 'busy', aimPlan: null }); this.refreshNeed(); }
-        solve('aim:' + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: 'last', owned: this.ownedMsg() }).then(r => {
-          r = withNote(x.k, r);
-          this.setData({ aimPlan: r, aimState: r.ok ? 'ok' : 'err' }); this.refreshNeed();
-        }, () => {});
+        for (const kind of which ? [which] : ['cheap', 'smart']) {
+          const smart = kind === 'smart', pk = smart ? 'aimSmart' : 'aimPlan', sk = smart ? 'smartState' : 'aimState';
+          if (!keep) { this.setData({ [sk]: 'busy', [pk]: null }); this.refreshNeed(); }
+          solve((smart ? 'smart:' : 'aim:') + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: 'last', owned: this.ownedMsg(), smart }).then(r => {
+            r = withNote(x.k, r);
+            this.setData({ [pk]: r, [sk]: r.ok ? 'ok' : 'err' }); this.refreshNeed();
+          }, () => {});
+        }
       },
       runPlan() {
         const x = this.vers[this.data.planVer];
         this.setData({ planBusy: true });
         const owned = this.ownedMsg();
-        solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned }).then(r => {
+        solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned, smart: this.data.planSmart }).then(r => {
           r = withNote(x.k, r);
           this.setData({ plan: r, planBusy: false });
         }, () => {});
