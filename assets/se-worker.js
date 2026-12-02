@@ -1,7 +1,8 @@
 /*
  * 采购清单求解 Web Worker：在后台线程里跑 se-route.js（Codex 采购计算器 v3 的求解器，加了按 PR 公式过锁），
  * 过锁用 se-prformula.js（Codex 从 9.6.0 原生代码整理的车库 PR 公式：最终三围 → 车库 PR），
- * 返回已经整理好的显示数据。消息：{ f, last, mode, scope } → { ok, ... } 或 { error }
+ * 返回已经整理好的显示数据。消息：{ f, last, mode, scope, owned } → { ok, ... } 或 { error }
+ * owned（可选）= 肝它里记录的已获得材料 { 槽位: 数量 }，算作每道锁前都已在手、不用再买
  */
 const VER = new URLSearchParams(self.location.search).get('v') || '';
 importScripts('se-route.js?v=' + VER, 'se-prformula.js?v=' + VER);
@@ -20,21 +21,46 @@ function mpIdx(id) {
 let index = null;
 const getJSON = url => fetch(url).then(r => { if (!r.ok) throw new Error('数据下载失败（' + r.status + '）'); return r.json(); });
 
+// game material id of a mini program slot (inverse of mpIdx), with the event's own id prefix (e.g. "LTS_")
+function slotId(slot, prefix) {
+  const p = slot % 10; if (p < 1 || p > 6) return null;
+  if (slot > 100) return prefix + 'MATERIAL_CONV_' + ((p - 1) * 5 + 1);
+  if (slot > 20 && slot < 30) return prefix + 'MATERIAL_' + ((p - 1) * 5 + 2);
+  if (slot > 10 && slot < 20) return prefix + 'MATERIAL_' + ((p - 1) * 5 + 1);
+  return null;
+}
+// materials the player already has (the 肝它 board's 已获得: bought so far) -> { game id: count }
+function ownedExtra(owned, event) {
+  const ids = Object.keys(event.prices || {}), m = ids.map(id => /^(.*?)MATERIAL_(?:CONV_)?\d+$/.exec(id)).find(Boolean);
+  const prefix = m ? m[1] : '', out = {};
+  for (const [slot, n] of Object.entries(owned || {})) {
+    const id = slotId(+slot, prefix);
+    if (id && n > 0 && ids.includes(id)) out[id] = (out[id] || 0) + n;
+  }
+  return out;
+}
+
 self.onmessage = async ev => {
   // scope 'last': only the target lock (all earlier rewards counted, earlier locks ignored) — the default;
   // scope 'route': every lock up to the target must be passed
-  const { f, last, mode, scope = 'last' } = ev.data, single = scope !== 'route';
+  // owned: material the player already has (counted as free at every lock), to re-plan after buying
+  const { f, last, mode, scope = 'last', owned } = ev.data, single = scope !== 'route';
   try {
     if (!index) index = await getJSON('../data/seplan/index.json?v=' + VER);
     const s = await getJSON('../data/seplan/ev/' + f + '.json?v=' + VER);
     const pr = prOf(s.event.cid);
     const data = { events: { [s.k]: s.event }, nodes: s.nodes, curves: s.curves };
-    const v = SERoute.solve(data, s.k, last, {}, mode, single ? { pr, single: true } : { pr });
+    const extra = ownedExtra(owned, s.event), withOwned = Object.keys(extra).length > 0;
+    const v = SERoute.solve(data, s.k, last, extra, mode, single ? { pr, single: true, extraAll: true } : { pr, extraAll: true });
     if (v.error) { postMessage({ error: v.error }); return; }
     // the other scope, as a reference figure (optional)
     let ref = null;
-    try { const q = SERoute.solve(data, s.k, last, {}, mode, single ? { pr, timeLimit: 4000 } : { pr, single: true }); if (!q.error) ref = { shop: q.shop, total: q.total }; } catch (e) { /* optional */ }
-    postMessage({ ...view(v, ref, s, data, mode, pr), scope: single ? 'last' : 'route' });
+    try { const q = SERoute.solve(data, s.k, last, extra, mode, single ? { pr, timeLimit: 4000, extraAll: true } : { pr, single: true, extraAll: true }); if (!q.error) ref = { shop: q.shop, total: q.total }; } catch (e) { /* optional */ }
+    const out = view(v, ref, s, data, mode, pr);
+    // owned material this plan does not use (bought too many, or not needed)
+    const name = id => String(index.names[id] || id).replace(/^限时\s*/, '');
+    const spare = withOwned ? Object.entries(extra).map(([id, n]) => [id, n - ((v.items[id] || {}).bonus || 0)]).filter(([, n]) => n > 0).map(([id, n]) => name(id) + ' ×' + n) : [];
+    postMessage({ ...out, scope: single ? 'last' : 'route', withOwned, spare });
   } catch (e) {
     postMessage({ error: e && e.name === 'PREvidenceError' ? 'PR 公式不认识这张车卡（' + e.message + '），暂时算不了。' : '计算出错：' + (e && e.message || e) });
   }
@@ -62,7 +88,7 @@ function view(v, ref, s, data, mode, pr) {
     const change = h.states.map((st, j) => !prev || st.lv !== prev.states[j].lv || st.mask !== prev.states[j].mask ? TYPES[j] + '：' + desc(h.ids[j], st.mask) : null).filter(Boolean);
     return { day: h.day, race: h.race, wall: h.wall, star: h.star, pr: pr(h.stats), stats: h.stats.map(x => Math.floor(x - 1e-3)), buys: buys(h.purchases), shop: h.shop, cum: mode === 'shop' ? h.paid : h.total, change };
   });
-  const items = Object.entries(v.items).map(([id, z]) => ({ id, name: name(id), idx: mpIdx(id), gross: z.gross, free: z.free, buy: z.buy, unit: z.unit }))
+  const items = Object.entries(v.items).map(([id, z]) => ({ id, name: name(id), idx: mpIdx(id), gross: z.gross, free: z.free, used: z.bonus || 0, buy: z.buy, unit: z.unit }))
     .sort((a, b) => (a.idx ?? 999) - (b.idx ?? 999) || b.buy - a.buy);
   const tier = [0, 0, 0]; for (const it of items) if (it.idx != null) tier[it.idx < 20 ? 0 : it.idx < 30 ? 1 : 2] += it.buy;
   const last = v.history[v.history.length - 1];

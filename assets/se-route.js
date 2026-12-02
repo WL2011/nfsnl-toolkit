@@ -189,11 +189,12 @@ const SERoute = (() => {
   }
 
   /* ---------- candidates per part ---------- */
-  function partCandidates(L, gates, prices, extra, mode, limit) {
+  // extraAll: the extra material is already in hand, so it counts at every lock (not only the last one)
+  function partCandidates(L, gates, prices, extra, mode, limit, extraAll) {
     const ords = L.map(order), G = gates.length, mats = new Set();
     L.forEach(l => l.slots.forEach(s => mats.add(s.m)));
     const M = [...mats];
-    const freeAt = g => { const f = {}; for (const m of M) f[m] = (gates[g].free[m] || 0) + (g === G - 1 ? (extra[m] || 0) : 0); return f; };
+    const freeAt = g => { const f = {}; for (const m of M) f[m] = (gates[g].free[m] || 0) + (extraAll || g === G - 1 ? (extra[m] || 0) : 0); return f; };
     const F = gates.map((_, g) => freeAt(g));
     const out = new Map(); let truncated = false;
     for (const cap of finals(L, ords)) {
@@ -308,7 +309,7 @@ const SERoute = (() => {
     if (axes.some(a => a.length !== 2)) return { error: '零件属性组合未识别。' };
     const owner = {}; L.forEach((l, i) => l.forEach(lv => lv.slots.forEach(s => { (owner[s.m] = owner[s.m] || new Set()).add(i); })));
     const shared = Object.entries(owner).filter(([, s]) => s.size > 1).map(([m]) => m);
-    const C = L.map(l => partCandidates(l, gatesAll, prices, extra, mode, opts.limit || 4000));
+    const C = L.map(l => partCandidates(l, gatesAll, prices, extra, mode, opts.limit || 4000, !!opts.extraAll));
     if (exact) {
       for (const [g, gt] of gatesAll.entries()) {
         const top = topStats(L, gt.cs, gt.star), topPR = opts.pr(top);
@@ -408,7 +409,7 @@ const SERoute = (() => {
     // the coarse plan also passes every lock under the fine references; use it when the fine search found nothing better
     if (coarse && (!bestAll || bestAll.cost[0] > upper + EPS)) return { ...coarse, optimal: coarse.optimal && !searchCut, searchCut };
     if (!bestAll) return { error: '在现有积分货架、锁前奖励与星级下，找不到能过每道锁的六件升级路线；这不代表实际过不去。' };
-    return report(base, gatesAll, L, bestAll, extra, mode, { shared, truncated: C.some(x => x.truncated) || searchCut, approx: exact && G > 1 });
+    return report(base, gatesAll, L, bestAll, extra, mode, { shared, truncated: C.some(x => x.truncated) || searchCut, approx: exact && G > 1, extraAll: !!opts.extraAll });
   }
 
   /* ---------- turn the chosen routes into a purchase plan ---------- */
@@ -419,7 +420,7 @@ const SERoute = (() => {
   function report(base, gates, L, sol, extra, mode, flags) {
     const G = gates.length, sel = sol.sel, prices = base.prices;
     const R = g => sel.map(c => c.route[g]);
-    const freeAt = g => { const f = { ...gates[g].free }; if (g === G - 1) for (const [m, n] of Object.entries(extra)) f[m] = (f[m] || 0) + n; return f; };
+    const freeAt = g => { const f = { ...gates[g].free }; if (flags.extraAll || g === G - 1) for (const [m, n] of Object.entries(extra)) f[m] = (f[m] || 0) + n; return f; };
     const ords = L.map(l => l.map(order)), fin = L.map((l, i) => finals(l, ords[i]));
     const axesIx = AX.map((_, j) => L.map((l, i) => AX.indexOf(l[0].attr) === j ? i : -1).filter(i => i >= 0));
     const allowed = (i, s, star) => { for (let lv = 0; lv < s.lv; lv++) if (!L[i][lv].canUp || star < L[i][lv].star) return false; return true; };

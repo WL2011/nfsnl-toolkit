@@ -2,6 +2,7 @@
  * 肝它（特殊赛零件计算器）升级：
  *  - 零件目标去掉最左侧的配置，新增「最省钱方案」：目标 = 全程最省积分路线（Codex 采购计算器 v3 求解器）所需的材料
  *  - 新增「采购清单」：每道 PR 锁前要买什么、累计花费、六件最终状态；可选赛事版本、目标锁、优先省总积分 / 商店采购
+ *  - 「计入已获得」：把上方材料记录里已获得（已买）的材料当作手里已有，改动记录后自动重算剩下最省怎么买
  * 求解在 Web Worker（assets/se-worker.js）里跑，结果按参数缓存在浏览器里。数据：data/seplan/（tools/seplan.js 生成）
  */
 (function () {
@@ -26,7 +27,8 @@
   // one worker per job, so a stale job can be cancelled by terminating it
   const jobs = {};
   function solve(tag, ver, msg) {
-    const key = [ver, msg.f, msg.last, msg.mode, msg.scope].join('|');
+    const own = msg.owned ? Object.entries(msg.owned).filter(([, n]) => n > 0).sort().map(([k, n]) => k + ':' + n).join(',') : '';
+    const key = [ver, msg.f, msg.last, msg.mode, msg.scope, own].join('|');
     const hit = cacheGet(key); if (hit) return Promise.resolve(hit);
     if (jobs[tag]) { jobs[tag].w.terminate(); jobs[tag].reject(new Error('cancelled')); }
     return new Promise((resolve, reject) => {
@@ -34,7 +36,7 @@
       jobs[tag] = { w, reject };
       w.onmessage = e => { w.terminate(); delete jobs[tag]; if (e.data.ok) cachePut(key, e.data); resolve(e.data); };
       w.onerror = e => { w.terminate(); delete jobs[tag]; resolve({ error: '计算出错：' + (e.message || '后台线程失败') }); };
-      w.postMessage(msg);
+      try { w.postMessage(msg); } catch (e) { w.terminate(); delete jobs[tag]; resolve({ error: '计算出错：' + (e.message || e) }); }
     });
   }
   // known special case (integration notes §7): the engine shard is neither sold nor a first-clear reward here
@@ -48,7 +50,7 @@
     if (!def) return;
     const orig = { onLoad: def.onLoad };
     Object.assign(def.data, {
-      planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'last', planBusy: false, plan: null,
+      planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'last', planOwned: true, planBusy: false, plan: null,
       aimState: '', aimPlan: null, need: {}, dropOf: {}, boardExtra: [],
     });
 
@@ -108,11 +110,13 @@
         wx.setStorageSync('SENoteMulti', m);
       },
       add(ev) {
+        // no cap at the target: a material bought beyond the plan (or not in it) is recorded too, so the purchase list
+        // can re-plan around it
         const i = ev.currentTarget.dataset.idx, owned = { ...this.data.OwnedSEMaterials };
-        if ((owned[i] || 0) >= (this.data.need[i] || 0) - (this.data.dropOf[i] || 0)) return;
+        const wasDone = this.data.sumcredit[3] === 0;
         owned[i] = (owned[i] || 0) + 1;
-        this.setData({ OwnedSEMaterials: owned }); this.saveOwned(owned); this.refreshNeed();
-        if (this.data.sumcredit[3] === 0) {
+        this.setData({ OwnedSEMaterials: owned }); this.saveOwned(owned); this.refreshNeed(); this.ownedChanged();
+        if (!wasDone && this.data.sumcredit[3] === 0) {
           const self = this;
           wx.showModal({
             title: '完美提车', content: '恭喜您已经达到预定目标，完美提车！是否结束正在跑的[' + (this.data.carname || '') + ']赛事（点“取消”后仍可以手动结束赛事）？',
@@ -123,14 +127,14 @@
       sub(ev) {
         const i = ev.currentTarget.dataset.idx, owned = { ...this.data.OwnedSEMaterials };
         if (!(owned[i] > 0)) return;
-        owned[i]--; this.setData({ OwnedSEMaterials: owned }); this.saveOwned(owned); this.refreshNeed();
+        owned[i]--; this.setData({ OwnedSEMaterials: owned }); this.saveOwned(owned); this.refreshNeed(); this.ownedChanged();
       },
       reset() {
         const self = this;
         wx.showModal({
           title: '是否重置', content: '是否重置正在跑的[' + (this.data.carname || '') + ']赛事？【注意】重置后所有记录的材料数据将被清空。',
           confirmText: '重置', confirmColor: '#ff0000', cancelText: '取消',
-          success(r) { if (!r.confirm) return; const z = {}; for (const i of SLOTS) z[i] = 0; self.setData({ OwnedSEMaterials: z }); self.saveOwned(z); self.refreshNeed(); },
+          success(r) { if (!r.confirm) return; const z = {}; for (const i of SLOTS) z[i] = 0; self.setData({ OwnedSEMaterials: z }); self.saveOwned(z); self.refreshNeed(); self.ownedChanged(); },
         });
       },
       finishRace() {
@@ -171,6 +175,12 @@
       planPickGate(ev) { this.setData({ planGate: Number(ev.detail.value) }); this.runPlan(); },
       planPickScope(ev) { this.setData({ planScope: ev.currentTarget.dataset.v }); this.runPlan(); },
       planPickMode(ev) { this.setData({ planMode: ev.currentTarget.dataset.v }); this.runPlan(); },
+      planPickOwned(ev) { this.setData({ planOwned: ev.currentTarget.dataset.v === 'on' }); this.runPlan(); },
+      // the material record changed: re-plan shortly after the last tap (only when the list counts it)
+      ownedChanged() {
+        if (!this.data.planOn || !this.data.planOwned) return;
+        clearTimeout(this._ownedT); this._ownedT = setTimeout(() => this.runPlan(), 700);
+      },
       // aim = the last lock only, fewest shop credits (same as the purchase list's default)
       runAim() {
         const x = this.vers[this.data.planVer];
@@ -183,7 +193,9 @@
       runPlan() {
         const x = this.vers[this.data.planVer];
         this.setData({ planBusy: true });
-        solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope }).then(r => {
+        // plain copy: the page data is a reactive proxy, which a worker message cannot carry
+        const owned = this.data.planOwned ? Object.fromEntries(Object.entries(this.data.OwnedSEMaterials || {}).filter(([, n]) => n > 0)) : null;
+        solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned }).then(r => {
           r = withNote(x.k, r);
           this.setData({ plan: r, planBusy: false });
         }, () => {});
