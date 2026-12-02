@@ -415,10 +415,43 @@ const SERoute = (() => {
       }
     };
     dfs(new Array(gatesAll.length));
+    // Same price, spread more evenly (2026-12-02). The search only builds lock targets from the highest stat each price
+    // can buy, so a pair of parts that costs the same but gives a little less of that stat (5 engine shards + 1 turbo
+    // shard instead of 6 engine shards) never shows up as its own plan. Per axis, keep its price and try every pair of
+    // that exact price: take the most even one whose exact garage PR still passes every lock. Repeat until stable.
+    function polish(sol) {
+      const statsAt = (sel, g) => [0, 1, 2].map(j => project(gatesAll[g].cs[j], sel[axes[j][0]].prof[g] + sel[axes[j][1]].prof[g]));
+      for (let round = 0, moved = true; moved && round < 6; round++) {
+        moved = false;
+        for (let j = 0; j < 3; j++) {
+          const [ia, ib] = axes[j], cur = sol.pairs[j], c0 = cur.cost[0];
+          let best = cur;
+          for (const a of C[ia].list) {
+            if (a.cost[0] > c0 + EPS) break;
+            for (const b of C[ib].list) {
+              const s0 = a.cost[0] + b.cost[0];
+              if (s0 > c0 + EPS) break;
+              if (s0 < c0 - EPS) continue;
+              const c = [s0, a.cost[1] + b.cost[1]], bal = a.shop * a.shop + b.shop * b.shop;
+              if (!better(c, bal, best)) continue;
+              const sel = sol.sel.slice(); sel[ia] = a; sel[ib] = b;
+              if (gatesAll.every((gt, g) => opts.pr(statsAt(sel, g)) >= gt.wall)) best = { a, b, cost: c, bal };
+            }
+          }
+          if (best !== cur) {
+            sol.sel = sol.sel.slice(); sol.sel[ia] = best.a; sol.sel[ib] = best.b; sol.pairs = sol.pairs.slice(); sol.pairs[j] = best;
+            sol.bal += best.bal - cur.bal; sol.cost = [sol.cost[0], sol.cost[1] + best.cost[1] - cur.cost[1]]; moved = true;
+          }
+        }
+      }
+      // the lock thresholds the plan is re-timed against: the stats it really reaches
+      if (sol.pick) sol.pick = gatesAll.map((gt, g) => { const st = statsAt(sol.sel, g); return [...st, opts.pr(st), 'polish']; });
+    }
     const searchCut = nodes > (opts.maxNodes || 4000) || timedOut;
     // the coarse plan also passes every lock under the fine references; use it when the fine search found nothing better
     if (coarse && (!bestAll || bestAll.cost[0] > upper + EPS)) return { ...coarse, optimal: coarse.optimal && !searchCut, searchCut };
     if (!bestAll) return { error: '在现有积分货架、锁前奖励与星级下，找不到能过每道锁的六件升级路线；这不代表实际过不去。' };
+    if (exact) polish(bestAll);
     return report(base, gatesAll, L, bestAll, extra, mode, { shared, truncated: C.some(x => x.truncated) || searchCut, approx: exact && G > 1, extraAll: !!opts.extraAll });
   }
 
