@@ -536,11 +536,14 @@ const DATA_INJECT = {
     + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0}))cars[++id]=c});`
     + `Object.keys(imgs).forEach(function(k){if(cars[k]&&!cars[k].img)cars[k].img=imgs[k]})`
     + `})(module.exports.cars,${noMeta(ovr.cars)},${JSON.stringify(ovr.images || {})});`,
-  // SEs known only by name and length (no stage data yet): sesX, so lists show "7 天『name』" without an SE page
-  'data/ses.js': `;(function(ex,list){${OVR_RES}`
+  // ses: full SE entries decoded from the game data (shape of data/ses.js), used while the mini program has none
+  // for that car; they replace a sesX stub.
+  // sesX: SEs known only by name and length (no stage data yet), so lists show "7 天『name』" without an SE page
+  'data/ses.js': `;(function(ex,full,list){${OVR_RES}`
+    + `full.forEach(function(s){var id=res(s.car);if(id===undefined||ex.ses[id])return;var e=Object.assign({},s);delete e.car;ex.ses[id]=e;delete ex.sesX[id]});`
     + `list.forEach(function(s){var id=res(s.car);if(id===undefined||ex.ses[id]||ex.sesX[id])return;`
     + `ex.sesX[id]={Type:s.Type,Name:s.Name,drops:Array.apply(null,Array(s.days)).map(function(_,i){return i+1})}})`
-    + `})(module.exports,${noMeta(ovr.sesX)});`,
+    + `})(module.exports,${noMeta(ovr.ses)},${noMeta(ovr.sesX)});`,
   'data/activity.js': `;(function(ex,sn,acts){${OVR_RES}`
     + `Object.keys(sn).forEach(function(v){var o=sn[v];if(Object.keys(ex.sesNew).some(function(k){return ex.sesNew[k].Date===o.Date}))return;`
     + `ex.sesNew[v]={Date:o.Date,events:o.events.map(function(e){return{Date:e.Date,events:res(e.events)}})}});`

@@ -2,7 +2,7 @@
   "_note": "Data published in the Reddit patch notes before the mini program updates. tools/build.js merges it into data/data.js and data/under.js. A car is added only when no mini program car name contains its name. A UGR week is added only when the mini program has no week with that date. In weeks, cars may be given by id or by Name. Remove entries once the mini program has them.",
   "cars": [
     {
-      "_source": "TU89 patch notes (2026-11-30). Stock and tuned stats are not published (the tuned rows in the notes are wrong), so Orig and Tuned are 0.",
+      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP). PR from TU89 patch notes.",
       "Name": "BUGATTI Tourbillon",
       "Name1041": "BUGATTI Tourbillon",
       "Name3076": "BUGATTI Tourbillon",
@@ -10,9 +10,9 @@
       "img": "https://preview.redd.it/patch-notes-nfsnl-frosted-and-furious-30-11-2026-v0-toptdbxfb54i1.png?width=1080&crop=smart&auto=webp&s=189330a0b29fd8d378c97def2caed5bb268ac179",
       "Name2052": "布加迪 Tourbillon",
       "BPs": [0, 0, 60, 45, 45, 60, 60, 85],
-      "Orig": [0, 0, 0],
+      "Orig": [8565, 10000, 9468],
       "Max": [12464, 13320, 13150],
-      "Tuned": [0, 0, 0],
+      "Tuned": [13156, 15540, 15585],
       "PR": [1030, 1238, 0],
       "PR3": [1129, 1179, 1210],
       "Type": 5,
@@ -24,10 +24,13 @@
       "inPC": false,
       "Startup": [0, 0, 0, 0, 0, 0, 0, 1, 2, 0],
       "Waste": 0,
-      "NeedTools": 20
+      "NeedTools": 20,
+      "TunedTS": [12636, 12810, 12983],
+      "TunedAcc": [13875, 14430, 14985],
+      "TunedNitro": [13758, 14367, 14976]
     },
     {
-      "_source": "TU89 patch notes. Stock stats not published, so Orig is 0. Tuned = +4 TP row; +1 TP top speed and +3 TP top speed are interpolated from the +2/+4 rows.",
+      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP). PR from TU89 patch notes.",
       "Name": "FORD Mustang GTD",
       "Name1041": "FORD Mustang GTD",
       "Name3076": "FORD Mustang GTD",
@@ -35,9 +38,9 @@
       "img": "https://preview.redd.it/patch-notes-nfsnl-frosted-and-furious-30-11-2026-v0-al3o9hqlb54i1.png?width=1080&crop=smart&auto=webp&s=643f58370e354d3ac168e5b0975a4aef52535fad",
       "Name2052": "福特 Mustang GTD",
       "BPs": [0, 0, 60, 30, 40, 50, 50, 75],
-      "Orig": [0, 0, 0],
+      "Orig": [5400, 6900, 7073],
       "Max": [8631, 11236, 11423],
-      "Tuned": [9608, 13157, 16570],
+      "Tuned": [11587, 13420, 15124],
       "PR": [770, 1052, 0],
       "PR3": [906, 958, 998],
       "Type": 4,
@@ -49,21 +52,21 @@
       "inPC": false,
       "Startup": [0, 0, 0, 0, 0, 1, 1, 2, 0, 0],
       "Waste": 0,
-      "TunedTS": [8875, 9119, 9364],
-      "TunedAcc": [11716, 12196, 12677],
-      "TunedNitro": [12710, 13996, 15283],
+      "TunedTS": [9369, 10109, 10848],
+      "TunedAcc": [11781, 12327, 12874],
+      "TunedNitro": [12348, 13273, 14199],
       "NeedTools": 20
     },
     {
-      "_source": "TU89 patch notes, Crew Stash car. Stock stats not published, so Orig is 0.",
+      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max stats, blueprints, mechanic points. PR from TU89 patch notes. Crew Stash car.",
       "Name": "PORSCHE 959 S",
       "Name1041": "PORSCHE 959 S",
       "Name3076": "PORSCHE 959 S",
       "ShortName": "959 S",
       "img": "https://preview.redd.it/patch-notes-nfsnl-frosted-and-furious-30-11-2026-v0-lkx50hdob54i1.png?width=1080&crop=smart&auto=webp&s=7c5a32067e3da0ba38b57e7dcb17c1d2ce00ca42",
       "Name2052": "保时捷 959 S",
-      "BPs": [0, 40, 25, 30, 35, 50, 0, 0],
-      "Orig": [0, 0, 0],
+      "BPs": [0, 40, 25, 30, 50, 50, 0, 0],
+      "Orig": [5325, 4100, 4948],
       "Max": [8738, 8619, 9112],
       "Tuned": [0, 0, 0],
       "PR": [695, 959, 0],
@@ -71,7 +74,7 @@
       "Type": 1,
       "BPColor": 3,
       "colorIndex": -2,
-      "MechExps": [0, 400, 250, 300, 350, 500, 0, 0],
+      "MechExps": [0, 400, 250, 300, 500, 500, 0, 0],
       "TunedExp": 0,
       "marketSold": -1,
       "inPC": false,
@@ -91,7 +94,7 @@
     "250": "https://preview.redd.it/2pvtwrzpm6vh1.png?width=1080&crop=smart&auto=webp&s=0a5aa322e98508093640440e437bd6218e384783",
     "251": "https://preview.redd.it/jqqxtf9tm6vh1.png?width=1080&crop=smart&auto=webp&s=2ff13df35c49d4f12cda683b65b3c17a4c38069b"
   },
-  "_seCovers": "SE page cover (car id or Name -> URL): the event art with the event title (lts_promo) from the game's UI texture packs (texturepacks_ui/lts_*.sba), saved in img/secovers/. Art that does not show the event car is skipped. New events not yet in the downloaded packs (Tourbillon) use the Reddit patch notes cover until then.",
+  "_seCovers": "SE page cover (car id or Name -> URL): the event art with the event title (lts_promo) from the game's UI texture packs (texturepacks_ui/lts_*.sba), saved in img/secovers/. Art that does not show the event car is skipped. New cars are keyed by Name, since their ids are assigned at build time.",
   "seCovers": {
     "26": "img/secovers/26.jpg",
     "30": "img/secovers/30.jpg",
@@ -278,7 +281,8 @@
     "245": "img/secovers/245.jpg",
     "246": "img/secovers/246.jpg",
     "249": "img/secovers/249.jpg",
-    "BUGATTI Tourbillon": "https://preview.redd.it/jntew2lrb54i1.png?width=1080&crop=smart&auto=webp&s=6ee3b71bd97ed2014194cde4a78e7a2eab3f543f"
+    "BUGATTI Tourbillon": "img/secovers/tourbillon.jpg",
+    "FORD Mustang GTD": "img/secovers/mustang-gtd.jpg"
   },
   "underground": [
     {
@@ -317,10 +321,44 @@
       "cars": [[111, 142, 71], [99, 30, 78], [119, 104, 37]]
     }
   ],
-  "sesX": [
-    {"_source": "TU89 patch notes", "car": "BUGATTI Tourbillon", "Type": 0, "Name": "Frosted and Furious", "days": 7},
-    {"_source": "TU89 patch notes", "car": "FORD Mustang GTD", "Type": 3, "Name": "Proving Grounds", "days": 7}
+  "_ses": "Full SE entries for data/ses.js (same shape as the mini program), used only while the mini program has no SE for that car. Remove once it does.",
+  "ses": [
+    {
+      "_source": "9.7.0 game data (lts_frost_and_furious). BPsBuyLimit inferred from the car class; parts = the standard upgrade ladder every recent Super/Hyper SE uses; recommanded (editorial) left empty.",
+      "car": "BUGATTI Tourbillon",
+      "BPstotal": 160,
+      "RankedBPs": [15,30],
+      "BPsBuyLimit": 60,
+      "BPPrice": 850,
+      "Type": 0,
+      "day_prices": [[20],[20],[15],[15],[15],[15],[0,60]],
+      "Name": "Frosted and Furious",
+      "PRLimited": [[1,5,982],[2,6,986],[3,7,995],[4,9,1017],[5,5,1022],[5,10,1029],[6,7,1036],[6,14,1042],[7,8,1063],[7,16,1077]],
+      "drops": [[12,14,13,12,16],[22,11,13,25,12,21],[26,23,11,24,15,22,11],[15,14,21,23,26,25,101,24,105],[11,103,104,106,12,16,102,15,13,14],[16,14,11,26,13,21,13,16,14,11,21,16,15,25],[21,25,24,26,16,23,15,16,23,24,103,25,21,106,23,999]],
+      "golds": [[7,16,10]],
+      "RRstage": [[3,2,[11,15,998]],[3,4,[12,16,998]],[3,6,[13,14,998]],[4,3,[11,15,998]],[4,6,[12,16,998]],[4,8,[13,14,998]],[5,3,[22,26,998]],[5,5,[21,25,998]],[5,8,[23,24,998]],[6,3,[21,25,998]],[6,10,[22,26,998]],[6,12,[23,24,998]],[7,4,[11,15,998]],[7,6,[12,16,998]],[7,11,[13,14,998]],[7,14,[21,25,998]]],
+      "parts": [[1,2,310],[1,3,211],[2,3,410],[2,4,230],[2,5,221],[3,4,440]],
+      "recommanded": []
+    },
+    {
+      "_source": "9.7.0 game data (lts_proving_mustang_gtd). BPsBuyLimit inferred from the car class; parts = the standard upgrade ladder every recent Super/Hyper SE uses; recommanded (editorial) left empty.",
+      "car": "FORD Mustang GTD",
+      "BPstotal": 140,
+      "RankedBPs": [15,30],
+      "BPsBuyLimit": 50,
+      "BPPrice": 600,
+      "Type": 3,
+      "day_prices": [[10],[15],[10],[10],[20],[15],[0,60]],
+      "Name": "Proving Grounds",
+      "PRLimited": [[1,5,726],[2,6,728],[3,7,734],[4,9,751],[5,5,757],[5,10,768],[6,7,776],[6,14,787],[7,8,816],[7,16,831]],
+      "drops": [[11,13,14,11,16],[21,12,14,25,11,22],[26,24,12,23,15,21,12],[15,13,22,24,26,25,102,23,105],[12,104,103,106,11,16,101,15,14,13],[16,13,12,26,14,22,14,16,13,12,22,16,15,25],[22,25,23,26,16,24,15,16,24,23,104,25,22,106,24,999]],
+      "golds": [[7,16,10]],
+      "RRstage": [[3,2,[11,15,998]],[3,4,[12,16,998]],[3,6,[13,14,998]],[4,3,[11,15,998]],[4,6,[12,16,998]],[4,8,[13,14,998]],[5,3,[22,26,998]],[5,5,[21,25,998]],[5,8,[23,24,998]],[6,3,[21,25,998]],[6,10,[22,26,998]],[6,12,[23,24,998]],[7,4,[11,15,998]],[7,6,[12,16,998]],[7,11,[13,14,998]],[7,14,[21,25,998]]],
+      "parts": [[1,2,310],[1,3,211],[2,3,410],[2,4,230],[2,5,221],[3,4,440]],
+      "recommanded": []
+    }
   ],
+  "sesX": [],
   "_activity_types": "0 SE start, 1 flashback slot, 2 replay race, 3 double rep, 4 all-access tuner trials; days given when more than 1",
   "sesNew": {
     "9.7.01": {
