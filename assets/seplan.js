@@ -149,7 +149,8 @@
         let idx;
         try { idx = await loadIndex(); } catch (e) { this.setData({ aimState: 'err', plan: { error: '采购清单数据加载失败，请检查网络后刷新。' } }); return; }
         const vers = idx.cars[this.data.cur_id] || [];
-        this.ver = idx.ver; this.vers = vers;
+        // data version + solver code version (generated/config.js): a new solver must not reuse old workers or old cached results
+        this.ver = idx.ver + '.' + ((window.__APPCFG__ || {}).seplanCode || ''); this.vers = vers;
         if (!vers.length) { this.setData({ planOn: false, aimState: 'none' }); if (this.data.SESelectedPartMode === 'cheap') this.setAim((this.data.aims || []).slice(-1)[0].id, true); return; }
         const saved = (wx.getStorageSync('SEPlanVer') || {})[this.data.cur_id];
         const v = Math.max(0, vers.findIndex(x => x.k === saved));

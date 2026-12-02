@@ -582,7 +582,13 @@ for (const p of appConfig.pages) {
   const w = (appConfig.page[p] || {}).window || {};
   pageCfg[r] = { title: w.navigationBarTitleText || '' };
 }
+// the purchase-list worker is started from code (not from index.html), so give it its own content version: the
+// browser then fetches a new worker / solver as soon as one of these files changes
+const seplanCode = require('crypto').createHash('md5')
+  .update(['se-worker.js', 'se-route.js', 'se-prformula.js'].map(f => fs.readFileSync(path.join(ROOT, 'assets', f), 'utf8')).join('\n'))
+  .digest('hex').slice(0, 8);
 const cfg = {
+  seplanCode,
   entry: appConfig.entryPagePath.replace(/\.html$/, ''),
   tabs: appConfig.tabBar.list.map(t => ({ route: t.pagePath.replace(/\.html$/, ''), text: t.text })).filter(t => KEEP.has(t.route)),
   pages: pageCfg,
