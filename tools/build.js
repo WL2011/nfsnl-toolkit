@@ -552,9 +552,12 @@ const DATA_INJECT = {
     + `ex.activity.unshift({ver:a.ver,acts:a.acts.map(function(x){return x.cars===undefined?x:Object.assign({},x,{cars:res(x.cars)})})})})`
     + `;(function(c){ex.seCovers={};Object.keys(c).forEach(function(k){var id=/^[0-9]+$/.test(k)?+k:res(k);if(id!==undefined)ex.seCovers[id]=c[k]})})(${JSON.stringify(ovr.seCovers || {})})`
     + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.sesNew || {})))},${noMeta(ovr.activity)});`,
-  // game version notes the mini program does not have yet, put before the existing ones (the list is newest first)
-  'data/vers.js': `;(function(ex,add){var o={};Object.keys(add).forEach(function(v){if(!(v in ex.versinfo))o[v]=add[v]});`
-    + `ex.versinfo=Object.assign(o,ex.versinfo)})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.versinfo || {})))});`,
+  // game version notes the mini program does not have yet, put before the existing ones (the list is newest first);
+  // versinfoCut: sentences to remove from a version's notes, then the trailing blank lines
+  'data/vers.js': `;(function(ex,add,cut){var o={};Object.keys(add).forEach(function(v){if(!(v in ex.versinfo))o[v]=add[v]});`
+    + `ex.versinfo=Object.assign(o,ex.versinfo);`
+    + `Object.keys(cut).forEach(function(v){var t=ex.versinfo[v];if(typeof t!=="string")return;cut[v].forEach(function(s){t=t.split(s).join("")});ex.versinfo[v]=t.replace(/\\s+$/,"")})`
+    + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.versinfo || {})))},${JSON.stringify(JSON.parse(noMeta(ovr.versinfoCut || {})))});`,
   'data/under.js': `;(function(ex,extra){${OVR_RES}`
     + `var ug=ex.underground,have={};ug.forEach(function(w){have[w.Date]=1});`
     + `extra.forEach(function(w){if(!have[w.Date])ug.push(Object.assign({},w,{cars:res(w.cars)}))});`
