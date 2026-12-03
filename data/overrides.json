@@ -359,6 +359,8 @@
     }
   ],
   "sesX": [],
+  "_versinfo": "活动页「游戏版本信息」(data/vers.js versinfo)：版本号 -> 更新内容，新版本在前。tools/build.js 只补小程序还没有的版本。内容按 App Store 该版本「新功能」自行概括，不照抄原文。",
+  "versinfo": {"9.7.01": "本次冬季更新包含：\n\n  - 全新冬季特殊赛「冰霜与怒火」：寻找失踪的鲍勃，赢取布加迪 Tourbillon。\n  - 试炼赛场开启，赢取全新的福特 Mustang GTD。\n  - 新车队赛车：1987 年款保时捷 959 S。\n  - 新涂装「斧头碎裂」。\n  - 4 场闪回赛事。\n  - 新车系赛事「Procar 锦标赛」开赛，主角是宝马 M1。\n"},
   "_activity_types": "0 SE start, 1 flashback slot, 2 replay race, 3 double rep, 4 all-access tuner trials; days given when more than 1",
   "sesNew": {
     "9.7.01": {
