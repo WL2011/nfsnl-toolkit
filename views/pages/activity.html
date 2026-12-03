@@ -162,7 +162,8 @@
     <div class="vinfo-list" v-into="toView3">
       <section v-for="(item, ver) in versinfo" :key="ver" class="vinfo-card" :id="'info_index_' + sevents?.[ver]?.Date">
         <div class="vinfo-pic" @click="__e($event, 'imgclickx', { src: ImageUrl + 'verpic/' + ver + '.jpg' }, 'image', 'cover_img_small')">
-          <img :src="ImageUrl + 'verpic/' + ver + '.jpg'" alt="" loading="lazy" @error="$event.target.closest('.vinfo-pic').style.display = 'none'">
+          <img class="vinfo-bg" :src="ImageUrl + 'verpic/' + ver + '.jpg'" alt="" aria-hidden="true" loading="lazy">
+          <img class="vinfo-img" :src="ImageUrl + 'verpic/' + ver + '.jpg'" alt="" loading="lazy" @error="$event.target.closest('.vinfo-pic').style.display = 'none'">
         </div>
         <div class="vinfo-body">
           <header class="ver-head"><span class="ver-tag">v{{ ver }}</span>{{ sevents?.[ver]?.Date }}</header>
