@@ -14,7 +14,7 @@
   // 同步服务，二选一（见 supabase/README.md 或 cloudflare/README.md）：
   //  - Supabase：项目地址 + anon / publishable key（这个 key 本来就是给网页用的，公开没问题）
   //  - Cloudflare Worker：地址
-  const SERVICE = { supabaseUrl: '', supabaseKey: '', workerUrl: '' };
+  const SERVICE = { supabaseUrl: 'https://tjxcltmnvzxamvpavvno.supabase.co', supabaseKey: 'sb_publishable_i6sSayOIoRTXS7MkjLdwLw_C2QMwVwF', workerUrl: '' };
   // local testing: localStorage 'nfsnl:sync-service' = JSON like SERVICE overrides it (tools/sync-mock.js)
   const CFG = (() => { try { return { ...SERVICE, ...JSON.parse(localStorage.getItem('nfsnl:sync-service') || '{}') }; } catch (e) { return SERVICE; } })();
   const SYNC_URL = CFG.supabaseUrl && CFG.supabaseKey ? CFG.supabaseUrl : CFG.workerUrl;
