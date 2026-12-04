@@ -191,6 +191,61 @@
 
   window.NFSNLSync = { state: view, create, join, stop, sync: run, onChange(f) { listeners.add(f); f(view()); return () => listeners.delete(f); } };
 
+  // ---- home page: one sync bar for all special-event records (views/pages/index.html) -----------
+  window.__pagePatches = window.__pagePatches || [];
+  window.__pagePatches.push(function (defs) {
+    const def = defs['pages/index/index'];
+    if (!def) return;
+    Object.assign(def.data, { sync: null, syncJoinOpen: false, syncInput: '', syncMsg: '' });
+    const origLoad = def.onLoad, origUnload = def.onUnload;
+    Object.assign(def, {
+      onLoad() {
+        const r = origLoad ? origLoad.apply(this, arguments) : undefined;
+        this._syncOff = window.NFSNLSync.onChange(s => this.setData({ sync: s }));
+        // records from another device: refresh 我的特殊赛 (onShow rebuilds it from SENoteMulti)
+        this._syncEv = e => { if ((e.detail.ids || []).some(id => /^(SENoteMulti|MySeID|MyVaultIDs)\b/.test(id)) && this.onShow) this.onShow(); };
+        window.addEventListener('nfsnl:sync', this._syncEv);
+        return r;
+      },
+      onUnload() {
+        if (this._syncOff) this._syncOff();
+        if (this._syncEv) window.removeEventListener('nfsnl:sync', this._syncEv);
+        if (origUnload) return origUnload.apply(this, arguments);
+      },
+      async syncCreate() {
+        this.setData({ syncMsg: '正在开启…' });
+        try {
+          const code = await window.NFSNLSync.create();
+          this.setData({ syncMsg: '已开启，所有特殊赛的记录都会同步。在其他设备的首页点「输入同步码」填入 ' + code + '，只需输入一次。' });
+        } catch (e) { this.setData({ syncMsg: '开启失败：' + (e.message || e) }); }
+      },
+      syncJoinShow() { this.setData({ syncJoinOpen: true, syncMsg: '' }); },
+      syncInputChange(ev) { this.setData({ syncInput: ev.detail.value }); },
+      async syncJoin() {
+        this.setData({ syncMsg: '正在连接…' });
+        try {
+          await window.NFSNLSync.join(this.data.syncInput);
+          this.setData({ syncJoinOpen: false, syncInput: '', syncMsg: '已连接，所有特殊赛的记录已同步到这台设备。' });
+          if (this.onShow) this.onShow();
+        } catch (e) { this.setData({ syncMsg: e.message || String(e) }); }
+      },
+      syncCopy() {
+        const code = this.data.sync && this.data.sync.code;
+        if (!code) return;
+        (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(
+          () => wx.showToast({ title: '同步码已复制', icon: 'none' }),
+          () => wx.showModal({ title: '同步码', content: code, showCancel: false }));
+      },
+      syncStop() {
+        wx.showModal({
+          title: '停止同步', content: '停止后这台设备不再和其他设备同步，本机的记录会保留。之后想恢复，重新输入同步码即可。',
+          confirmText: '停止', cancelText: '取消',
+          success: r => { if (r.confirm) { window.NFSNLSync.stop(); this.setData({ syncMsg: '' }); } },
+        });
+      },
+    });
+  });
+
   if (!SYNC_URL) return;
   setInterval(() => { if (meta.code && document.visibilityState === 'visible') run(); }, POLL);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') run(); });

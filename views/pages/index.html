@@ -39,6 +39,32 @@
     </button>
   </div>
 
+  <!-- cross-device sync of every special-event record (assets/sync.js) -->
+  <div v-if="sync?.enabled" class="sync-bar" :class="'s-' + sync.state">
+    <template v-if="sync.on">
+      <span class="sync-dot"></span>
+      <span class="sync-txt">特殊赛记录跨设备同步已开启 · 同步码 <b class="sync-code">{{ sync.code }}</b></span>
+      <span class="sync-st">{{ sync.state == 'syncing' ? '同步中…' : (sync.state == 'err' ? sync.error : (sync.at ? '已同步' : '')) }}</span>
+      <span class="sync-btns">
+        <button type="button" class="chip-btn" @click="__e($event, 'syncCopy', {}, 'view', '')">复制同步码</button>
+        <button type="button" class="chip-btn" @click="__e($event, 'syncStop', {}, 'view', '')">停止同步</button>
+      </span>
+    </template>
+    <template v-else>
+      <span class="sync-txt">特殊赛记录跨设备同步：一个同步码同步所有特殊赛的材料记录。在一台设备开启，其他设备输入一次同步码即可。</span>
+      <span class="sync-btns">
+        <button type="button" class="chip-btn" @click="__e($event, 'syncCreate', {}, 'view', '')">开启同步</button>
+        <template v-if="syncJoinOpen">
+          <input class="sync-input" type="text" autocomplete="off" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX-XXXX-XXXX"
+            :value="syncInput" @input="__e($event, 'syncInputChange', {}, 'input', '')">
+          <button type="button" class="chip-btn" @click="__e($event, 'syncJoin', {}, 'view', '')">确定</button>
+        </template>
+        <button v-else type="button" class="chip-btn" @click="__e($event, 'syncJoinShow', {}, 'view', '')">输入同步码</button>
+      </span>
+    </template>
+    <div v-if="syncMsg" class="sync-msg">{{ syncMsg }}</div>
+  </div>
+
   <div v-if="currentNavtab == -1" class="chip-row">
     <button type="button" class="chip-btn ghost" @click="__e($event, 'ToggleIndex', { idx: 'Cars' }, 'view', '')">{{ IndexSetting?.Cars ? '收起索引' : '快速定位' }}</button>
     <template v-if="IndexSetting?.Cars">
