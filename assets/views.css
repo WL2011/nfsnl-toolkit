@@ -822,3 +822,16 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .plan-parts div { display: flex; gap: 10px; } .plan-parts b { width: 56px; flex: none; color: var(--text-2); } .plan-parts span { color: var(--text); }
 .plan-busy .spinner, .aim-desc .spinner { border-color: var(--border-strong); border-top-color: var(--accent); flex: none; display: inline-block; }
 .sf-en { font-size: 11px; color: var(--text-3); margin-left: 2px; } .sf-chip.on .sf-en { color: inherit; opacity: .75; }
+
+/* ---- cross-device sync bar (肝它) ---- */
+.sync-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 12px; padding: 10px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 13px; color: var(--text-2); }
+.sync-txt { min-width: 0; }
+.sync-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; color: var(--text); }
+.sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #2fb67c; flex: none; }
+.sync-bar.s-syncing .sync-dot { background: var(--accent); }
+.sync-bar.s-err .sync-dot { background: #e5484d; }
+.sync-st { color: var(--text-3); }
+.sync-bar.s-err .sync-st { color: #e5484d; }
+.sync-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.sync-input { width: 200px; max-width: 100%; padding: 6px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--text); font: 13px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .05em; text-transform: uppercase; }
+.sync-msg { flex-basis: 100%; color: var(--text-3); }

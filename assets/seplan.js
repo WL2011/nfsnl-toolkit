@@ -56,7 +56,14 @@
     Object.assign(def.data, {
       planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'last', planOwned: true, planSmart: false, planBusy: false, plan: null,
       aimState: '', aimPlan: null, smartState: '', aimSmart: null, need: {}, dropOf: {}, boardExtra: [],
+      sync: null, syncJoinOpen: false, syncInput: '', syncMsg: '',
     });
+    const origUnload = def.onUnload;
+    def.onUnload = function () {
+      if (this._syncOff) this._syncOff();
+      if (this._syncEv) window.removeEventListener('nfsnl:sync', this._syncEv);
+      if (origUnload) return origUnload.apply(this, arguments);
+    };
 
     Object.assign(def, {
       onLoad(o) {
@@ -68,6 +75,59 @@
         else if (this.data.SESelectedPartMode !== this.purpleAim()) this.setAim('smart', true);
         else this.refreshNeed();
         this.planInit();
+        if (window.NFSNLSync) {
+          this._syncOff = window.NFSNLSync.onChange(s => this.setData({ sync: s }));
+          this._syncEv = e => this.syncApplied(e.detail.ids || []);
+          window.addEventListener('nfsnl:sync', this._syncEv);
+        }
+      },
+      // ---- cross-device sync (assets/sync.js) -----------------------------------------------
+      // another device's record arrived: show this car's materials, target and event version from it
+      syncApplied(ids) {
+        const id = this.data.cur_id;
+        if (ids.includes('SENoteMulti/' + id)) {
+          const note = (wx.getStorageSync('SENoteMulti') || {})[id];
+          if (note) {
+            this.setData({ OwnedSEMaterials: { ...(note.m || {}) } });
+            if (note.aim && note.aim !== this.data.SESelectedPartMode) this.setAim(note.aim, false); else this.refreshNeed();
+            this.ownedChanged(null, -1);
+          }
+        }
+        if (ids.includes('SEPlanVer/' + id) && this.data.planOn) {
+          const k = (wx.getStorageSync('SEPlanVer') || {})[id], v = (this.vers || []).findIndex(x => x.k === k);
+          if (v >= 0 && v !== this.data.planVer) this.useVersion(v);
+        }
+      },
+      async syncCreate() {
+        this.setData({ syncMsg: '正在开启…' });
+        try {
+          const code = await window.NFSNLSync.create();
+          this.setData({ syncMsg: '已开启。在其他设备打开任意一个「肝它」页面，点「输入同步码」填入 ' + code + '，只需输入一次。' });
+        } catch (e) { this.setData({ syncMsg: '开启失败：' + (e.message || e) }); }
+      },
+      syncJoinShow() { this.setData({ syncJoinOpen: true, syncMsg: '' }); },
+      syncInputChange(ev) { this.setData({ syncInput: ev.detail.value }); },
+      async syncJoin() {
+        this.setData({ syncMsg: '正在连接…' });
+        try {
+          await window.NFSNLSync.join(this.data.syncInput);
+          this.setData({ syncJoinOpen: false, syncInput: '', syncMsg: '' });
+          this.syncApplied(['SENoteMulti/' + this.data.cur_id, 'SEPlanVer/' + this.data.cur_id]);
+        } catch (e) { this.setData({ syncMsg: e.message || String(e) }); }
+      },
+      syncCopy() {
+        const code = this.data.sync && this.data.sync.code;
+        if (!code) return;
+        (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(
+          () => wx.showToast({ title: '同步码已复制', icon: 'none' }),
+          () => wx.showModal({ title: '同步码', content: code, showCancel: false }));
+      },
+      syncStop() {
+        wx.showModal({
+          title: '停止同步', content: '停止后这台设备不再和其他设备同步，本机的记录会保留。之后想恢复，重新输入同步码即可。',
+          confirmText: '停止', cancelText: '取消',
+          success: r => { if (r.confirm) { window.NFSNLSync.stop(); this.setData({ syncMsg: '' }); } },
+        });
       },
       // ---- aims ---------------------------------------------------------------------------
       selectMode(ev) { this.setAim(ev.currentTarget.dataset.idx, true); },
