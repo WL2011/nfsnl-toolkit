@@ -46,6 +46,10 @@
       <div class="theme-seg" role="group" aria-label="外观">
         <button v-for="m in themeModes" :key="m.v" :class="{ on: darkMode === m.v }" @click="setDark(m.v)" :title="m.t"><span v-html="icon(m.i)"></span></button>
       </div>
+      <div class="tz-seg" role="group" aria-label="活动日期按哪个时区算">
+        <span class="tz-label">时区</span>
+        <button v-for="z in timeZones" :key="z.v" :class="{ on: timeZone === z.v }" :title="z.t" @click="setTz(z.v)">{{ z.n }}</button>
+      </div>
       <div class="skins" role="group" aria-label="主题色">
         <button v-for="s in skins" :key="s" class="skin-dot" :class="{ on: skin === s }" :style="{ background: color(s) }" :title="s" @click="setSkin(s)"></button>
       </div>
@@ -108,6 +112,22 @@
       const navOpen = ref(false);
             const darkMode = ref(Number(storage.get('darked') || 0));
       const skin = ref(storage.get('skin') || 'pink');
+      const timeZone = ref(storage.get('timeZone') || 'pt');
+      // re-run the pages whose day logic depends on the time zone (今天 / 明天 / 本周 / 还有几天)
+      function setTz(v) {
+        storage.set('timeZone', v); timeZone.value = v;
+        const routes = CFG.tzRoutes || [], w = window.wx, navTo = w.navigateTo;
+        // the home page's onLoad opens the 肝它 page when exactly one is running: no navigation while refreshing
+        w.navigateTo = () => {};
+        try {
+          for (const e of entries.value) {
+            if (!routes.includes(e.route)) continue;
+            const inst = N.insts.get(e.key); if (!inst) continue;
+            try { inst.onLoad && inst.onLoad(Object.assign({}, e.query)); inst.onShow && inst.onShow(); } catch (err) { console.warn('time zone refresh', e.route, err); }
+          }
+        } finally { w.navigateTo = navTo; }
+        if (w.hideLoading) setTimeout(() => w.hideLoading(), 300);
+      }
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
       const sysDark = ref(mq.matches);
       const onMq = e => { sysDark.value = e.matches; refreshPages(); };
@@ -150,7 +170,8 @@
 
       return {
         ui, tabs: CFG.tabs, skins: SKINS, navOpen, top, entries, canBack, title, parentTitle,
-        accent, isDark, darkMode, skin,
+        accent, isDark, darkMode, skin, timeZone, setTz,
+        timeZones: [{ v: 'pt', n: '太平洋', t: '活动日期按美国太平洋时间算（今天、明天、本周）' }, { v: 'cn', n: '北京', t: '活动日期按北京时间算（今天、明天、本周）' }],
         themeModes: [{ v: 0, i: 'sun', t: '浅色' }, { v: 1, i: 'moon', t: '深色' }, { v: 2, i: 'auto', t: '跟随系统' }],
         icon: svg, color: s => window.NFSNL.color(s), slug: r => r.split('/').pop(),
         tabActive: r => !router.stack.length && router.tab === r,

@@ -80,6 +80,10 @@ button { font: inherit; color: inherit; }
 .theme-seg button { border: 0; background: none; border-radius: 7px; padding: 5px 0; cursor: pointer; color: var(--text-3); display: grid; place-items: center; }
 .theme-seg button svg { width: 16px; height: 16px; }
 .theme-seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
+.tz-seg { display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: 3px; background: var(--surface-2); border-radius: 9px; padding: 3px; }
+.tz-seg .tz-label { font-size: 12px; color: var(--text-3); padding: 0 6px 0 7px; }
+.tz-seg button { border: 0; background: none; border-radius: 7px; padding: 5px 0; cursor: pointer; color: var(--text-3); font-size: 12px; }
+.tz-seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
 .skins { display: flex; flex-wrap: wrap; gap: 7px; }
 .skin-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border); cursor: pointer; padding: 0; }
 .skin-dot.on { box-shadow: 0 0 0 2px var(--text); }

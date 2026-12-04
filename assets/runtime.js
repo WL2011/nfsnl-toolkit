@@ -175,6 +175,20 @@
     remove(k) { localStorage.removeItem(STORAGE_PREFIX + k); },
     keys() { return Object.keys(localStorage).filter(k => k.startsWith(STORAGE_PREFIX)).map(k => k.slice(STORAGE_PREFIX.length)); },
   };
+  // "Now" for the pages' day logic (today / tomorrow / this week / days to go): a Date whose local wall clock shows
+  // the time in the chosen zone — Pacific by default, Beijing as the alternative (sidebar switch, storage 'timeZone').
+  // tools/build.js points the bare `new Date` of those pages here; event dates themselves are calendar dates.
+  const TIME_ZONES = { pt: 'America/Los_Angeles', cn: 'Asia/Shanghai' };
+  const tzOf = () => TIME_ZONES[storage.get('timeZone')] || TIME_ZONES.pt;
+  window.__nowTZ = function () {
+    const now = new Date();
+    try {
+      const p = {};
+      for (const x of new Intl.DateTimeFormat('en-US', { timeZone: tzOf(), hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', second: 'numeric' }).formatToParts(now)) p[x.type] = x.value;
+      return new Date(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second, now.getMilliseconds());
+    } catch (e) { return now; }
+  };
   function sysInfo() {
     const main = document.querySelector('.content');   // the visible content area (page frames may be hidden)
     const H = main && main.clientHeight ? main.clientHeight : window.innerHeight - 58;
