@@ -13,12 +13,12 @@
    - D1 数据库：选 `nfsnl-sync`
    → 保存/部署。
 6. **试一下**：在浏览器打开 `https://nfsnl-sync.<你的子域>.workers.dev/v1/AAAAAAAAAAAAAAAA`，看到类似 `{"now":…,"items":{}}` 就是好了。若是 `D1 binding DB missing`，说明第 5 步的变量名不对或还没保存。
-7. 把 Worker 地址（`https://nfsnl-sync.<你的子域>.workers.dev`）填进 `assets/sync.js` 顶部的 `DEFAULT_URL`，构建并推送后，「肝它」页面就会出现同步栏。
+7. 把 Worker 地址（`https://nfsnl-sync.<你的子域>.workers.dev`）填进 `assets/sync.js` 顶部 `SERVICE` 的 `workerUrl`，构建并推送后，「肝它」页面就会出现同步栏。
 
 ## 说明
 
 - 只允许 `https://wl2011.github.io` 和本机调试地址的网页调用。网站换了域名时，在 Worker「设置 → 变量和机密」加一个 `ALLOW_ORIGINS`，填允许的地址（多个用逗号隔开）。
 - 存的只是材料记录（各赛事已获得材料、零件目标、重跑标记、采购清单赛事版本），没有账号和个人信息；谁有同步码谁就能读写那一份。
-- `workers.dev` 域名在国内部分地区可能连不上；有自己的域名时，可在 Worker「设置 → 域和路由」加一个自定义域名，再把 `DEFAULT_URL` 换成它。
+- `workers.dev` 域名在国内部分地区可能连不上；有自己的域名时，可在 Worker「设置 → 域和路由」加一个自定义域名，再把 `workerUrl` 换成它。
 - 本机调试：`node tools/sync-mock.js`（在内存里模拟同一个服务），然后在网站的浏览器控制台执行
-  `localStorage.setItem('nfsnl:sync-url', 'http://127.0.0.1:8787'); location.reload()`；调试完 `localStorage.removeItem('nfsnl:sync-url')`。
+  `localStorage.setItem('nfsnl:sync-service', JSON.stringify({ workerUrl: 'http://127.0.0.1:8787' })); location.reload()`；调试完 `localStorage.removeItem('nfsnl:sync-service')`。

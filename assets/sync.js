@@ -2,17 +2,44 @@
  * 跨设备同步（肝它进度）：一台设备开启同步得到同步码，其他设备输入一次同步码，之后自动同步。
  *
  * 同步的本地存储：SENoteMulti（各赛事已获得材料、零件目标）、MySeRRNotes（重跑标记）、SEPlanVer（采购清单赛事版本）
- * 按车一条；MySeID、MyVaultIDs 整条。服务端见 cloudflare/sync-worker.js：每条记服务器收到的时间，后到的为准。
+ * 按车一条；MySeID、MyVaultIDs 整条。服务端：Supabase（supabase/sync.sql）或 Cloudflare Worker（cloudflare/sync-worker.js），
+ * 每条记服务器收到的时间，后到的为准。
  *
  *  - 本地改动（wx.setStorageSync / removeStorageSync 改到上面的键）：找出变了的条目，停手 1.5 秒后上传
  *  - 拉取：页面打开、切回页面、联网恢复时，以及页面开着时每 15 秒一次；还没上传的本地改动不会被覆盖
  *  - 拉到新数据：写回本地存储，发出 window 事件 'nfsnl:sync'（detail.ids = 变了的条目），页面据此刷新
- * SYNC_URL 为空时整个功能不显示。
+ * 下面 SERVICE 没填时整个功能不显示。
  */
 (function () {
-  const DEFAULT_URL = ''; // Cloudflare Worker 地址，例如 'https://nfsnl-sync.xxx.workers.dev'
-  // local testing: localStorage 'nfsnl:sync-url' points this browser at another server (tools/sync-mock.js)
-  const SYNC_URL = (() => { try { return localStorage.getItem('nfsnl:sync-url') || DEFAULT_URL; } catch (e) { return DEFAULT_URL; } })();
+  // 同步服务，二选一（见 supabase/README.md 或 cloudflare/README.md）：
+  //  - Supabase：项目地址 + anon / publishable key（这个 key 本来就是给网页用的，公开没问题）
+  //  - Cloudflare Worker：地址
+  const SERVICE = { supabaseUrl: '', supabaseKey: '', workerUrl: '' };
+  // local testing: localStorage 'nfsnl:sync-service' = JSON like SERVICE overrides it (tools/sync-mock.js)
+  const CFG = (() => { try { return { ...SERVICE, ...JSON.parse(localStorage.getItem('nfsnl:sync-service') || '{}') }; } catch (e) { return SERVICE; } })();
+  const SYNC_URL = CFG.supabaseUrl && CFG.supabaseKey ? CFG.supabaseUrl : CFG.workerUrl;
+  // the two calls the service offers: read items changed since a time, write items
+  const api = CFG.supabaseUrl && CFG.supabaseKey ? {
+    async rpc(fn, args) {
+      const h = { 'Content-Type': 'application/json', apikey: CFG.supabaseKey };
+      if (/^eyJ/.test(CFG.supabaseKey)) h.Authorization = 'Bearer ' + CFG.supabaseKey; // legacy anon key (JWT)
+      const r = await fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args), cache: 'no-store' });
+      if (!r.ok) throw new Error('同步服务返回 ' + r.status);
+      return r.json();
+    },
+    get: (code, since) => api.rpc('sync_get', { p_code: code, p_since: since }),
+    put: (code, items) => api.rpc('sync_put', { p_code: code, p_items: items }),
+  } : {
+    async req(code, method, query, body) {
+      const r = await fetch(CFG.workerUrl.replace(/\/$/, '') + '/v1/' + code + (query || ''), {
+        method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, cache: 'no-store',
+      });
+      if (!r.ok) throw new Error('同步服务返回 ' + r.status);
+      return r.json();
+    },
+    get: (code, since) => api.req(code, 'GET', '?since=' + since),
+    put: (code, items) => api.req(code, 'POST', '', { items }),
+  };
   const KEYS = { SENoteMulti: 'map', MySeRRNotes: 'map', SEPlanVer: 'map', MySeID: 'one', MyVaultIDs: 'one' };
   const META = 'nfsnl:sync';
   const PUSH_DELAY = 1500, POLL = 15000, OVERLAP = 60000;
@@ -95,13 +122,6 @@
   }
 
   // ---- server -------------------------------------------------------------------------------
-  async function call(method, query, body) {
-    const r = await fetch(SYNC_URL.replace(/\/$/, '') + '/v1/' + meta.code + (query || ''), {
-      method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined, cache: 'no-store',
-    });
-    if (!r.ok) throw new Error('同步服务返回 ' + r.status);
-    return r.json();
-  }
   let busy = null, again = false, pushT = 0;
   // one request at a time: push the dirty items (if any) or pull what changed since last time
   function run() {
@@ -114,13 +134,13 @@
         if (ids.length) {
           const cur = allItems(), sent = {}, body = {};
           for (const id of ids) { body[id] = id in cur ? cur[id] : null; sent[id] = hash(body[id]); }
-          const r = await call('POST', '', { items: body });
+          const r = await api.put(meta.code, body);
           for (const id of ids) {
             if (meta.items[id] && meta.items[id].h === sent[id]) { meta.items[id].t = r.t; delete meta.dirty[id]; }
           }
           apply(r.items);
         } else {
-          const r = await call('GET', '?since=' + Math.max(0, (meta.seen || 0) - OVERLAP));
+          const r = await api.get(meta.code, Math.max(0, (meta.seen || 0) - OVERLAP));
           apply(r.items);
         }
         setStatus('ok');
@@ -156,7 +176,7 @@
   async function join(input) {
     const code = clean(input);
     if (!valid(code)) throw new Error('同步码应为 16 位字母和数字（XXXX-XXXX-XXXX-XXXX）');
-    const r = await fetch(SYNC_URL.replace(/\/$/, '') + '/v1/' + code + '?since=0', { cache: 'no-store' }).then(x => { if (!x.ok) throw new Error('同步服务返回 ' + x.status); return x.json(); });
+    const r = await api.get(code, 0);
     if (!Object.keys(r.items || {}).length) throw new Error('这个同步码还没有任何数据，请检查是否输错');
     meta = { code, seen: 0, items: {}, dirty: {} };
     const local = allItems();
