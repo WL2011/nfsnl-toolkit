@@ -54,7 +54,7 @@
     if (!def) return;
     const orig = { onLoad: def.onLoad };
     Object.assign(def.data, {
-      planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'last', planOwned: true, planSmart: false, planBusy: false, plan: null,
+      planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'route', planOwned: true, planSmart: false, planBusy: false, plan: null,
       aimState: '', aimPlan: null, smartState: '', aimSmart: null, need: {}, dropOf: {}, boardExtra: [],
     });
     const origUnload = def.onUnload;
@@ -87,7 +87,7 @@
           if (note) {
             this.setData({ OwnedSEMaterials: { ...(note.m || {}) } });
             if (note.aim && note.aim !== this.data.SESelectedPartMode) this.setAim(note.aim, false); else this.refreshNeed();
-            const scope = note.scope === 'route' ? 'route' : 'last';
+            const scope = note.scope === 'last' ? 'last' : 'route';
             if (this.data.planOn && scope !== this.data.planScope) { this.setData({ planScope: scope }); this.runAim(); this.runPlan(); }
             else this.ownedChanged(null, -1);
           }
@@ -225,7 +225,8 @@
         wx.setStorageSync('SENoteMulti', m);
         this.runAim(); this.runPlan();
       },
-      savedScope() { const n = (wx.getStorageSync('SENoteMulti') || {})[this.data.cur_id]; return n && n.scope === 'route' ? 'route' : 'last'; },
+      // default 每道锁都要过; 只看这道锁 only when chosen for this car
+      savedScope() { const n = (wx.getStorageSync('SENoteMulti') || {})[this.data.cur_id]; return n && n.scope === 'last' ? 'last' : 'route'; },
       planPickMode(ev) { this.setData({ planMode: ev.currentTarget.dataset.v }); this.runPlan(); },
       planPickOwned(ev) { this.setData({ planOwned: ev.currentTarget.dataset.v === 'on' }); this.runAim(true); this.runPlan(); },
       planPickSmart(ev) { this.setData({ planSmart: ev.currentTarget.dataset.v === 'smart' }); this.runPlan(); },
