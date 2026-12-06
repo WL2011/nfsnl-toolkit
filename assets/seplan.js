@@ -87,7 +87,9 @@
           if (note) {
             this.setData({ OwnedSEMaterials: { ...(note.m || {}) } });
             if (note.aim && note.aim !== this.data.SESelectedPartMode) this.setAim(note.aim, false); else this.refreshNeed();
-            this.ownedChanged(null, -1);
+            const scope = note.scope === 'route' ? 'route' : 'last';
+            if (this.data.planOn && scope !== this.data.planScope) { this.setData({ planScope: scope }); this.runAim(); this.runPlan(); }
+            else this.ownedChanged(null, -1);
           }
         }
         if (ids.includes('SEPlanVer/' + id) && this.data.planOn) {
@@ -202,7 +204,7 @@
       useVersion(v) {
         const x = this.vers[v];
         this.setData({
-          planVer: v, planGate: x.gates.length - 1, planMode: 'shop', planScope: 'last',
+          planVer: v, planGate: x.gates.length - 1, planMode: 'shop', planScope: this.savedScope(),
           planGates: x.gates.map((g, i) => ({ label: '第 ' + g[0] + ' 天 · 第 ' + g[1] + ' 场 · ' + g[2] + ' PR' + (i === x.gates.length - 1 ? '（最后一道锁）' : '') })),
         });
         this.runAim(); this.runPlan();
@@ -213,7 +215,17 @@
         this.useVersion(v);
       },
       planPickGate(ev) { this.setData({ planGate: Number(ev.detail.value) }); this.runPlan(); },
-      planPickScope(ev) { this.setData({ planScope: ev.currentTarget.dataset.v }); this.runPlan(); },
+      // the scope drives the parts target too (最省钱 / 智能 above follow it) and is saved with this car's record
+      planPickScope(ev) {
+        const scope = ev.currentTarget.dataset.v;
+        if (scope === this.data.planScope) return;
+        this.setData({ planScope: scope });
+        const m = wx.getStorageSync('SENoteMulti') || {}, id = this.data.cur_id;
+        m[id] ? (m[id].scope = scope) : (m[id] = { aim: this.data.SESelectedPartMode, m: this.data.OwnedSEMaterials, d: new Date(), scope });
+        wx.setStorageSync('SENoteMulti', m);
+        this.runAim(); this.runPlan();
+      },
+      savedScope() { const n = (wx.getStorageSync('SENoteMulti') || {})[this.data.cur_id]; return n && n.scope === 'route' ? 'route' : 'last'; },
       planPickMode(ev) { this.setData({ planMode: ev.currentTarget.dataset.v }); this.runPlan(); },
       planPickOwned(ev) { this.setData({ planOwned: ev.currentTarget.dataset.v === 'on' }); this.runAim(true); this.runPlan(); },
       planPickSmart(ev) { this.setData({ planSmart: ev.currentTarget.dataset.v === 'smart' }); this.runPlan(); },
@@ -265,19 +277,35 @@
       },
       // recorded material (已获得) as a plain object for the worker — the page data is a reactive proxy
       ownedMsg() { return this.data.planOwned ? Object.fromEntries(Object.entries(this.data.OwnedSEMaterials || {}).filter(([, n]) => n > 0)) : null; },
-      // aim = the last lock only, fewest shop credits (same as the purchase list's default), with the recorded
-      // material counted as in hand; keep = leave the current target on screen until the new one is ready
+      // aim = the last lock, fewest shop credits, with the recorded material counted as in hand; the scope follows the
+      // purchase list's 只看这道锁 / 每道锁都要过 switch; keep = leave the current target on screen until the new one is ready
       // which: 'cheap' / 'smart' / both (default)
       runAim(keep, which) {
         const x = this.vers[this.data.planVer];
         for (const kind of which ? [which] : ['cheap', 'smart']) {
           const smart = kind === 'smart', pk = smart ? 'aimSmart' : 'aimPlan', sk = smart ? 'smartState' : 'aimState';
           if (!keep) { this.setData({ [sk]: 'busy', [pk]: null }); this.refreshNeed(); }
-          solve((smart ? 'smart:' : 'aim:') + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: 'last', owned: this.ownedMsg(), smart }).then(r => {
+          solve((smart ? 'smart:' : 'aim:') + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: this.data.planScope, owned: this.ownedMsg(), smart }).then(r => {
             r = withNote(x.k, r);
-            this.setData({ [pk]: r, [sk]: r.ok ? 'ok' : 'err' }); this.refreshNeed();
+            this.setData({ [pk]: r, [sk]: r.ok ? 'ok' : 'err' }); this.refreshNeed(); this.reconcileRoute();
           }, () => {});
         }
+      },
+      // 每道锁都要过: the full-route search is cut off at a node / time limit on big events, and the smart plan (a
+      // capped search: fewer choices, so it can finish) sometimes comes out cheaper. It passes every lock too, so the
+      // cheapest shown is the lower of the two — for the parts target and for the purchase list at the last lock.
+      reconcileRoute() {
+        const d = this.data, x = this.vers && this.vers[d.planVer];
+        if (d.planScope !== 'route' || !x) return;
+        const a = d.aimPlan, sm = d.aimSmart, upd = {}, isRoute = r => r && r.ok && r.scope === 'route';
+        let best = isRoute(a) ? a : null;
+        if (best && isRoute(sm) && sm.withOwned === best.withOwned && sm.shop < best.shop) {
+          best = { ...sm, ref: best.ref }; delete best.smart; upd.aimPlan = best;
+        }
+        const p = d.plan;
+        if (best && isRoute(p) && !d.planSmart && d.planMode === 'shop' && d.planGate === x.gates.length - 1 && p.withOwned === best.withOwned && best.shop < p.shop)
+          upd.plan = { ...best, ref: p.ref };
+        if (Object.keys(upd).length) { this.setData(upd); this.refreshNeed(); }
       },
       runPlan() {
         const x = this.vers[this.data.planVer];
@@ -285,7 +313,7 @@
         const owned = this.ownedMsg();
         solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned, smart: this.data.planSmart }).then(r => {
           r = withNote(x.k, r);
-          this.setData({ plan: r, planBusy: false });
+          this.setData({ plan: r, planBusy: false }); this.reconcileRoute();
         }, () => {});
       },
     });

@@ -31,7 +31,7 @@
   <div class="v-section-title">零件目标</div>
   <div class="aim-row">
     <button v-if="planOn" type="button" class="aim aim-cheap" :class="{ on: SESelectedPartMode == 'cheap', off: aimState == 'err' }"
-      title="按过最后一道锁、商店采购最少所需的材料来记录" @click="__e($event, 'selectMode', { idx: 'cheap' }, 'view', '')">
+      :title="(planScope == 'route' ? '按每道锁都要过' : '按过最后一道锁') + '、商店采购最少所需的材料来记录'" @click="__e($event, 'selectMode', { idx: 'cheap' }, 'view', '')">
       <span class="aim-name">最省钱方案</span>
       <span class="aim-desc" v-if="aimState == 'ok'">{{ aimPlan.tier[0] }}灰{{ aimPlan.tier[1] }}绿{{ aimPlan.tier[2] }}套件 · 商店采购 {{ aimPlan.shop.toLocaleString('zh-CN') }} 积分</span>
       <span class="aim-desc" v-else-if="aimState == 'busy'"><span class="spinner sm"></span>正在计算最省方案…</span>
@@ -52,7 +52,7 @@
       </button>
     </template>
   </div>
-  <p class="note">上述配置不能保证达到赛事最低 PR 要求，请以游戏内为准。<template v-if="SESelectedPartMode == 'cheap'">「最省钱方案」按过最后一道锁、商店采购最少计算，具体买什么见下方采购清单。</template><template v-else-if="SESelectedPartMode == 'smart' && smartState == 'ok'">「智能配置」也按过最后一道锁计算，但同一种材料不会买太多：商店每次刷新只有 2 个灰、2 个绿、1 个套件格子，每格随机六种之一。<template v-if="aimSmart.smart.refreshes < aimSmart.smart.cheapRefreshes">最省钱方案同一种最多要买 {{ aimSmart.smart.cheapMost }} 个、大约刷 {{ aimSmart.smart.cheapRefreshes }} 次商店才凑得齐；这里大约 {{ aimSmart.smart.refreshes }} 次，多花 {{ (aimSmart.shop - aimSmart.smart.cheap).toLocaleString('zh-CN') }} 积分（{{ ((aimSmart.shop / aimSmart.smart.cheap - 1) * 100).toFixed(1) }}%）。</template><template v-else>这次最省钱方案已经够分散，两者一样。</template>具体买什么见下方采购清单。</template></p>
+  <p class="note">上述配置不能保证达到赛事最低 PR 要求，请以游戏内为准。<template v-if="SESelectedPartMode == 'cheap'">「最省钱方案」{{ planScope == 'route' ? '按每道锁都要过（从开赛起每道 PR 锁都用当时已领到的奖励过）' : '按过最后一道锁' }}、商店采购最少计算，跟着下方采购清单的「只看这道锁 / 每道锁都要过」切换，具体买什么见采购清单。</template><template v-else-if="SESelectedPartMode == 'smart' && smartState == 'ok'">「智能配置」也{{ planScope == 'route' ? '按每道锁都要过' : '按过最后一道锁' }}计算，但同一种材料不会买太多：商店每次刷新只有 2 个灰、2 个绿、1 个套件格子，每格随机六种之一。<template v-if="planScope == 'route'">这里同一种最多买 {{ aimSmart.smart.most }} 个，大约刷 {{ aimSmart.smart.refreshes }} 次商店<template v-if="aimState == 'ok' && aimPlan.shop < aimSmart.shop">，比最省钱方案多花 {{ (aimSmart.shop - aimPlan.shop).toLocaleString('zh-CN') }} 积分</template>。</template><template v-else-if="aimSmart.smart.refreshes < aimSmart.smart.cheapRefreshes">最省钱方案同一种最多要买 {{ aimSmart.smart.cheapMost }} 个、大约刷 {{ aimSmart.smart.cheapRefreshes }} 次商店才凑得齐；这里大约 {{ aimSmart.smart.refreshes }} 次，多花 {{ (aimSmart.shop - aimSmart.smart.cheap).toLocaleString('zh-CN') }} 积分（{{ ((aimSmart.shop / aimSmart.smart.cheap - 1) * 100).toFixed(1) }}%）。</template><template v-else>这次最省钱方案已经够分散，两者一样。</template>具体买什么见下方采购清单。</template></p>
 
   <div class="v-section-title">材料进度 <span class="muted">数字 = 距离目标还需的数量（已扣除各关卡自然掉落）</span></div>
   <div class="mat-board">
@@ -193,7 +193,7 @@
       <p class="warn">记录只保存在当前浏览器，换浏览器或清除浏览器数据后不会保留。</p>
       <ol class="help-list">
         <li>先选择想要达到的零件目标（「最省钱方案」「智能配置」或全紫 4），会自动记住。</li>
-        <li>「最省钱方案」按过最后一道锁、商店采购最少来算目标（之前各关的必得材料都已扣除）。具体买什么见「采购清单」，也可以切到「每道锁都要过」看全程路线。</li>
+        <li>「最省钱方案」默认按过最后一道锁、商店采购最少来算目标（之前各关的必得材料都已扣除）。采购清单切到「每道锁都要过」时，零件目标（最省钱 / 智能）也一起改按全程路线算，这个选择按车记住。</li>
         <li>「智能配置」比最省钱方案至多贵 5%，但同一种材料买得最少：商店每次刷新只有 2 个灰、2 个绿、1 个套件格子，每格随机六种之一，同一种要太多就很难刷齐。选它时采购清单也按智能方案算，也可以在「采购方式」里单独切换。</li>
         <li>根据目标和该车的零件升级模式，减去所有关卡掉落后，算出距离目标各还需多少材料（需重跑或购买）。</li>
         <li>购买或重跑获得材料后，点该材料的 <b>−1</b>；关卡自然掉落的材料无需扣减。</li>
