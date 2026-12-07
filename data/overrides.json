@@ -2,7 +2,7 @@
   "_note": "Data published in the Reddit patch notes before the mini program updates. tools/build.js merges it into data/data.js and data/under.js. A car is added only when no mini program car name contains its name. A UGR week is added only when the mini program has no week with that date. In weeks, cars may be given by id or by Name. Remove entries once the mini program has them.",
   "cars": [
     {
-      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP). Stock PR from the garage PR formula (the notes say 1030/770); max PR and PR3 from TU89 patch notes.",
+      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP); MaxNStar = star-N curve at the best class parts that star allows (checked against Bolide / S2000 / Nissan Z, within 1). Stock PR from the garage PR formula (the notes say 1030/770); max PR and PR3 from TU89 patch notes.",
       "Name": "BUGATTI Tourbillon",
       "Name1041": "BUGATTI Tourbillon",
       "Name3076": "BUGATTI Tourbillon",
@@ -12,6 +12,9 @@
       "BPs": [0, 0, 60, 45, 45, 60, 60, 85],
       "Orig": [8565, 10000, 9468],
       "Max": [12464, 13320, 13150],
+      "Max5Star": [11030, 12286, 11892],
+      "Max6Star": [11621, 12813, 12462],
+      "Max7Star": [12100, 13064, 12833],
       "Tuned": [13156, 15540, 15585],
       "PR": [980, 1238, 0],
       "PR3": [1129, 1179, 1210],
@@ -30,7 +33,7 @@
       "TunedNitro": [13758, 14367, 14976]
     },
     {
-      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP). Stock PR from the garage PR formula (the notes say 1030/770); max PR and PR3 from TU89 patch notes.",
+      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max/tuned stats (tuned = tuning curve at +1..+4 TP); MaxNStar = star-N curve at the best class parts that star allows (checked against Bolide / S2000 / Nissan Z, within 1). Stock PR from the garage PR formula (the notes say 1030/770); max PR and PR3 from TU89 patch notes.",
       "Name": "FORD Mustang GTD",
       "Name1041": "FORD Mustang GTD",
       "Name3076": "FORD Mustang GTD",
@@ -40,6 +43,9 @@
       "BPs": [0, 0, 60, 30, 40, 50, 50, 75],
       "Orig": [5400, 6900, 7073],
       "Max": [8631, 11236, 11423],
+      "Max5Star": [7507, 9449, 9750],
+      "Max6Star": [8012, 10038, 10378],
+      "Max7Star": [8351, 10785, 11003],
       "Tuned": [11587, 13420, 15124],
       "PR": [725, 1052, 0],
       "PR3": [906, 958, 998],
@@ -58,7 +64,7 @@
       "NeedTools": 20
     },
     {
-      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max stats, blueprints, mechanic points. PR from TU89 patch notes. Crew Stash car.",
+      "_source": "9.7.0 game data (car_stat_curves.sb, car_staging.sb): stock/max stats, blueprints, mechanic points; MaxNStar = star-N curve at the best class parts that star allows. PR from TU89 patch notes. Crew Stash car.",
       "Name": "PORSCHE 959 S",
       "Name1041": "PORSCHE 959 S",
       "Name3076": "PORSCHE 959 S",
@@ -68,6 +74,8 @@
       "BPs": [0, 40, 25, 30, 50, 50, 0, 0],
       "Orig": [5325, 4100, 4948],
       "Max": [8738, 8619, 9112],
+      "Max4Star": [7829, 7415, 8003],
+      "Max5Star": [8429, 8210, 8735],
       "Tuned": [0, 0, 0],
       "PR": [695, 959, 0],
       "PR3": [865, 929],
