@@ -46,9 +46,10 @@
     </button>
     <template v-for="(item, index) in __list(aims)" :key="item.id">
       <button v-if="index == aims.length - 2 || aims.length == 1" type="button" class="aim" :class="['r-' + item.colorIndex, { on: SESelectedPartMode == item.id }]"
+        :title="tierPR && tierPR.pr != null ? '六件都升到这一级（这一级的槽位还没装），按' + (tierPR.after ? '升到这一级需要的 ' : '赛事最后一道锁时的 ') + tierPR.star + '★ 算出的车库 PR：三围 ' + tierPR.stats.join(' / ') : ''"
         @click="__e($event, 'selectMode', { idx: item.id }, 'view', '')">
         <span class="aim-name">{{ item.name }}</span>
-        <span class="aim-desc">{{ item.desc }}</span>
+        <span class="aim-desc">{{ item.desc }}<template v-if="tierPR && tierPR.pr != null"> · {{ tierPR.after ? '赛后升到 ' + tierPR.star + '★' : tierPR.star + '★ 时' }} {{ tierPR.pr }} PR（最后一道锁 {{ tierPR.wall }}）</template><template v-else-if="tierPR"> · 要 {{ tierPR.star }}★ 才能升到这一级（赛事最后一道锁时只有 {{ tierPR.lastStar }}★）</template></span>
       </button>
     </template>
   </div>

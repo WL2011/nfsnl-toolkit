@@ -82,6 +82,7 @@ self.onmessage = async ev => {
     if (!index) index = await getJSON('../data/seplan/index.json?v=' + VER);
     const s = await getJSON('../data/seplan/ev/' + f + '.json?v=' + VER);
     const pr = prOf(s.event.cid);
+    if (ev.data.tier) { postMessage(tierPR(s, pr, ev.data.tier)); return; }
     const data = { events: { [s.k]: s.event }, nodes: s.nodes, curves: s.curves };
     const extra = ownedExtra(owned, s.event), withOwned = Object.keys(extra).length > 0;
     const opts = single ? { pr, single: true, extraAll: true } : { pr, extraAll: true };
@@ -100,6 +101,29 @@ self.onmessage = async ev => {
     postMessage({ error: e && e.name === 'PREvidenceError' ? 'PR 公式不认识这张车卡（' + e.message + '），暂时算不了。' : '计算出错：' + (e && e.message || e) });
   }
 };
+
+// Garage PR of one of the mini program's fixed targets (全紫 4 etc.): every part just upgraded to that level (its
+// slots still empty), at the event's last lock star. tier = [rarity, part star]: 紫 4 = rarity 4 (epic), q 4. The name
+// is matched, not the target's material count: that count is wrong for some older events (RSR 全蓝 4: 10/7/2 in the
+// mini program, 17/12/2 in the game data). ok false when a part never reaches that level.
+function tierPR(s, pr, tier) {
+  const e = s.event, L = e.stock.map(id => SERoute._internal.chain(s.nodes, id, e.currency)), AX = ['Speed', 'Acceleration', 'Nitro'];
+  let needStar = 0;
+  const val = L.map(l => {
+    const k = l.findIndex(x => s.nodes[x.id].rarity === tier[0] && s.nodes[x.id].q === tier[1]);
+    if (k < 0) return null;
+    for (let x = 0; x < k; x++) needStar = Math.max(needStar, l[x].star); // upgrading past a level needs the car's star
+    return l[k].lo;
+  });
+  if (val.some(v => v == null)) return { ok: false };
+  // at the last lock's star; a level that needs more stars than the event gives is shown at that star when the data
+  // has its curve (after the event), else only the star it needs
+  const g = e.gates[e.gates.length - 1], star = Math.max(g.star, needStar);
+  const cs = star === g.star ? s.curves[g.ck] : s.curves[String(g.ck).replace(/#\d+$/, '#' + star)];
+  if (!cs) return star > g.star ? { ok: true, pr: null, star, after: true, lastStar: g.star, wall: g.wall } : { ok: false };
+  const stats = AX.map((a, j) => SERoute.project(cs[j], L.reduce((t, l, i) => t + (l[0].attr === a ? val[i] : 0), 0)));
+  return { ok: true, pr: pr(stats), star, after: star > g.star, wall: g.wall, stats: stats.map(x => Math.floor(x - 1e-3)) };
+}
 
 // Garage PR of final stats. The stats are rounded down first, so a fraction of a stat point never decides a lock.
 function prOf(cid) {

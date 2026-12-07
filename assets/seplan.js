@@ -32,7 +32,7 @@
   const jobs = {};
   function solve(tag, ver, msg) {
     const own = msg.owned ? Object.entries(msg.owned).filter(([, n]) => n > 0).sort().map(([k, n]) => k + ':' + n).join(',') : '';
-    const key = [ver, msg.f, msg.last, msg.mode, msg.scope, own, msg.smart ? 'smart' : ''].join('|');
+    const key = [ver, msg.f, msg.last, msg.mode, msg.scope, own, msg.smart ? 'smart' : '', msg.tier ? 'tier' + msg.tier.join('.') : ''].join('|');
     const hit = cacheGet(key); if (hit) return Promise.resolve(hit);
     if (jobs[tag]) { jobs[tag].w.terminate(); jobs[tag].reject(new Error('cancelled')); }
     return new Promise((resolve, reject) => {
@@ -55,7 +55,7 @@
     const orig = { onLoad: def.onLoad };
     Object.assign(def.data, {
       planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'route', planOwned: true, planSmart: false, planBusy: false, plan: null,
-      aimState: '', aimPlan: null, smartState: '', aimSmart: null, need: {}, dropOf: {}, boardExtra: [],
+      aimState: '', aimPlan: null, smartState: '', aimSmart: null, tierPR: null, need: {}, dropOf: {}, boardExtra: [],
     });
     const origUnload = def.onUnload;
     def.onUnload = function () {
@@ -207,7 +207,16 @@
           planVer: v, planGate: x.gates.length - 1, planMode: 'shop', planScope: this.savedScope(),
           planGates: x.gates.map((g, i) => ({ label: '第 ' + g[0] + ' 天 · 第 ' + g[1] + ' 场 · ' + g[2] + ' PR' + (i === x.gates.length - 1 ? '（最后一道锁）' : '') })),
         });
-        this.runAim(); this.runPlan();
+        this.runAim(); this.runPlan(); this.runTierPR();
+      },
+      // garage PR of the fixed target shown on the right (全紫 4 …), at the event's last lock star
+      runTierPR() {
+        const x = this.vers[this.data.planVer], id = this.purpleAim(), aim = (this.data.aims || []).find(a => a.id === id);
+        const m = aim && /^全(灰|绿|蓝|紫|金)(\d+)配置$/.exec(aim.name);
+        this.setData({ tierPR: null });
+        if (!m) return;
+        const tier = ['灰', '绿', '蓝', '紫', '金'].indexOf(m[1]) + 1, q = +m[2];
+        solve('tier:' + this.__key, this.ver, { f: x.f, tier: [tier, q] }).then(r => this.setData({ tierPR: r && r.ok ? r : null }), () => {});
       },
       planPickVer(ev) {
         const v = Number(ev.detail.value), all = wx.getStorageSync('SEPlanVer') || {};
