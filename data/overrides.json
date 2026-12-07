@@ -92,8 +92,8 @@
       "crew": true
     }
   ],
-  "_carNames": "改名（按小程序车 ID）：游戏里改了名、小程序还没改的车。157 = 游戏车卡 C_Nissan_Z_Performance_1（2023 款），9.7.0 起游戏内显示 Nissan Z Performance；2027 款 Nissan Z 不变。",
-  "carNames": {"157": {"Name": "NISSAN Z Performance", "Name1041": "NISSAN Z Performance", "Name3076": "NISSAN Z Performance", "Name2052": "日产 Z Performance", "ShortName": "Z Performance"}},
+  "_carNames": "改名（按小程序车 ID）：游戏里改了名、小程序还没改的车。157 = 游戏车卡 C_Nissan_Z_Performance_1（2023 款），9.7.0 起游戏内显示 Nissan Z Performance；2027 款 Nissan Z 不变。也用来修小程序的字段错：157 的六满极速小程序写成 5301，游戏数据是 5901。",
+  "carNames": {"157": {"Name": "NISSAN Z Performance", "Name1041": "NISSAN Z Performance", "Name3076": "NISSAN Z Performance", "Name2052": "日产 Z Performance", "ShortName": "Z Performance", "Max6Star": [5901, 8002, 6951]}},
   "_images": "Cover images for mini program cars (car id -> URL), from the per-car pictures in the Reddit patch notes (Convergence, 2026-08, and later; the Fractal Flux pictures are in-game screenshots with UI and are not used). The mini program's own image is used for every other car.",
   "images": {
     "245": "https://preview.redd.it/edyguv7uzokh1.png?width=1080&crop=smart&auto=webp&s=b10e74cfda915b21e53103d1db4ee9ce248a6230",
