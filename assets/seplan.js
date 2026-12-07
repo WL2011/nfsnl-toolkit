@@ -68,6 +68,7 @@
         const id = o && o.id, notes = wx.getStorageSync('SENoteMulti') || {}, savedAim = id && notes[id] && notes[id].aim;
         orig.onLoad.call(this, o);
         if (!this.data.se_item) return;
+        this.fixAim();
         // of the mini program's aims only 全紫 4 (second to last) is shown; a saved 全紫 5 or older aim becomes the smart plan
         if (savedAim === 'cheap' || savedAim === 'smart') this.setAim(savedAim, true); // the original onLoad resets unknown aims and saves that, so save it back
         else if (this.data.SESelectedPartMode !== this.purpleAim()) this.setAim('smart', true);
@@ -99,6 +100,19 @@
       },
       // ---- aims ---------------------------------------------------------------------------
       selectMode(ev) { this.setAim(ev.currentTarget.dataset.idx, true); },
+      // the fixed target on the right: 跑车 / 超跑 / 终极 → 全紫 4, 街头 / 经典 / 肌肉 → 全蓝 3 (the mini program's own
+      // list is not always right, e.g. 911 RSR 全蓝 4 with 10/7/2). Materials per part: 13 grey, 8 green, 2 kits for both
+      // on the standard ladders; replaced by the event's own ladder once the purchase-list data is in (runTierPR)
+      fixAim(mats) {
+        const d = this.data, id = this.purpleAim();
+        if (!id || !d.aims) return;
+        const purple = ((d.caritem || {}).Type ?? 3) >= 3, sum = mats || this._fixedMats || [13, 8, 2];
+        const aims = d.aims.map(a => (a.id === id ? { ...a, name: purple ? '全紫4配置' : '全蓝3配置', colorIndex: purple ? 'epic' : 'rare', desc: sum[0] + '灰' + sum[1] + '绿' + sum[2] + '套件' } : a));
+        const upd = { aims, partModeSumObj: { ...d.partModeSumObj, [id]: sum } };
+        if (d.SESelectedPartMode === id) upd.partModeSum = sum;
+        this.setData(upd);
+        if (d.SESelectedPartMode === id) this.refreshNeed();
+      },
       purpleAim() { const a = this.data.aims || []; return a.length > 1 ? a[a.length - 2].id : a.length ? a[0].id : null; },
       setAim(aim, save) {
         const upd = { SESelectedPartMode: aim }, smart = aim === 'smart';
@@ -216,7 +230,10 @@
         this.setData({ tierPR: null });
         if (!m) return;
         const tier = ['灰', '绿', '蓝', '紫', '金'].indexOf(m[1]) + 1, q = +m[2];
-        solve('tier:' + this.__key, this.ver, { f: x.f, tier: [tier, q] }).then(r => this.setData({ tierPR: r && r.ok ? r : null }), () => {});
+        solve('tier:' + this.__key, this.ver, { f: x.f, tier: [tier, q] }).then(r => {
+          this.setData({ tierPR: r && r.ok ? r : null });
+          if (r && r.mats && r.mats.join() !== (this.data.partModeSumObj[id] || []).join()) { this._fixedMats = r.mats; this.fixAim(r.mats); }
+        }, () => {});
       },
       planPickVer(ev) {
         const v = Number(ev.detail.value), all = wx.getStorageSync('SEPlanVer') || {};

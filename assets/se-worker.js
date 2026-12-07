@@ -109,20 +109,25 @@ self.onmessage = async ev => {
 function tierPR(s, pr, tier) {
   const e = s.event, L = e.stock.map(id => SERoute._internal.chain(s.nodes, id, e.currency)), AX = ['Speed', 'Acceleration', 'Nitro'];
   let needStar = 0;
+  const kind = m => { const x = /MATERIAL_(CONV_)?(\d+)$/.exec(m); if (!x) return 3; if (x[1]) return 2; const t = (+x[2] - 1) % 5; return t === 0 ? 0 : t === 1 ? 1 : 3; };
+  const mats = [];
   const val = L.map(l => {
     const k = l.findIndex(x => s.nodes[x.id].rarity === tier[0] && s.nodes[x.id].q === tier[1]);
     if (k < 0) return null;
     for (let x = 0; x < k; x++) needStar = Math.max(needStar, l[x].star); // upgrading past a level needs the car's star
+    const c = [0, 0, 0, 0]; for (const [m, n] of Object.entries(l[k].base)) c[kind(m)] += n; mats.push(c);
     return l[k].lo;
   });
   if (val.some(v => v == null)) return { ok: false };
+  // material per part to reach the level (grey / green / kit), when all six parts need the same
+  const same = mats.every(c => !c[3] && c.slice(0, 3).join() === mats[0].slice(0, 3).join()), m3 = same ? mats[0].slice(0, 3) : null;
   // at the last lock's star; a level that needs more stars than the event gives is shown at that star when the data
   // has its curve (after the event), else only the star it needs
   const g = e.gates[e.gates.length - 1], star = Math.max(g.star, needStar);
   const cs = star === g.star ? s.curves[g.ck] : s.curves[String(g.ck).replace(/#\d+$/, '#' + star)];
-  if (!cs) return star > g.star ? { ok: true, pr: null, star, after: true, lastStar: g.star, wall: g.wall } : { ok: false };
+  if (!cs) return star > g.star ? { ok: true, pr: null, star, after: true, lastStar: g.star, wall: g.wall, mats: m3 } : { ok: false, mats: m3 };
   const stats = AX.map((a, j) => SERoute.project(cs[j], L.reduce((t, l, i) => t + (l[0].attr === a ? val[i] : 0), 0)));
-  return { ok: true, pr: pr(stats), star, after: star > g.star, wall: g.wall, stats: stats.map(x => Math.floor(x - 1e-3)) };
+  return { ok: true, pr: pr(stats), star, after: star > g.star, wall: g.wall, stats: stats.map(x => Math.floor(x - 1e-3)), mats: m3 };
 }
 
 // Garage PR of final stats. The stats are rounded down first, so a fraction of a stat point never decides a lock.
