@@ -562,7 +562,9 @@ const DATA_INJECT = {
     + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.versinfo || {})))},${JSON.stringify(JSON.parse(noMeta(ovr.versinfoCut || {})))});`,
   'data/under.js': `;(function(ex,extra){${OVR_RES}`
     + `var ug=ex.underground,have={};ug.forEach(function(w){have[w.Date]=1});`
-    + `extra.forEach(function(w){if(!have[w.Date])ug.push(Object.assign({},w,{cars:res(w.cars)}))});`
+    // "!name": a car not in the game yet, kept as that text (the page shows it, a text id has no car page)
+    + `var lit=function(v){return Array.isArray(v)?v.map(lit):typeof v==="string"&&v.charAt(0)==="!"?v.slice(1):res(v)};`
+    + `extra.forEach(function(w){if(!have[w.Date])ug.push(Object.assign({},w,{cars:lit(w.cars)}))});`
     + `ug.sort(function(a,b){return a.Date<b.Date?-1:a.Date>b.Date?1:0});`
     + `[ex.underground,ex.underground2].forEach(function(l){(l||[]).forEach(function(w){w.cars=w.cars.map(function(r){return r.map(function(c){return Array.isArray(c)?c[0]:c})})})})`
     + `})(module.exports,${noMeta(ovr.underground)});`,

@@ -329,6 +329,21 @@
       "_source": "TU89 patch notes, Raincheck",
       "Date": "2027-01-18", "round": 31, "themeid": 7, "seq": 8,
       "cars": [[111, 142, 71], [99, 30, 78], [119, 104, 37]]
+    },
+    {
+      "_source": "9.7.0 client data (s32_r10_city_limits_night, week 437)",
+      "Date": "2027-01-25", "round": 31, "themeid": 8, "seq": 9,
+      "cars": [[120, 234, 65], [185, 141, 150], [54, 28, 242]]
+    },
+    {
+      "_source": "9.7.0 client data (s32_r11_desert_day, week 438). \"!name\" = car not in the game yet: shown as that text, no car page",
+      "Date": "2027-02-01", "round": 31, "themeid": 9, "seq": 10,
+      "cars": [[241, "!Ultima Evo（未上线）", 231], [188, 121, 82], [13, 45, 23]]
+    },
+    {
+      "_source": "9.7.0 client data (s32_r12_airport_dawn, week 439)",
+      "Date": "2027-02-08", "round": 31, "themeid": 12, "seq": 11,
+      "cars": [[221, "!Ultima Evo（未上线）", 193], [189, 210, 181], [230, 129, 79]]
     }
   ],
   "_ses": "Full SE entries for data/ses.js (same shape as the mini program), used only while the mini program has no SE for that car. Remove once it does.",

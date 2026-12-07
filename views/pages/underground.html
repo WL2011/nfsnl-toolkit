@@ -41,7 +41,7 @@
                 @click="__e($event, 'carselected', { idx: carid, idy: weekitem.Date }, 'view', '')"
                 @contextmenu.prevent="__e($event, 'carNavi', { idx: carid, idy: weekitem.Date }, 'view', '')">
                 <span v-if="weekitem.IsNew?.[rank]?.[j]" class="new-dot" title="新车"></span>
-                <span class="wk-name" :class="{ full: currentNavName == 0 && MyGarage?.[carid]?.isFull }">{{ cars?.[carid]?.ShortName }}</span>
+                <span class="wk-name" :class="{ full: currentNavName == 0 && MyGarage?.[carid]?.isFull }">{{ cars?.[carid]?.ShortName || (typeof carid == 'string' ? carid : '') }}</span>
                 <span class="wk-badges">
                   <img v-if="weekitem.HasRR?.[rank]?.[j]" src="img/icon20_rr.png" title="当周有重跑活动" alt="">
                   <img v-if="currentNavName == 0 && weekitem.IsVault?.[rank]?.[j]" src="img/vault.png" title="在赛事库中" alt="">
