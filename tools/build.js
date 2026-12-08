@@ -539,7 +539,9 @@ const DATA_INJECT = {
     + `var id=Math.max.apply(null,Object.keys(cars).map(Number));`
     + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0}))cars[++id]=c});`
     + `Object.keys(imgs).forEach(function(k){if(cars[k]&&!cars[k].img)cars[k].img=imgs[k]})`
-    + `})(module.exports.cars,${noMeta(ovr.cars)},${JSON.stringify(ovr.images || {})},${JSON.stringify(JSON.parse(noMeta(ovr.carNames || {})))});`,
+    + `})(module.exports.cars,${noMeta(ovr.cars)},${JSON.stringify(ovr.images || {})},${JSON.stringify(JSON.parse(noMeta(ovr.carNames || {})))});`
+    // newCars: the activity page's 即将登场新车, replaced by the unreleased cars found in the game data
+    + `;if(${JSON.stringify(ovr.newCars || null)})module.exports.new_cars=${JSON.stringify(ovr.newCars || [])};`,
   // ses: full SE entries decoded from the game data (shape of data/ses.js), used while the mini program has none
   // for that car; they replace a sesX stub.
   // sesX: SEs known only by name and length (no stage data yet), so lists show "7 天『name』" without an SE page

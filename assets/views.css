@@ -901,12 +901,12 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .src-stat b i { font-style: normal; font-size: 12px; font-weight: 500; opacity: .6; margin: 0 4px; }
 .src-stat span { font-size: 11.5px; opacity: .6; }
 .src-cars { display: flex; flex-wrap: wrap; gap: 10px; }
-.src-car { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 4px 11px 4px 5px; color: #fff; cursor: pointer; text-align: left; transition: background .15s; }
+.src-car { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 6px 14px 6px 6px; color: #fff; cursor: pointer; text-align: left; transition: background .15s; }
 .src-car:hover { background: rgba(255,255,255,.16); }
-.src-car img { width: 80px; height: 46px; object-fit: contain; filter: drop-shadow(0 5px 6px rgba(0,0,0,.45)); }
+.src-car img { width: 104px; height: 60px; padding: 6px 10px; box-sizing: border-box; object-fit: contain; filter: drop-shadow(0 5px 6px rgba(0,0,0,.45)); }
 .src-car span { display: flex; flex-direction: column; }
-.src-car b { font-size: 12.5px; color: color-mix(in srgb, var(--r, #fff) 55%, #fff); }
-.src-car small { font-size: 10.5px; opacity: .6; }
+.src-car b { font-size: 14px; color: color-mix(in srgb, var(--r, #fff) 55%, #fff); }
+.src-car small { font-size: 11.5px; opacity: .6; }
 .src-loot { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start; margin: 18px 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-sm); }
 .src-loot .note { flex-basis: 100%; margin: 0; }
 .src-loot-final { display: flex; align-items: center; gap: 12px; padding-right: 24px; border-right: 1px solid var(--border); }
