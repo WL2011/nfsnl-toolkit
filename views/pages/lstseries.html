@@ -1,50 +1,53 @@
 <!--
-  系列赛一览 (pages/lstseries/lstseries) — desktop layout.
-  Original handlers: Sort (idx 0 默认 / 1 燃油 / 2 章数 / 3 关卡数 / 4 最终 PR; same idx again flips the order),
-  ToggleAscending, seriesNavi (data-idx = series index), carNavi, ToggleLanguage/HideLanguage.
-  The page script counts a blueprint reward once even when it gives several ([0, id, n]); the template adds the rest.
+  系列赛一览 (pages/lstseries/lstseries) — desktop layout. Logic: assets/series.js (replaces the original page):
+  cover-card gallery, search (series name or cars), filter by car class, sort.
 -->
-<div class="v-page v-lstseries">
-  <div class="v-toolbar">
-    <div class="seg" role="tablist" aria-label="排序">
-      <button v-for="(name, idx) in ['默认', '燃油', '章数', '关卡数', '最终 PR']" :key="idx" type="button" class="seg-item" :class="{ on: SortingByMode == idx }"
-        @click="__e($event, 'Sort', { idx: idx }, 'view', '')">{{ name }}<template v-if="SortingByMode == idx"> {{ Ascending ? '↑' : '↓' }}</template></button>
+<div class="v-page v-srl">
+  <div class="srl-top">
+    <div class="srl-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input type="text" autocomplete="off" spellcheck="false" placeholder="搜索系列赛或用车，例：AE86、Koenigsegg、法拉利"
+        :value="query" @input="__e($event, 'onQuery', {}, 'input', '')">
+      <button v-if="query" type="button" class="srl-clear" @click="__e($event, 'clearQuery', {}, 'view', '')">×</button>
     </div>
-    <div class="v-actions">
-      <span class="v-hint">共 {{ seriesInOrder?.length }} 个系列赛 · 点名称查看章节和奖励</span>
-      <button v-if="!HideLanguage" type="button" class="chip-btn" title="切换语言 · 右键隐藏" @click="__e($event, 'ToggleLanguage', {}, 'view', '')" @contextmenu.prevent="__e($event, 'HideLanguage', {}, 'view', '')">语言 {{ langDisplays?.[langMode] }}</button>
+    <div class="seg" role="tablist" aria-label="排序">
+      <button v-for="s in __list(sorts)" :key="s.v" type="button" class="seg-item" :class="{ on: sortBy == s.v }"
+        @click="__e($event, 'setSort', { v: s.v }, 'view', '')">{{ s.t }}</button>
     </div>
   </div>
 
-  <div class="panel">
-    <div class="tbl-wrap">
-      <table class="data-table sr-table">
-        <thead>
-          <tr><th class="l">系列赛</th><th class="l">用车</th><th>章 / 关</th><th>燃油</th><th>PR 限制</th><th>金币</th><th>现金</th><th class="l">蓝图</th><th class="l">零件</th></tr>
-        </thead>
-        <tbody>
-          <tr v-for="(item, i) in __list(seriesInOrder)" :key="item.index">
-            <td class="l"><button type="button" class="sr-name" @click="__e($event, 'seriesNavi', { idx: item.index }, 'view', '')">{{ item['name' + langIDs?.[langMode]] }}</button></td>
-            <td class="l">
-              <div class="car-chips">
-                <button v-for="(id, k) in __list(item.cars)" :key="k" type="button" class="car-chip small" :class="'r-' + BPColors?.[cars?.[id]?.BPColor]"
-                  @click="__nav($event, '../car/car?id=' + id, 'navigate')">{{ cars?.[id]?.ShortName }}</button>
-              </div>
-            </td>
-            <td>{{ item.chapters.length }} / {{ item.stagecount }}</td>
-            <td>{{ item.fuel }}</td>
-            <td class="sr-prcell" :title="item.PRLimit.map(function (p, k) { return '第 ' + (k + 1) + ' 章 ' + (p || '—') }).join('\n')">{{ item.PRLimit[0] || '—' }} → <b>{{ item.PRLimit[item.PRLimit.length - 1] }}</b></td>
-            <td>{{ item.gold }}</td>
-            <td>{{ item.cash }}</td>
-            <td class="l">
-              <span v-for="(n, id) in item.bpids" :key="id" class="sr-bp" :class="'r-' + BPColors?.[cars?.[id]?.BPColor]" @click="__nav($event, '../car/car?id=' + id, 'navigate')">{{ cars?.[id]?.ShortName }} ×{{ n + [].concat.apply(item.chapter_reward, item.chapters).reduce(function (a, r) { return a + (r[0] == 0 && r[1] == id && r[2] > 1 ? r[2] - 1 : 0) }, 0) }}</span>
-            </td>
-            <td class="l">
-              <span v-for="(p, k) in __list(item.parts)" :key="k" class="sr-bp part" :class="'r-' + ColorType?.[2]?.[p[3] - 1]"><img class="cartype_icon" :src="'img/cartype' + (p[2] + 1) + '.gif'" alt="">{{ PartType?.[langMode]?.[p[4] - 1] }}</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <div class="srl-filters">
+    <span class="srl-k">用车类别</span>
+    <button v-for="c in __list(clsList)" :key="c.v" type="button" class="srl-chip" :class="{ on: cls == c.v }"
+      @click="__e($event, 'setCls', { v: c.v }, 'view', '')"><img :src="'img/cartype' + (c.v + 1) + '.gif'" alt="">{{ c.t }}<i>{{ c.n }}</i></button>
+    <span class="srl-count">{{ shown?.length }} / {{ total }} 个系列赛</span>
   </div>
+
+  <div class="srl-grid">
+    <article v-for="x in __list(shown)" :key="x.index" class="srl-card" @click="__e($event, 'open', { idx: x.index }, 'view', '')">
+      <div class="srl-art">
+        <img :src="x.cover" alt="" loading="lazy">
+        <span v-if="x.prMax" class="srl-pr">PR {{ x.prMin }} – {{ x.prMax }}</span>
+        <div class="srl-title">
+          <div class="srl-name">{{ x.name }}</div>
+          <div v-if="x.en && x.en != x.name" class="srl-en">{{ x.en }}</div>
+        </div>
+      </div>
+      <div class="srl-body">
+        <div class="srl-meta"><span>{{ x.chapters }} 章</span><span>{{ x.stages }} 关</span><span>{{ x.fuelAll }} 燃油</span></div>
+        <div class="srl-cars">
+          <button v-for="c in __list(x.cars)" :key="c.id" type="button" class="car-chip" :class="'r-' + c.r"
+            @click.stop="__e($event, 'carNavi', { idx: c.id }, 'view', '')"><img class="srl-ct" :src="'img/cartype' + (c.type + 1) + '.gif'" alt="">{{ c.short }}</button>
+        </div>
+        <div class="srl-final" :class="'r-' + (x.final?.r || '')">
+          <img :src="x.final?.img" alt="" loading="lazy">
+          <div><div class="srl-final-k">系列奖励</div><div class="srl-final-v">{{ x.final?.label }}<small v-if="x.final?.sub"> · {{ x.final.sub }}</small></div></div>
+        </div>
+        <div v-if="x.bps?.length" class="srl-bps">
+          <span v-for="b in __list(x.bps)" :key="b.id" class="srl-bp" :class="'r-' + b.r">{{ b.short }} <b>×{{ b.n }}</b></span>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div v-if="!shown?.length" class="srl-empty">没有符合条件的系列赛</div>
 </div>
