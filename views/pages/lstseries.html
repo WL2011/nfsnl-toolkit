@@ -1,26 +1,26 @@
 <!--
   系列赛一览 (pages/lstseries/lstseries) — desktop layout. Logic: assets/series.js (replaces the original page):
-  cover-card gallery, search (series name or cars), filter by car class, sort.
+  cover-card gallery, search (series name or cars), filter by car class, sort. T = UI text (中 / EN from the sidebar).
 -->
 <div class="v-page v-srl">
   <div class="srl-top">
     <div class="srl-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-      <input type="text" autocomplete="off" spellcheck="false" placeholder="搜索系列赛或用车，例：AE86、Koenigsegg、法拉利"
+      <input type="text" autocomplete="off" spellcheck="false" :placeholder="T.search"
         :value="query" @input="__e($event, 'onQuery', {}, 'input', '')">
       <button v-if="query" type="button" class="srl-clear" @click="__e($event, 'clearQuery', {}, 'view', '')">×</button>
     </div>
-    <div class="seg" role="tablist" aria-label="排序">
+    <div class="seg" role="tablist">
       <button v-for="s in __list(sorts)" :key="s.v" type="button" class="seg-item" :class="{ on: sortBy == s.v }"
         @click="__e($event, 'setSort', { v: s.v }, 'view', '')">{{ s.t }}</button>
     </div>
   </div>
 
   <div class="srl-filters">
-    <span class="srl-k">用车类别</span>
+    <span class="srl-k">{{ T.cls }}</span>
     <button v-for="c in __list(clsList)" :key="c.v" type="button" class="srl-chip" :class="{ on: cls == c.v }"
       @click="__e($event, 'setCls', { v: c.v }, 'view', '')"><img :src="'img/cartype' + (c.v + 1) + '.gif'" alt="">{{ c.t }}<i>{{ c.n }}</i></button>
-    <span class="srl-count">{{ shown?.length }} / {{ total }} 个系列赛</span>
+    <span class="srl-count">{{ shown?.length }} / {{ total }} {{ T.count }}</span>
   </div>
 
   <div class="srl-grid">
@@ -30,24 +30,24 @@
         <span v-if="x.prMax" class="srl-pr">PR {{ x.prMin }} – {{ x.prMax }}</span>
         <div class="srl-title">
           <div class="srl-name">{{ x.name }}</div>
-          <div v-if="x.en && x.en != x.name" class="srl-en">{{ x.en }}</div>
+          <div v-if="x.en" class="srl-en">{{ x.en }}</div>
         </div>
       </div>
       <div class="srl-body">
-        <div class="srl-meta"><span>{{ x.chapters }} 章</span><span>{{ x.stages }} 关</span><span>{{ x.fuelAll }} 燃油</span></div>
+        <div class="srl-meta"><span>{{ x.chapters }} {{ T.ch }}</span><span>{{ x.stages }} {{ T.st }}</span><span>{{ x.fuelAll }} {{ T.fuel }}</span></div>
         <div class="srl-cars">
           <button v-for="c in __list(x.cars)" :key="c.id" type="button" class="car-chip" :class="'r-' + c.r"
             @click.stop="__e($event, 'carNavi', { idx: c.id }, 'view', '')"><img class="srl-ct" :src="'img/cartype' + (c.type + 1) + '.gif'" alt="">{{ c.short }}</button>
         </div>
+        <div v-if="x.bps?.length" class="srl-bps">
+          <span v-for="b in __list(x.bps)" :key="b.id" class="srl-bp" :class="'r-' + b.r"><img :src="b.img" alt="" loading="lazy">{{ b.short }} <b>×{{ b.n }}</b></span>
+        </div>
         <div class="srl-final" :class="['r-' + (x.final?.r || ''), 'k-' + x.final?.kind]">
           <img :src="x.final?.img" alt="" loading="lazy">
-          <div><div class="srl-final-k">系列奖励</div><div class="srl-final-v">{{ x.final?.label }}<small v-if="x.final?.sub"> · {{ x.final.sub }}</small></div></div>
-        </div>
-        <div v-if="x.bps?.length" class="srl-bps">
-          <span v-for="b in __list(x.bps)" :key="b.id" class="srl-bp" :class="'r-' + b.r">{{ b.short }} <b>×{{ b.n }}</b></span>
+          <div><div class="srl-final-k">{{ T.final }}</div><div class="srl-final-v">{{ x.final?.label }}<small v-if="x.final?.sub"> · {{ x.final.sub }}</small></div></div>
         </div>
       </div>
     </article>
   </div>
-  <div v-if="!shown?.length" class="srl-empty">没有符合条件的系列赛</div>
+  <div v-if="!shown?.length" class="srl-empty">{{ T.none }}</div>
 </div>

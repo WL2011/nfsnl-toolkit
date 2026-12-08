@@ -1,24 +1,24 @@
 <!--
   系列赛详情 (pages/series/series) — desktop layout. Logic: assets/series.js (replaces the original page):
-  sr = series summary, chapters = [{ no, pr, rep, cashT, stages: [cell], reward: cell }], cell = { no, kind, img, label, sub, r, car }.
+  sr = series summary, chapters = [{ no, title, pr, repT, cashT, cols, stages: [cell], reward: cell }]; T = UI text (中 / EN from the sidebar), cell = { no, kind, img, label, sub, r, car }.
 -->
 <div class="v-page v-src">
-  <div v-if="missing" class="srl-empty">找不到这个系列赛</div>
+  <div v-if="missing" class="srl-empty">{{ T.missing }}</div>
   <template v-else-if="sr">
     <section class="src-hero">
       <div class="src-bg" :style="{ backgroundImage: 'url(' + sr.cover + ')' }"></div>
       <div class="src-cover" @click="__e($event, 'preview', {}, 'view', '')"><img :src="sr.cover" alt=""></div>
       <div class="src-info">
-        <div class="src-kicker">车辆系列赛</div>
+        <div class="src-kicker">{{ T.kicker }}</div>
         <h1 class="src-name">{{ sr.name }}</h1>
-        <div v-if="sr.en && sr.en != sr.name" class="src-en">{{ sr.en }}</div>
+        <div v-if="sr.en" class="src-en">{{ sr.en }}</div>
         <div class="src-stats">
-          <div class="src-stat"><b>{{ sr.prMin }}<i>→</i>{{ sr.prMax }}</b><span>PR 限制</span></div>
-          <div class="src-stat"><b>{{ sr.chapters }}<i>章</i>{{ sr.stages }}<i>关</i></b><span>赛程</span></div>
-          <div class="src-stat"><b>{{ sr.fuelAll }}</b><span>燃油（每关 {{ sr.fuel }}）</span></div>
-          <div class="src-stat"><b>{{ sr.cashT }}</b><span>现金</span></div>
-          <div class="src-stat"><b>{{ sr.goldT }}</b><span>金币</span></div>
-          <div class="src-stat"><b>{{ sr.rep }}</b><span>声望</span></div>
+          <div class="src-stat"><b>{{ sr.prMin }}<i>→</i>{{ sr.prMax }}</b><span>{{ T.pr }}</span></div>
+          <div class="src-stat"><b>{{ sr.chapters }}<i>{{ T.ch }}</i>{{ sr.stages }}<i>{{ T.st }}</i></b><span>{{ T.sched }}</span></div>
+          <div class="src-stat"><b>{{ sr.fuelAll }}</b><span>{{ fuelEach }}</span></div>
+          <div class="src-stat"><b>{{ sr.cashT }}</b><span>{{ T.cash }}</span></div>
+          <div class="src-stat"><b>{{ sr.goldT }}</b><span>{{ T.gold }}</span></div>
+          <div class="src-stat"><b>{{ sr.rep }}</b><span>{{ T.rep }}</span></div>
         </div>
         <div class="src-cars">
           <button v-for="c in __list(sr.cars)" :key="c.id" type="button" class="src-car" :class="'r-' + c.r" @click="__e($event, 'carNavi', { idx: c.id }, 'view', '')">
@@ -32,22 +32,22 @@
     <section class="src-loot">
       <div class="src-loot-final" :class="['r-' + (sr.final?.r || ''), 'k-' + sr.final?.kind]">
         <img :src="sr.final?.img" alt="">
-        <div><div class="src-k">系列奖励</div><div class="src-v">{{ sr.final?.label }}</div><div class="src-s">{{ sr.final?.sub }}</div></div>
+        <div><div class="src-k">{{ T.final }}</div><div class="src-v">{{ sr.final?.label }}</div><div class="src-s">{{ sr.final?.sub }}</div></div>
       </div>
       <div v-if="sr.bps?.length" class="src-loot-group">
-        <div class="src-k">蓝图</div>
+        <div class="src-k">{{ T.bp }}</div>
         <div class="src-tags">
           <button v-for="b in __list(sr.bps)" :key="b.id" type="button" class="src-tag bp" :class="'r-' + b.r" @click="__e($event, 'carNavi', { idx: b.id }, 'view', '')"><img :src="b.img" alt="">{{ b.short }}<b>×{{ b.n }}</b></button>
         </div>
       </div>
       <div v-if="sr.parts?.length" class="src-loot-group">
-        <div class="src-k">零件</div>
+        <div class="src-k">{{ T.parts }}</div>
         <div class="src-tags">
           <span v-for="(p, k) in __list(sr.parts)" :key="k" class="src-tag" :class="'r-' + p.r">{{ p.label }}<small>{{ p.sub }}</small></span>
         </div>
       </div>
       <div v-if="sr.scan?.length" class="src-loot-group">
-        <div class="src-k">扫描器材料</div>
+        <div class="src-k">{{ T.scan }}</div>
         <div class="src-tags"><span v-for="(m, k) in __list(sr.scan)" :key="k" class="src-tag">{{ m }}</span></div>
       </div>
       <p v-if="sr.note" class="note">{{ sr.note }}</p>
@@ -56,10 +56,10 @@
     <section class="src-chaps">
       <div v-for="ch in __list(chapters)" :key="ch.no" class="src-chap">
         <div class="src-chap-side">
-          <div class="src-chap-no">第 {{ ch.no }} 章</div>
+          <div class="src-chap-no">{{ ch.title }}</div>
           <div v-if="ch.pr" class="src-chap-pr">PR {{ ch.pr }}</div>
-          <div class="src-chap-sub">每关声望 {{ ch.rep }}</div>
-          <div v-if="ch.cash" class="src-chap-sub">现金 {{ ch.cashT }}</div>
+          <div class="src-chap-sub">{{ ch.repT }}</div>
+          <div v-if="ch.cashT" class="src-chap-sub">{{ ch.cashT }}</div>
         </div>
         <div class="src-stages" :style="{ '--cols': ch.cols }">
           <div v-for="(c, j) in __list(ch.stages)" :key="j" class="src-stage" :class="['k-' + c.kind, 'r-' + (c.r || ''), { link: c.car }]"

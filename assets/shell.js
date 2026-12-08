@@ -24,6 +24,12 @@
 
   // titles for pages that don't set one themselves
   const TITLES = { 'pages/search/search': '搜索', 'pages/car/car': '赛车详情', 'pages/se/se': '特殊赛信息', 'pages/separtsnotes/separtsnotes': '特殊赛零件计算器', 'pages/compare/compare': '赛车对比', 'pages/lstseries/lstseries': '系列赛', 'pages/series/series': '系列赛详情' };
+  // English shell text (sidebar 中文 / EN); page content follows the mini program's langMode where pages support it
+  const EN = { '赛车': 'Cars', '零件': 'Parts', '地下': 'Underground', '活动': 'Events', '信息': 'Info', '系列赛': 'Series', '搜索': 'Search', '返回': 'Back',
+    'NFSNL 工具箱': 'NFSNL Toolbox', '极品飞车：无极限 · 数据助手': 'NFS No Limits · data helper', '浅色': 'Light', '深色': 'Dark', '跟随系统': 'System' };
+  const EN_TITLES = { 'pages/index/index': 'Cars', 'pages/underground/underground': 'Underground Rivals', 'pages/activity/activity': 'Events',
+    'pages/search/search': 'Search', 'pages/car/car': 'Car details', 'pages/se/se': 'Special Event', 'pages/separtsnotes/separtsnotes': 'SE parts planner',
+    'pages/compare/compare': 'Compare cars', 'pages/lstseries/lstseries': 'Series', 'pages/series/series': 'Series details' };
   const SKINS = ['nfsnl', 'blue', 'purple', 'pink', 'red', 'orange', 'yellow', 'grass', 'gray', 'nfspk'];
 
   window.NFSNLShell = {
@@ -32,26 +38,30 @@
   <aside class="sidebar" :class="{ open: navOpen }">
     <div class="brand">
       <div class="brand-mark">NL</div>
-      <div class="brand-text"><div class="brand-name">NFSNL 工具箱</div><div class="brand-sub">极品飞车：无极限 · 数据助手</div></div>
+      <div class="brand-text"><div class="brand-name">{{ tr('NFSNL 工具箱') }}</div><div class="brand-sub">{{ tr('极品飞车：无极限 · 数据助手') }}</div></div>
     </div>
     <nav class="nav">
       <button v-for="t in tabs" :key="t.route" class="nav-item" :class="{ active: tabActive(t.route) }" @click="go(t.route)">
-        <span class="nav-ico" v-html="icon(t.text)"></span><span>{{ t.text }}</span>
+        <span class="nav-ico" v-html="icon(t.text)"></span><span>{{ tr(t.text) }}</span>
       </button>
       <button class="nav-item" :class="{ active: pageActive('pages/lstseries/lstseries') || pageActive('pages/series/series') }" @click="go('pages/lstseries/lstseries')">
-        <span class="nav-ico" v-html="icon('系列赛')"></span><span>系列赛</span>
+        <span class="nav-ico" v-html="icon('系列赛')"></span><span>{{ tr('系列赛') }}</span>
       </button>
       <div class="nav-sep"></div>
       <button class="nav-item" :class="{ active: pageActive('pages/search/search') }" @click="go('pages/search/search')">
-        <span class="nav-ico" v-html="icon('search')"></span><span>搜索</span>
+        <span class="nav-ico" v-html="icon('search')"></span><span>{{ tr('搜索') }}</span>
       </button>
     </nav>
     <div class="sidebar-foot">
       <div class="theme-seg" role="group" aria-label="外观">
-        <button v-for="m in themeModes" :key="m.v" :class="{ on: darkMode === m.v }" @click="setDark(m.v)" :title="m.t"><span v-html="icon(m.i)"></span></button>
+        <button v-for="m in themeModes" :key="m.v" :class="{ on: darkMode === m.v }" @click="setDark(m.v)" :title="tr(m.t)"><span v-html="icon(m.i)"></span></button>
       </div>
       <div class="skins" role="group" aria-label="主题色">
         <button v-for="s in skins" :key="s" class="skin-dot" :class="{ on: skin === s }" :style="{ background: color(s) }" :title="s" @click="setSkin(s)"></button>
+      </div>
+      <div class="lang-seg" role="group" aria-label="语言 Language">
+        <button :class="{ on: lang === 'zh' }" @click="setLang('zh')" title="中文">中文</button>
+        <button :class="{ on: lang === 'en' }" @click="setLang('en')" title="English">EN</button>
       </div>
     </div>
   </aside>
@@ -59,7 +69,7 @@
   <main class="main">
     <header class="topbar">
       <button class="icon-btn menu-btn" @click="navOpen = !navOpen" aria-label="菜单"><span v-html="icon('list')"></span></button>
-      <button v-if="canBack" class="back-btn" @click="back"><span v-html="icon('back')"></span>返回</button>
+      <button v-if="canBack" class="back-btn" @click="back"><span v-html="icon('back')"></span>{{ tr('返回') }}</button>
       <div class="crumbs">
         <span v-if="canBack" class="crumb-parent">{{ parentTitle }}</span>
         <span v-if="canBack" class="crumb-sep">/</span>
@@ -112,6 +122,8 @@
       const navOpen = ref(false);
             const darkMode = ref(Number(storage.get('darked') || 0));
       const skin = ref(storage.get('skin') || 'pink');
+      // language: the mini program's langMode (0 简体, 2 English); pages read it on load, so switching reloads
+      const lang = ref(N.wx.getStorageSync('langMode') === 2 ? 'en' : 'zh');
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
       const sysDark = ref(mq.matches);
       const onMq = e => { sysDark.value = e.matches; refreshPages(); };
@@ -126,6 +138,7 @@
         const inst = N.insts.get(e.key);
         const t = (inst && inst.__state.title) || (CFG.pages[e.route] || {}).title;
         const tab = CFG.tabs.find(x => x.route === e.route);
+        if (lang.value === 'en') return (t && !/[\u3400-\u9fff]/.test(t) && t !== (CFG.pages[e.route] || {}).title ? t : '') || EN_TITLES[e.route] || (tab && EN[tab.text]) || 'NFSNL';
         return t || (tab && tab.text) || TITLES[e.route] || 'NFSNL';
       };
       const title = computed(() => { tick.value; return titleOf(top.value); });
@@ -154,8 +167,9 @@
 
       return {
         ui, tabs: CFG.tabs, skins: SKINS, navOpen, top, entries, canBack, title, parentTitle,
-        accent, isDark, darkMode, skin,
+        accent, isDark, darkMode, skin, lang,
         themeModes: [{ v: 0, i: 'sun', t: '浅色' }, { v: 1, i: 'moon', t: '深色' }, { v: 2, i: 'auto', t: '跟随系统' }],
+        tr: w => (lang.value === 'en' && EN[w]) || w,
         icon: svg, color: s => window.NFSNL.color(s), slug: r => r.split('/').pop(),
         tabActive: r => !router.stack.length && router.tab === r,
         pageActive: r => top.value && top.value.route === r,
@@ -163,6 +177,7 @@
         back() { nav.back(1); },
         setDark(v) { storage.set('darked', v); refreshPages(); },
         setSkin(s) { storage.set('skin', s); refreshPages(); },
+        setLang(v) { if (v === lang.value) return; N.wx.setStorageSync('langMode', v === 'en' ? 2 : 0); location.reload(); },
         modalAnswer(ok) { const m = ui.modal; if (!m) return; m.resolve({ confirm: !!ok, cancel: !ok, content: m.value }); },
       };
     },

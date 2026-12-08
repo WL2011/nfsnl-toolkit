@@ -563,13 +563,13 @@ const DATA_INJECT = {
     + `Object.keys(cut).forEach(function(v){var t=ex.versinfo[v];if(typeof t!=="string")return;cut[v].forEach(function(s){t=t.split(s).join("")});ex.versinfo[v]=t.replace(/\\s+$/,"")})`
     + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.versinfo || {})))},${JSON.stringify(JSON.parse(noMeta(ovr.versinfoCut || {})))});`,
   // series: fix = fields to replace in a mini program series (by its name2052); add = series the mini program does not
-  // have yet, skipped once it has one with the same car list; covers = cover image per series (from the game's UI packs)
-  'data/series.js': `;(function(s,fix,add,cov){var by={};s.forEach(function(x){by[x.name2052]=x});`
+  // have yet, skipped once it has one with the same car list; covers = cover image per series (from the game's UI packs); en = official English name per series
+  'data/series.js': `;(function(s,fix,add,cov,en){var by={};s.forEach(function(x){by[x.name2052]=x});`
     + `Object.keys(fix).forEach(function(n){if(by[n])Object.assign(by[n],fix[n])});`
     + `var key=function(c){return c.slice().sort(function(a,b){return a-b}).join(",")};var have={};s.forEach(function(x){have[key(x.cars)]=1});`
     + `add.forEach(function(x){if(!have[key(x.cars)])s.push(x)});`
-    + `s.forEach(function(x){if(cov[x.name2052])x.cover=cov[x.name2052]})`
-    + `})(module.exports.series,${JSON.stringify((ovr.series || {}).fix || {})},${JSON.stringify((ovr.series || {}).add || [])},${JSON.stringify((ovr.series || {}).covers || {})});`,
+    + `s.forEach(function(x){if(cov[x.name2052])x.cover=cov[x.name2052];if(en[x.name2052])x.name1033=en[x.name2052]})`
+    + `})(module.exports.series,${JSON.stringify((ovr.series || {}).fix || {})},${JSON.stringify((ovr.series || {}).add || [])},${JSON.stringify((ovr.series || {}).covers || {})},${JSON.stringify((ovr.series || {}).en || {})});`,
   'data/under.js': `;(function(ex,extra){${OVR_RES}`
     + `var ug=ex.underground,have={};ug.forEach(function(w){have[w.Date]=1});`
     // "!name": a car not in the game yet, kept as that text (the page shows it, a text id has no car page)

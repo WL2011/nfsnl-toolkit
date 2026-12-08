@@ -83,6 +83,9 @@ button { font: inherit; color: inherit; }
 .skins { display: flex; flex-wrap: wrap; gap: 7px; }
 .skin-dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--border); cursor: pointer; padding: 0; }
 .skin-dot.on { box-shadow: 0 0 0 2px var(--text); }
+.lang-seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface-2); border-radius: 9px; padding: 3px; }
+.lang-seg button { border: 0; background: none; border-radius: 7px; padding: 5px 0; cursor: pointer; color: var(--text-3); font-size: 12.5px; font-weight: 600; letter-spacing: .04em; }
+.lang-seg button.on { background: var(--surface); color: var(--text); box-shadow: var(--shadow-sm); }
 
 .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100vh; }
 .topbar { height: 58px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 28px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(8px); }
