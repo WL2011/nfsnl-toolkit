@@ -156,7 +156,9 @@
   window.__pagePatches.push(function (defs, req) {
     const def = defs[ROUTE];
     if (!def) return;
-    const data = req('data/data.js'), faqs = req('data/faqs.js').faqs || [], sesMod = req('data/ses.js');
+    const data = req('data/data.js'), sesMod = req('data/ses.js');
+    // English site: search and highlight the English FAQ (window.__tr from assets/i18n.js), so highlights split English text
+    const tr = window.__tr, faqs = (req('data/faqs.js').faqs || []).map(f => (tr ? Object.assign({}, f, { q: tr(f.q), a: tr(f.a), kw: (f.kw || []).map(tr) }) : f));
     SE = {};
     for (const src of [sesMod.sesX || {}, sesMod.ses || {}]) for (const k of Object.keys(src)) if (data.cars[k]) SE[k] = { type: src[k].Type, name: src[k].Name };
     const seTypeList = SE_TYPES.map((t, i) => ({ v: i, cn: t.cn, en: t.en, n: Object.values(SE).filter(x => x.type === i).length })).filter(t => t.n);

@@ -1,0 +1,462 @@
+[
+ {
+  "q": "What is a Special Event?",
+  "a": "Special Events are the events where you win cars in this game, and a big reason veteran players stay hooked. Each version usually has several Special Events running through it. Special Events from past versions are listed under \"Events - All Special Events\".\nEvents usually last 5 or 7 days, a few last 6 days (GT500, Lotus 380). Each day has a different number of races; you must finish a day to open the next, and apart from some events that open days 6 and 7 together, you can't open the next day early.\nDepending on the event, finishing a set number of days earns rewards. Finishing every day usually earns the event's final reward: a car.\nEvent types include Fast Lane, Story, Proving Grounds, obstacle races, Breakout and more. Not every car has a Special Event, and the featured car of a Special Event isn't always its reward, e.g. the FERRARI LaFerrari."
+ },
+ {
+  "q": "I'm not interested in this car. Can I skip starting the event / not win it?",
+  "a": "First, not starting delays later events: the earliest start of the next Special Event is pushed back, so start events on time. Second, if you don't win the car, it may appear in a later Flashback list ahead of a car you do want, costing you that car again, so it's best to win it."
+ },
+ {
+  "q": "What is a Flashback?",
+  "a": "A Flashback, also called a Flashback Special Event or rerun, is a Special Event that has run before, opened again. It's the main way for new players to get older Special Event cars.\nBesides the new-car Special Events, each version usually has Flashbacks. A Flashback may differ slightly from the original, e.g. different NPC cars or some easier races, but is otherwise basically the same.\nNot every Special Event car has had a Flashback; a few haven't yet. And not every Flashback is exactly like the original, e.g. the F-Type."
+ },
+ {
+  "q": "What is the Flashback list, and how do I read it?",
+  "a": "For recent Flashbacks the game provides a list of cars. It goes top to bottom: whichever car you haven't raced or won yet is the one you get. Once you start an event, however fast you finish, you can't start another car from the same Flashback list, i.e. one car per Flashback.\nYou can't choose the car. The game checks which cars you never entered, or entered without finishing (not passing every race), and gives you the first car that qualifies. If you've already won every car in a Flashback list, you can't join any event that time."
+ },
+ {
+  "q": "I raced this car before. Can I race it in this Flashback?",
+  "a": "However many times you've raced a car before, as long as you didn't finish and win it, it can come round in later Flashbacks, and eventually it will."
+ },
+ {
+  "q": "This car already had a Flashback. Can it have another?",
+  "a": "However many Flashbacks you've raced a car in, as long as you didn't finish and win it, it can come round in later Flashbacks, and eventually it will."
+ },
+ {
+  "q": "I own this car. Can I still join its Flashback?",
+  "a": "As long as you didn't win this Special Event car by finishing its Special Event (clearing every race for the whole car or blueprints), e.g. you got it from the Black Market, the Docks, a paid car pack, a gold car pack, Underground Rivals or scrap, it can come round in a later Flashback (if the car has Flashbacks)."
+ },
+ {
+  "q": "I already own the car. Can I use my garage car in the Flashback?",
+  "a": "Every Special Event uses a temporary loaner car; blueprints in your garage can't be brought in. In the event you build the car from scratch, upgrade it with the same loaner materials as everyone, and race."
+ },
+ {
+  "q": "I already own the car. What do I get from the Flashback? Are parts kept?",
+  "a": "If the car is already in your garage, the Flashback gives you the event's reward blueprints and the 6 parts upgraded in the event. The blueprints go straight to that car in your garage; any overflow past max stars becomes scrap. The 6 parts go to storage to dismantle or fit; they don't replace the parts on your garage car.\nIf you don't own the car, it's handled like a new car: you get the whole car with the 6 parts as in the event, and unused materials are recycled into points/cash."
+ },
+ {
+  "q": "What is a Rerun?",
+  "a": "Reruns (Replayable Races) are the main way to get a Special Event car's blueprints after winning it, and a generous free source of blueprints.\nHow it works: for a given car, three Career races get that car's blueprints added as a drop during the event. Race them and flip cards for blueprints, just like farming materials and blueprints in Career.\nTo join, you must own the car, it must be built (unbuilt cars can't join), and its blueprints must not be maxed. Build the car any time during the event day and you can join at once; once its blueprints are maxed, the rerun stops for you.\nRecent reruns usually last 24 or 48 hours, starting at 08:00 Beijing time on the event day. Older versions had 72-hour reruns, and even an extreme 11 days, e.g. the GT500 (Snoop). Check the event schedule for reruns."
+ },
+ {
+  "q": "What are rerun races / betting on races? What are they for? (no longer works)",
+  "a": "By our incomplete count, each car's rerun races were the same races in every rerun; they are listed on the car's page (the game may change this later).\nKnowing a car's rerun races, you could get 6 extra races. Career races cool down for 8 hours, counted from your first card flip, and reruns start at 08:00.\nSo early on the rerun day, e.g. at 00:15, you'd race each rerun race once to start its cooldown. After the rerun started at 08:00, you'd race the remaining 2 runs of each and flip cards. At 08:15 each rerun race had cooled down for 8 hours and had three runs again: 6 extra races. [Note] This was fixed on 29 May 2019 in version 3.6.13: rerun races now reset to three runs exactly when the event starts, at 08:00 Beijing time, so this no longer works."
+ },
+ {
+  "q": "Why do others have a rerun and I don't?",
+  "a": "To join a rerun you must own the car, it must be built (unbuilt cars can't join), and its blueprints must not be maxed. Build the car any time during the event day and you can join at once; once its blueprints are maxed, the rerun stops for you."
+ },
+ {
+  "q": "What is a Global event?",
+  "a": "Global, the All-Access Pass, opens every Tuner Trials race at once. There are Sunday passes, system-wide passes, paid VIP passes and free VIP passes.\nEvery Sunday at 00:00 local time the game gives a free pass for 24 hours, ending at 23:59:59 that day.\nThe system-wide pass usually runs twice a version; check the event schedule. It usually starts Monday 08:00 Beijing time and lasts 24 hours, until Tuesday 08:00. Note that at 08:00 Monday all races refresh, so Monday's engine races (refreshed at 00:00) are wasted if not raced in time: race Monday's Tuner Trials before 08:00. On Tuesday at 00:00 all races refresh again, and when the event ends at 08:00 everything except Tuesday's races closes, so race them before 08:00 and leave Tuesday's for later in the day.\nVIP2 and above can buy a 1-hour pass for 250 gold at any time outside system pass days. Because races refresh at 00:00, start it around 23:30, finish in half an hour, then race another round after the 00:00 refresh: two rounds for 250 gold. Plan races, fuel and ads, and farm gold and black parts as needed. A 250-gold pass doesn't affect the paid VIP pass cooldown.\nVIP5 and above get free passes every few days depending on level, e.g. every 14 days at VIP5 and every 7 days at VIP10. The cooldown counts from when you start the pass; it doesn't build up while unused, so use it promptly. Like the 250-gold pass, around 23:30 is a good time to start."
+ },
+ {
+  "q": "What is Rep?",
+  "a": "Rep is the game's player level and a key measure of how long a player has played and stuck with it. Rep mainly comes from some daily missions, first clears of Career races, car series races (first clears) and Underground Rivals. Rep unlocks game features, shop/Black Market/Docks drop content, Career chapters, and after level 100 raises the storage cap.\nIn the game, level 2 unlocks the showroom and car series, level 3 the Black Market, level 4 Special Events, level 6 Underground Rivals, level 13 Tuner Trials, level 25 the Chop Shop, and so on.\nThe Docks' wooden and premium crates also drop more materials, parts and blueprints as your Rep rises.\nAbout every 5 levels unlocks a chapter; level 85 unlocks the last Career chapter, chapter 19.\nBefore level 100 storage is fixed at 750; after 100 each Rep level adds 5: capacity = 250 + Rep × 5 (Rep ≥ 100). [Note] What Rep unlocks keeps changing in the game, so this may not be exact."
+ },
+ {
+  "q": "What is Double?",
+  "a": "Double means double Rep. There are usually two double-Rep events per version; check the event schedule. They usually run from Monday 08:00 to Wednesday 08:00, 48 hours. During the event all Rep is doubled: daily missions, Career first clears, car series races and Underground Rivals promotions. Use it to level up Rep, unlock Career chapters and grow storage. Claim Monday's daily missions after 08:00, and before Wednesday 08:00 finish as many Rep-giving daily missions as you can to get the most out of it."
+ },
+ {
+  "q": "When is the best time to play car series?",
+  "a": "You play car series early on to unlock Career chapters, for daily missions, or during double Rep. Double Rep is the usual recommendation. Since the game offers no other Rep sources, the Rep you can earn each day or in a set period is limited and fixed: Rep is a limited resource, while the gold from missions can be earned elsewhere without limit, and Rep can't be bought at all. So save car series for double Rep events."
+ },
+ {
+  "q": "When is Double?",
+  "a": "Watch the current version's schedule. If the version's last Double has passed, wait for the next update."
+ },
+ {
+  "q": "Why does the game spin so long when connecting?",
+  "a": "The game's servers are rather slow; 30 seconds or more from launch to the main menu is normal. Don't blame your network or phone; it's likely to stay this way, so be prepared."
+ },
+ {
+  "q": "The game spins forever and won't connect. What do I do?",
+  "a": "If it says it can't reach the server, tap \"Try again\". If that keeps failing, try switching networks.\nIf you still can't log in, wait two hours or more before trying again, and don't keep retrying in the meantime."
+ },
+ {
+  "q": "What is the guaranteed Premium Crate car?",
+  "a": "The Docks' Premium Crate (the \"gold crate\") has a guaranteed car each day in recent versions, usually tied to that week's Underground Rivals cars. It refreshes daily at 06:00. Guaranteed means: buy 5 Premium Crates at once (500 gold) and at least one crate will be that car, giving 2 to 5 blueprints at random.\nPromoting from B to A in the Breakneck tier of Underground Rivals also gives 5 Premium Crates, which follow the day's guaranteed car too. So you can promote on a day when a car you want is guaranteed and get its blueprints. Opening 5 or more crates at once triggers the guarantee (e.g. the old 10-crate Blackridge reward), while fewer than 5, e.g. the 3 crates for B to A in Speedster, don't: those crates give completely random contents and amounts."
+ },
+ {
+  "q": "What's the point of switching to Traditional Chinese / English?",
+  "a": "Because of certain restrictions in mainland China, police cars can't be shown in a bad light, so in Simplified Chinese all police cars are toned down: no siren, no roof lights, just a plain black car. In Traditional Chinese or English the police cars appear, which is a better experience, especially in Breakout events. Also, in Simplified Chinese daily Premium Crate openings have a cap, which Traditional Chinese or English don't (for special cases...).\nHow to set the language: it can't be set in the game, only in the system. On iOS, go to \"Settings - General - Language & Region\" and switch to Traditional Chinese or English, then reopen the game; on Android, find \"Languages & input - Language\" in system settings and switch to Traditional Chinese or English."
+ },
+ {
+  "q": "When are updates?",
+  "a": "Recent versions usually update on a Tuesday. Check the current version's schedule: the Tuesday of the week of the last event is usually the next update. (If it changes, the game is authoritative; no further notice.)"
+ },
+ {
+  "q": "What new cars will the new version have? Which cars will get Flashbacks?",
+  "a": "New cars can't usually be predicted exactly. Close to an update, the official Twitter often teases some images and sharp-eyed players can spot hints. Keep an eye on the official Twitter or the 极品飞车无极限 WeChat account. Flashback order usually can't be predicted either; just wait for the update."
+ },
+ {
+  "q": "When will car XX get a Flashback?",
+  "a": "A car's Flashback date and its place in the Flashback list usually can't be predicted. Roughly, a Flashback comes at least half a year after the original event, often longer, and some cars have never had one. Wait for the next version's content."
+ },
+ {
+  "q": "After winning XX, why are there no more cars? What comes after XX?",
+  "a": "Most likely, the season is over: you've finished the version's last (Flashback) Special Event; check the event schedule. Second, you've already entered and won every car in this Flashback round, so there's nothing for you. Third, there's a gap of 48 hours or more between two events and the next one hasn't arrived yet; check the event schedule for the overall plan."
+ },
+ {
+  "q": "Why is the Special Event I'm racing different from theirs?",
+  "a": "Most likely you're in a Flashback: players started the game at different times and won cars in different orders, so their Flashback cars differ too. Second, each event has a long sign-up window; a player who signs up 7 days late, after most players have won the first car, is on a completely different schedule. Just race whatever you're given."
+ },
+ {
+  "q": "How do I get a perfect launch?",
+  "a": "Each car has a different perfect-launch window and the needle drops at different speeds, so there's no single method for every car. Some players tap the screen continuously during the countdown (the \"jitter\" method) to keep the needle in the perfect zone as much as possible.\nOr: when the countdown starts, hold the screen so the needle points at the top of the rev range, then at some moment late in \"1\" (it differs by car), let go completely and the needle falls into the perfect zone. The release timing varies: late in 1, just as 1 disappears, or even after 1 is gone. Try a few launches with each car to get the feel."
+ },
+ {
+  "q": "What is autopilot?",
+  "a": "Some races can be driven on autopilot, like auto-battle in other games, to cut down manual work. Start a race; after the launch, tap \"EASYDRIVE\" below the progress percentage on the left of the screen to turn on autopilot, tap again to drive yourself. On autopilot the game dodges traffic and takes turns for you; you can still swipe up for nitro, but can't swipe down to drift.\nAutopilot usually works in replayable races after the first clear, e.g. Career races, Tuner Trials and some replayable Special Event races. It doesn't work in car series (not replayable), first clears of Special Event races, some Proving Grounds replay races, or Underground Rivals. Look for the \"EASYDRIVE\" button in the race.\nNote that autopilot doesn't guarantee a win and depends on the car, e.g. taking an AE86 to the chapter 18 boss, or never using nitro in nitro races. Autopilot also earns less cash, so weigh it up."
+ },
+ {
+  "q": "What is Race Skip?",
+  "a": "Replayable Career races and Tuner Trials races (after the first clear) can use Race Skip to skip the whole race and go straight to the card flip, saving lots of time, like a sweep in other games. Each skip costs 1 Race Skip ticket (2 for 3-fuel races). Tickets come from the daily mission \"Near miss 10 cars\"; VIP players also get a number each day depending on level. You can also buy 20 for 50 gold in the Black Market (5 times a day max, not recommended). Skipping loses the cash from stunts during the race, so weigh it up."
+ },
+ {
+  "q": "What is \"tuning on\"? Which cars can be tuned?",
+  "a": "\"Tuning on\" means unlocking tuning. Any sports, super or hyper car with 8-star blueprints and every part at black 8 stars with all materials (both required) can unlock tuning. Street, classic and muscle cars can't. Once unlocked, you can use wrenches to adjust the car's stats beyond its max-star values for more performance."
+ },
+ {
+  "q": "What is Mechanic level? What does \"8 tunes\" mean?",
+  "a": "Mechanic level decides how many tuning points you get, the \"N tunes\" players talk about. Mechanic level 1 unlocks the first tuning point (1 tune), level 2 gives 2, level 4 gives 3, level 7 gives 4, level 12 gives 5, level 18 gives 6, level 26 gives 7, level 41 gives 8, level 61 gives 9, and level 91 gives 10. Mechanic levels come from Mechanic XP, a fixed 1500 per level. The game currently tops out at 10 tunes."
+ },
+ {
+  "q": "How do I get Mechanic XP?",
+  "a": "Mechanic XP currently comes from three things: building cars, adding stars with blueprints, and unlocking tuning. For the first two, 1 blueprint usually gives 10 XP; the few exceptions are listed in each car's mechanic row. XP from unlocking tuning varies; see the car page.\nNote that only blueprints used for a star upgrade count. E.g. a car at 5 stars with 10 blueprints: those 10 blueprints aren't used for an upgrade yet, so they give no Mechanic XP."
+ },
+ {
+  "q": "What are wrenches for, and how do I get them?",
+  "a": "Wrenches (tools) add tuning points to the stats of a tuned car. Each car needs a different number of wrenches per point; see its car page.\nYou get wrenches from Tuesday's Tuner Trials (after unlocking tuning on your first car), the Tuesday races in Sunday's Tuner Trials, and the Black Market at 300 wrenches for 30 gold (5 times a day max, not recommended)."
+ },
+ {
+  "q": "Is the tuning boost one-off?",
+  "a": "Tuning with wrenches lasts for one race: wrenches are consumed. In Underground Rivals you can decide whether to tune a tuned car on the matchmaking screen.\nIn Career, if you want to tune (e.g. to test), set it up in the garage first, then enter the race. Tuning points can't be removed once added; they reset when the race ends. A tip: when testing tuning in the garage just to see the numbers, don't tap back; force-close the game. When you return the car is untuned again, saving wrenches so you can test other setups without racing."
+ },
+ {
+  "q": "How should I usually tune?",
+  "a": "Acceleration matters most in this game and affects results the most, so put tuning points into acceleration first. Then adjust top speed and nitro to suit the track."
+ },
+ {
+  "q": "What do 044 and 243 mean?",
+  "a": "A tuning point split. Three digits: the first is points in top speed, the second in acceleration, the third in nitro."
+ },
+ {
+  "q": "What are 3-fuel cars?",
+  "a": "3-fuel cars usually means five cars: the GT500 in chapter 10, the MX-5 in chapter 12, the Lotus 380 in chapter 13, the M5 in chapter 14 and the Zonda in chapter 15. Their races differ from other Career races and cost 3 fuel each, hence the name. Their races only appear if you own at least 1 blueprint of the car, so they're also called hidden races / hidden cars. Since all five are scrap cars (blueprints can be bought with scrap in the Chop Shop), buying 1 blueprint of each opens its races (still subject to the chapter's Rep requirement). Each race costs 3 fuel, cools down for 16 hours and needs 2 Race Skip tickets. [Note] Since version 4.1.2 (10 December 2019) you must complete the car's event (win the car) to unlock its rerun races."
+ },
+ {
+  "q": "What are story cars?",
+  "a": "Story cars are the cars you can farm in Career or own from the start, also called career cars. In garage order, the 23 story cars are: Fiesta ST, GT86, BRZ, Golf GTI, M3 E36, RX-7 FD, Subaru WRX, 911 (993), Supra, SRT8, GT-R R32, Mustang GT, 911 (991), M4 F82, F40, AMG GT, GT-R R35, Viper GTS, 458, 650S, Huayra, Aventador, CCX. With frequent updates this list may change; the game is authoritative."
+ },
+ {
+  "q": "What are special cars?",
+  "a": "Every car that isn't a story car is a special car. Most come from their Special Events; a few have no Special Event, and their blueprints only come from the Black Market for gold, Underground Rivals rewards, paid packs, gold car packs, blueprint reruns and so on."
+ },
+ {
+  "q": "What are paid cars?",
+  "a": "Four cars are neither story cars nor have a Special Event: the Mustang Razor, Fiesta (Ken Block), AMG GT (Lunar New Year) and SRT8 Snoop. Early on they could only be bought with real-money packs, hence the name. Recent versions also offer them for gold in the Black Market, as Underground Rivals rewards, gold car packs (once owned) and blueprint reruns (once owned), and since gold is free from daily missions, you can get these four and max them without paying."
+ },
+ {
+  "q": "How do I watch ads? Why can't I watch ads?",
+  "a": "Watch an ad right after a cooldown starts, when the time is longest, to cut the most. If the fuel ad button is grey, you may have hit the daily limit; or (most likely) the \"can watch ad\" flag is stuck: go back to the main menu and check the \"Get gold/cash\" button at the bottom right. If it's not there, switch screens (e.g. to Career) until it appears, then watch the ad."
+ },
+ {
+  "q": "Why is the ad stuck with nothing responding?",
+  "a": "A game bug. Try switching networks, and tap all over the ad to see if anything responds. If it's completely frozen, force-close the game and reopen it."
+ },
+ {
+  "q": "When do tickets come back? When is the best time to watch ads?",
+  "a": "Special Event tickets come back one every 55 minutes and stop at the cap; once you use one, the 55-minute timer starts again.\nYou get about 4 ad watches a day to cut timers (reset daily at 05:00); each cuts 25% of the current timer, and under 15 minutes left an ad finishes it at once. So to get the most from ads, watch either right after a ticket comes back (55 minutes left, cuts about 15 minutes) or with 15 minutes left (cuts 15 minutes)."
+ },
+ {
+  "q": "How do I upload my save?",
+  "a": "Tap the third button at the top (player profile), tap \"Cloud save management\" in the middle, then \"Upload save data\" - \"Upload\" to upload your save manually."
+ },
+ {
+  "q": "What is a rollback, and how do I do one?",
+  "a": "Your save on the server is what counts. Progress on your device is only a local save until it's uploaded. A rollback goes back to an earlier save: upload manually before a key action, and if the result isn't what you wanted (a hard event failed, a farming race accidentally won, unwanted crate contents), go back to the earlier save before the game auto-uploads, and play it again. It works by clearing the local save: on Android, clear the game's app data and reconnect to download the server save; on iOS, delete the game (which deletes its data) and reinstall; or switch devices, which downloads the old server save."
+ },
+ {
+  "q": "Which car is \"the snake\"? What nicknames do cars have?",
+  "a": "Chinese players' nicknames (meaning in brackets):\nViper GTS: snake, \"gold-part farming car\"\nAE86: tofu car\nSupra: pork chop, Bull Demon King\nMustang Razor: black horse\nCamaro Z/28: Bumblebee\nGT500: Shelby, Cobra\nShelby GT500 (Snoop) / SRT8 Snoop: green dog / yellow dog\nHellcat: cat\nGiulia Quadrifoglio: four-leaf clover\nDiablo SV: big pineapple, monster\nTime Attaxi: taxi\nGazella GT: antelope\nCorvette Z06 (C7): Wuling\nGT-R R35: \"chicken kicks duck\" (GT-R)\nF132: tractor\nXJ220: catfish\nMurciélago: bat\nHuracán: hurricane, little bull\nHuayra: wind god, \"black-part farming car\"\nC-X75: ultimate jaguar\nAventador: big bull\n911 GT2 RS: widowmaker\nVeneno: poison\nCentenario: centenary\nCCX: kebab\nLaFerrari: F70\nP1: fart king\nOne:1: Wangwang\nRegera: ruler\nLa Voiture Noire: LVN, black car\nVenom GT: venom\nBolide: fireball\nExorcist: exorcist\nSesto Elemento: sixth element\nValkyrie: valkyrie\nDB5: 007\nIntensa Emozione: IE\nUrus: gourd flute"
+ },
+ {
+  "q": "What are the (old) three gods?",
+  "a": "Usually the LaFerrari, P1 and 918."
+ },
+ {
+  "q": "What are the Titans / new three gods?",
+  "a": "Usually the Venom GT, Regera and One:1."
+ },
+ {
+  "q": "How do I refresh the shop? Any tricks?",
+  "a": "Game data lives in three places: the server, local \"disk\" data and memory. As with computers, memory is lost when \"power is cut\"; only data written to disk is saved. Disk data is only local and temporary; the server save is what counts.\nSome actions, like spending a lot of gold or cash, trigger an auto-upload (disk to server). Some, like flipping cards, racing, fitting parts or opening crates, trigger a save (memory to disk). Others only change memory, e.g. tuning points on a tuned car in the garage, fuel from back-to-back fuel ads, choosing materials to scrap in storage, buying the same material in the shop, and Special Event shop prices seen after the hour. Force-closing the game loses data that's only in memory, which explains testing tuning without spending wrenches, why ads watched before a frozen ad are wasted, and the refresh trick.\nKnowing this, the key is to avoid anything that saves or uploads. Upload manually before the hour (so a failed earlier upload isn't retried when you reopen), and after the hour don't flip cards, race, fit parts or open crates; go into the Special Event shop. If a material you want, e.g. a back plate or kit, is on sale for gold, the prices only exist in memory: force-close the game and reopen the Special Event shop. With no saved prices on disk, the 5 materials get new random prices. Repeat until the material you want is on sale for Special Event points. Some devices may need the system's low power mode to close the game fully and clear its memory."
+ },
+ {
+  "q": "Do I earn cash even if I lose?",
+  "a": "In Career, Special Event and car series races, if you lose without crashing out, the cash from stunts in the race still counts, even though most have no results screen."
+ },
+ {
+  "q": "Can I farm cash in Underground Rivals?",
+  "a": "In Underground Rivals, stunts like perfect launches, drifts and airtime earn no cash, and single Underground Rivals races give no cash."
+ },
+ {
+  "q": "Why farm points in Special Events, and how?",
+  "a": "The hard part of a Special Event is the PR locks, which need materials to fill and upgrade parts. Race drops and reruns usually aren't enough, so materials have to be bought with Special Event points. That's why you farm points.\nFirst, don't let tickets overflow: every ticket used means points. Second, do as many stunts as possible in each race, e.g. drift all the way and draft as much as you can, for the best payout.\nMore importantly, in 7-day events the first two days usually have no rerun races: at least 24 tickets a day but only 5 or 6 races, so the rest are wasted. Pick a race that's good for farming and deliberately don't finish it, so no ticket is wasted and you still earn cash. The same goes for the first day of 5-day events. Pick long races with opponents to draft and no time limit; the WeChat account usually recommends farming races. Day 2's farming race may be one of day 1's. [Note] Vault events can't be farmed: losing earns nothing."
+ },
+ {
+  "q": "When do I stop farming in the first two days of a Special Event?",
+  "a": "Farm cash for the first two days. Day 3 usually has rerun races, so there's no need to hold a race back for farming: start day 3, clear its races, run the rerun races, and keep tickets for the refresh after midnight to run reruns again. On day 2, count your tickets and balance deliberate losses against real races so no ticket is wasted and you never sit at the cap."
+ },
+ {
+  "q": "What does winning at Purple 4 / Purple 5 mean?",
+  "a": "Winning at Purple 4 means all 6 parts reach purple 4 stars in the Special Event; Purple 5 likewise, and similarly Blue 4, Blue 5 and so on.\nUpgrading parts in a Special Event usually needs fewer materials and points than upgrading in your garage with materials and cash. Purple 5 is noticeably faster than Purple 4, which helps if you'll race the car in Underground Rivals right away. But if you won't use it there (you have better cars), or you have enough scrap to swap in gold parts, Purple 5 isn't worth much. Also, Purple 5 only gives 4000 more scrap per part than Purple 4 (hyper data), so upgrading to 5 just for scrap isn't recommended."
+ },
+ {
+  "q": "What is Fast Lane?",
+  "a": "Fast Lane is a Special Event format, usually 5 days, with almost no story or dialogue and fairly easy: as long as you're not stuck on PR, you can usually win the car easily. It usually has reruns from day 1, and the posters look alike. Being easy, there probably won't be new Fast Lane events. Past Fast Lane cars: 180SX, Charger R/T, F-Type (not its first run), Ford GT 2006, Nissan Silvia, Lancer Evo, Camaro Z/28, Boss 302, 370Z, AE86, M2 F87, Gazella, GT3 RS, Corvette Z06 (second run only), GT500 and more."
+ },
+ {
+  "q": "What is Proving Grounds?",
+  "a": "Proving Grounds is a Special Event format, first introduced with the Falcon XB event in June 2017. Races require one or more of: drift distance, airtime, nitro bars used, near misses (first added with the SLK55 event in July 2017), finishing first, and so on."
+ },
+ {
+  "q": "What is an obstacle race?",
+  "a": "Obstacle races, usually named Xtreme Racing Championship (XRC), are a Special Event format first introduced with the Mustang 1965 event in November 2015, run again with the Corvette Z06 in December 2017 and the M5 F90 in February 2018. You must weave around barrels, barriers and other obstacles and finish first. Weaving around them gives event points, while hitting them slows you down; don't drift, watch where the obstacles are and they're easy to avoid. You can try this format in the hidden races of Career chapter 14."
+ },
+ {
+  "q": "What is the Devil's Run?",
+  "a": "The Devil's Run is a kind of Special Event story event, first introduced with the Diablo SV event in August 2016; the 918 Spyder event was season 2 and the Honda NSX season 3. In the story you enter the Devil's Run and race from #100 all the way to #1. It features police cars, roadblocks and EMPs; the EMP was first introduced in the Diablo SV event."
+ },
+ {
+  "q": "What is Breakout?",
+  "a": "Breakout is a Special Event format, first introduced with the P1 GTR event in March 2019. Races require one or more of: roadblocks dodged, EMPs dodged, police cars taken down, finishing first, and so on."
+ },
+ {
+  "q": "What is a Story event?",
+  "a": "Apart from those, events are mostly Story events, each with its own story."
+ },
+ {
+  "q": "What are the crosshair and lightning during a race?",
+  "a": "In some Special Event races and some Underground Rivals maps you'll see a lock-on icon; after a few seconds a bolt of lightning fires from behind: an EMP (ESF) from a police car. If it hits, you slow down and briefly lose control. While locking on it tracks your car automatically, but with a delay, which you can use to dodge it."
+ },
+ {
+  "q": "How do I dodge EMPs?",
+  "a": "The easiest way: while it's locking on, don't change lanes, so it aims at the wrong place; just before it fires (you'll hear a beep), change one lane. Note: when targeted, stop drifting as soon as you can, or changing lanes is harder."
+ },
+ {
+  "q": "How do I do a near miss?",
+  "a": "Tracks have lanes, marked by the lines on the road, and the game's steering assist helps keep you in a lane. A near miss is simply passing a traffic car in the next lane. Watch which lane the traffic car ahead is in, stop drifting and change lanes early, stay in the lane to its left or right and drive past. Don't scrape it. You can practise near misses by driving slowly in the Career 1-2 rerun race."
+ },
+ {
+  "q": "How do nitro bars pay?",
+  "a": "Above a threshold speed, the longer you stay on a nitro bar and the more of the car touches it, the higher the score. So when farming points, slow down by hitting a wall before a nitro bar, then cross it head-on and slowly for the biggest payout. There's a minimum speed; below it nothing counts."
+ },
+ {
+  "q": "What is VIP?",
+  "a": "Any real-money purchase in the game adds VIP points, and enough points reach higher VIP levels. Each VIP level has its own perks, e.g. a higher fuel cap, a higher Special Event ticket cap, All-Access Passes, a free pass every N days, buying extra Career runs for 50 gold, and more."
+ },
+ {
+  "q": "Roughly how much does VIP level X cost?",
+  "a": "The most VIP points come from the ¥648 pure gold pack, giving 7500 points; a typical ¥198 paid car pack gives 1500. Use these two to estimate from the points each VIP level needs. Roughly: VIP4 about ¥200, VIP5 ¥800, VIP6 ¥2000, VIP7 ¥4000, VIP8 ¥6000, VIP9 ¥8000, VIP10 ¥14000. These are rough figures in RMB, for reference only."
+ },
+ {
+  "q": "What is VIP replay reset?",
+  "a": "After finishing the 3 runs of any Career race there are usually two buttons: \"watch an ad to shorten the cooldown\" and \"VIP replay reset\". Depending on VIP level you can buy 3 more runs for 50 gold a number of times; it's a VIP perk. Bought runs have the same drop rates as normal. Buying clears the current cooldown and starts a new 8/16-hour cooldown after the first run, so use it when the cooldown is close to 8/16 hours.\nNote the count is shared by all races: e.g. VIP7 gets 3 a day, so across all Career races you can spend at most 150 gold for 9 extra runs a day."
+ },
+ {
+  "q": "What is ticket restore?",
+  "a": "In Tuner Trials, depending on VIP level you can buy 2 tickets for any active race for 30 gold a number of times (black-part races use 2 tickets per run, others 1); it's a VIP perk. VIP players can use it to balance materials in storage, run Thursday's cash race for more cash, or Tuesday's wrench race for more wrenches."
+ },
+ {
+  "q": "I want to spend money. What's good value?",
+  "a": "Usually not recommended: pure gold packs (poor value) and story car packs (you can farm them anyway). For gold, the quarterly card is the best value: currently ¥198 for 60 gold a day for 90 days (it accumulates: if you miss N days, you collect 60×N gold next time). Buy special car packs as you see fit. Also, on some holidays (Halloween, Christmas, etc.) pure gold packs give 60% extra, worth considering if you need gold. Black Friday (the fourth Friday of November) usually sells black part packs, also a good choice."
+ },
+ {
+  "q": "What is a (Special Event) U-turn? (no longer works)",
+  "a": "A U-turn means slowing down by hitting a wall, turning around and driving the wrong way. It was for farming points: keep drifting the whole time, drift while going the wrong way, keep drifting when the game forces you back round, and U-turn again at the same spot to keep scoring. Watch your remaining health, as hitting and scraping walls costs health; at zero you wreck and get nothing. The best drift tracks were the maple and container tracks. Use races without a time limit. [Note] Fixed on 13 March 2019 in version 3.4.2: the forced turn-around is much stronger, so the drift distance and payout are very limited."
+ },
+ {
+  "q": "What was the Special Event ticket trick? (no longer works)",
+  "a": "Watching an ad with under 15 seconds left on the Special Event ticket timer finishes the timer. In older versions, watching an ad at 15 seconds made the game: 1. finish the current cooldown and restore 1 ticket; 2. start a new 55-minute timer; 3. apply the ad (\"finish the remaining time\"), cutting the 55 minutes and restoring 1 more ticket. So one ad at 15 seconds gave 2 tickets. [Note] Fixed on 19 September 2017 in version 2.5.3."
+ },
+ {
+  "q": "How did you watch the gold ad on the main menu endlessly? (no longer works)",
+  "a": "The \"Get gold\" ad button at the bottom right of the main menu gives 1 gold per watch; after the 5th watch and claim it becomes \"Get cash\".\nThat button state was only in memory: force-close the game, reopen, switch screens and wait, and when the button appeared it was \"Get gold\" again, for another 1 gold. Close and repeat for 1 gold each time. [Note] Fixed on 30 January 2019 in version 3.3.0."
+ },
+ {
+  "q": "When do Special Event rerun races reset?",
+  "a": "Daily at 00:00 local time."
+ },
+ {
+  "q": "When does the fuel ad reset?",
+  "a": "Daily at 05:00 Beijing time."
+ },
+ {
+  "q": "When do Tuner Trials races refresh?",
+  "a": "Daily at 00:00 local time."
+ },
+ {
+  "q": "When does the ad that shortens rerun races reset?",
+  "a": "Daily at 05:00 Beijing time."
+ },
+ {
+  "q": "When does the VIP 50-gold replay reset?",
+  "a": "It cools down daily at 06:00 Beijing time."
+ },
+ {
+  "q": "When do daily missions reset?",
+  "a": "Daily at 05:00 Beijing time."
+ },
+ {
+  "q": "When do Career races cool down (reset)?",
+  "a": "For races other than the 3-fuel hidden races, an 8-hour cooldown starts when you win the first of the 3 runs; after 8 hours the 3 runs reset at once. The 5 current 3-fuel races work the same with a 16-hour cooldown."
+ },
+ {
+  "q": "Why do others have a gold car pack and I don't?",
+  "a": "The shop only offers a gold car pack if you own the car, it's built (no offer if unbuilt), and its blueprints aren't maxed. Build the car any time during the offer and the shop offers it at once; once its blueprints are maxed, the offer disappears."
+ },
+ {
+  "q": "Is farming purple materials in Career to scrap them worth it?",
+  "a": "No. A purple material gives 830 scrap for 2 fuel. 4 fuel on a boss race gives about 16,000 cash on average (with maxed blueprints), and a 5-pull wooden crate costs 20,000 and gives lots of things: even a single Fiesta or BRZ blueprint is 2000 scrap, not counting better story car blueprints and gold materials."
+ },
+ {
+  "q": "The Special Event poster says the event has ended. Can I still join?",
+  "a": "Due to a translation issue, \"Event ends in X days XX hours\" on the poster's bottom-right button is actually the sign-up deadline. Start any time before it runs out and you get the full event (the full 5 or 7 days)."
+ },
+ {
+  "q": "The Special Event poster says the event is closing. What happens if I start?",
+  "a": "You can start, but you won't get all of the event's days: when the countdown ends the event is settled. If you haven't finished, it ends and you get the stage rewards completed so far (maybe none). When you start, the days inside the countdown stay locked and the earlier days are all unlocked at once. E.g. if the poster says \"closes in 3 days\", after starting you'll see the first 4 days unlocked and can clear them back to back if you have tickets. But with so little time you'll often lack points and materials, get stuck on PR, and fail to win the car. Join events on time."
+ },
+ {
+  "q": "Why don't days 6 and 7 of this event open together?",
+  "a": "By Special Event launch order, the 918 Spyder event in June 2017 was the first to unlock days 6 and 7 together; earlier 7-day events didn't, and among later 7-day events the F1 LM event didn't."
+ },
+ {
+  "q": "If I buy N blueprints in an event but only clear day 6, how many blueprints do I get?",
+  "a": "Event blueprints are loaners. If you don't finish and win the car, everything bought (really rented) is returned, and you only get the blueprint rewards for the days completed, or nothing at all. So win the car in time."
+ },
+ {
+  "q": "What is gold usually spent on?",
+  "a": "Gold is usually for: All-Access Passes, buying blueprint reruns, Special Event tickets in a pinch, gold car packs, and some Black Market buys. Premium crates aren't recommended unless you've thought it through. In Special Events, buying materials or parts with gold usually isn't recommended either; buy blueprints if you like."
+ },
+ {
+  "q": "Can I race online?",
+  "a": "Online racing isn't possible so far."
+ },
+ {
+  "q": "Are opponents racing live?",
+  "a": "No, they're recordings of the opponent's race. The game records an opponent's driving line and actions and uploads them; when you're matched, their data is downloaded to your device and replayed."
+ },
+ {
+  "q": "What is Blackridge (Blackridge Rivals)?",
+  "a": "The PvP format before Underground Rivals. Each version was a season: a pre-season, then seasons 1 to 17, 18 seasons in all. Finishing 5 races a day (later 3) earned a \"sponsorship\", with a 3-hour cooldown, up to three a day. Each season, depending on sponsorships earned, you got wooden crates, premium crates, blueprints (P1, LaFerrari, 918, Huracán, etc.), exclusive season liveries and more.\nYou entered one car, so you only needed to build up the best car in your garage. The game matched you with opponents of similar score and added or took points based on results. At the end of the season players were ranked by points; the top 200 made the leaderboard, and the top scorer each season got the title \"King of the Underground\" (no cars, blueprints, gold or other real rewards)."
+ },
+ {
+  "q": "How do I get a special car's blueprints after the event?",
+  "a": "First, wait for a blueprint rerun, the best free source. Second, if it's a Premium Crate car, it can drop from Premium Crates; if it's a Black Market car, buy some when it's on sale. Third, Underground Rivals rewards, either blueprints directly or from Premium Crates. Fourth, occasional paid car packs and gold car packs."
+ },
+ {
+  "q": "Why do others have avatars?",
+  "a": "Android players can set and upload an avatar, and matched players can see it. On iOS 9 and earlier, when Game Center was a separate app, you could upload an avatar in Game Center, but it only worked on your device, only you could see it, it didn't carry to a new device, and matched players couldn't see it."
+ },
+ {
+  "q": "How do I play on a different account?",
+  "a": "On iOS, sign out of the Apple ID in system \"Settings\" - \"Game Center\" (this only affects the game account, not the phone's account): turn Game Center off to sign out, turn it on again, tap \"Not xxx\", enter the other account's Apple ID and password, reopen the game and pick the right account.\nOn Android, sign out of the current account in the game, tap sign in and add another Google account."
+ },
+ {
+  "q": "Can I play one account on several devices?",
+  "a": "Yes, but only one device can be logged in at a time. After leaving one device, logging into another within 5 minutes shows \"This account is logged in on device xxx, try again later\"; wait 5 minutes after leaving. This is often used for rollbacks."
+ },
+ {
+  "q": "Can I move old Android progress to a new iPhone?",
+  "a": "Account data doesn't carry over between Android and iOS; switching platforms means a new account."
+ },
+ {
+  "q": "Can Underground Rivals match me with Android/iOS players?",
+  "a": "Yes. Android and iOS share the data servers; both upload their saves, and any player can be matched with them, including players on other devices."
+ },
+ {
+  "q": "Can I upgrade parts level by level with materials?",
+  "a": "Yes, but it's not recommended. First, going level by level costs more materials, cash and effort: e.g. on a hyper car, each part from purple 6 to gold needs 15 purple materials (223k cash) + 4 purple kits (46k cash), plus a 252k upgrade fee, which is a lot.\nSecond, it needs kits of each level, and kits currently only come from Tuner Trials, so farming kits there uses up precious chances to farm gold and black (Tuner Trials are most players' main, or only, source of gold materials and scanners).\nSo save scrap, swap in the class's top part in the Chop Shop, then fill it with materials."
+ },
+ {
+  "q": "Is there a pattern to scrap values of blueprints and materials?",
+  "a": "Scrapping a blueprint or material gives a fifth of its Chop Shop price: e.g. a hyper purple part sells for 372,800 scrap in the Chop Shop, so scrapping it gives 74,560."
+ },
+ {
+  "q": "What is drafting, and how do I do it?",
+  "a": "Drafting is an essential skill for farming Special Event points, especially since the U-turn bug was fixed. To score from drafting, stay within a threshold distance of the car ahead, in the same or the next lane, above a threshold speed. Drafting is mainly for the first two days of a Special Event, so on those days fit as few materials as you can, so your car isn't too fast and doesn't overtake.\nAt the start pick an NPC car to follow, drift while drafting, and when you're about to overtake, slow down by rear-ending it or scraping a wall, then keep drafting. If the opponent pulls away on nitro, use nitro or your acceleration to catch up; if you overshoot, rear-end or scrape a wall to slow down. Avoid following the leading NPC, in case it slows down suddenly and you cross the line first. Try a few runs to find an NPC with the right speed and line. You can also draft in the easier races later in the event: draft for half the race, build nitro, then use it to finish first. Drift-drafting scores a lot, so practise it."
+ },
+ {
+  "q": "What are license plates, and how do I get them?",
+  "a": "License plates are Underground Rivals rewards for decorating customisable cars; in the Mod Shop you can pick any plate you own for each customisable car.\nEach week in Underground Rivals, reaching 3S immediately gives that week's theme plate; when the week is settled the next Monday, a top-1000 ranking for the week gives that week's plate. Up to two a week. Underground Rivals cycles every 14 weeks; plates you have are never taken away and last forever, can be claimed again but don't stack, and give no stat bonus."
+ },
+ {
+  "q": "What is a crew, and how do I join one?",
+  "a": "Here, crews are groups players organise themselves outside the game (this predates the in-game crew system). Like-minded players form crews to share experience and guides, and run occasional events and races. Follow the \"极品飞车无极限\" WeChat account and join its WeChat/QQ group to find a crew you like and apply."
+ },
+ {
+  "q": "I'm short on black parts. How do I farm on non-Sundays to finish daily missions?",
+  "a": "Monday daytime farm black engines and early Tuesday black turbos for Monday's mission; Tuesday daytime farm the cash race for Tuesday's; Wednesday daytime farm black wheels and early Thursday black gearboxes for Wednesday's; Thursday daytime farm the cash race for Thursday's; Friday daytime farm black ECUs and early Saturday black nitro for Friday's; early Sunday and Sunday daytime use the All-Access Pass for Saturday's and Sunday's."
+ },
+ {
+  "q": "Late-night All-Access Pass: not enough fuel or time?",
+  "a": "A pass from 250 gold or VIP only lasts 1 hour; 5 fuel regenerates during it, plus at least 14 you already have, which is limited. First, have full fuel ready: e.g. VIP4 players start saving fuel at 21:10, VIP8 at 20:30, so you're full when you start around 23:30.\nOn Monday to Friday passes, farm black-part scanners; on Sundays and pass event days farm gold parts. That way the first half hour is 6 black races plus the cash race, 10 races, and the second half 5 black plus cash: 19 fuel in all, with time to spare.\nIf you need gold parts, try half black, half gold: e.g. on a Tuesday night pass, the first half hour \"black black black gold gold gold\" (13 fuel), the second \"gold gold skip black black black\" (11 fuel, leaving Wednesday's two gold races for the daytime mission): 24 fuel, only 5 ads for a VIP4 player, with time to spare. (Thursday night: \"gold gold gold black black black\" + \"black black black gold skip gold\", leaving Friday's for later, and so on.)\nAll gold parts needs 16+14 fuel, so even a VIP8 player needs at least 7 ads; plan your time and use Race Skip tickets if needed."
+ },
+ {
+  "q": "How many tickets does buying Special Event tickets restore?",
+  "a": "Whenever you're not full you can buy tickets for 90 gold, adding your current ticket cap at once (it can overflow). E.g. at 0/5 you go to 5/5; at 4/6, an accidental buy takes you to 10/6, adding 6, and the timer stops. Tickets can overflow, so an accidental buy isn't wasted."
+ },
+ {
+  "q": "How much fuel does buying Career fuel restore?",
+  "a": "Whenever you're not full you can buy fuel for 30 gold, adding your current fuel cap at once (it can overflow). E.g. at 0/10 you go to 10/10; at 15/18, an accidental buy takes you to 33/18, adding 18, and the timer stops. Fuel can overflow, so an accidental buy isn't wasted."
+ },
+ {
+  "q": "What was the blueprint crate event (old versions)?",
+  "a": "Only in old versions; new versions replaced it with the daily guaranteed Premium Crate car. Old event lists occasionally had a blueprint crate event for a car, usually 2-3 days, where buying 5 crates at once guaranteed that car's blueprints, in a random amount."
+ },
+ {
+  "q": "What was the fuel cap event (old versions)?",
+  "a": "Only in old versions; it's gone now. Old event lists occasionally had a fuel cap +15 event: during it your fuel cap rose by 15, e.g. from 15 to 30, so you only needed to log in every 5 hours to spend fuel. And since buying fuel for 30 gold adds your cap at once, buying fuel was great value during it."
+ },
+ {
+  "q": "Why do free wooden crates rarely give gold materials while Underground Rivals crates often do?",
+  "a": "The game says a wooden crate has a 1.1% chance of a gold material. Each crate is independent, and Underground Rivals rewards give 5 or 10 wooden crates. \"At least one gold material from 5 crates\" is the opposite of \"no gold material from any of 5 crates\": 1 - 98.9%^5 = 5.38%; for 10 crates it's 10.47%, which is quite high."
+ },
+ {
+  "q": "Will the mini program show scores for Special Event farming races?",
+  "a": "Unlikely, because:\n1. The mini program presents objective data: everything comes directly or indirectly from the game and can be backed by screenshots, while farming race recommendations are subjective;\n2. Skills differ, so a recommended score may not be reachable: a race might give 3000 with drift-drafting, but only 1500 if you're not good at drafting, less than some nitro race. That makes a \"3000\" recommendation meaningless."
+ },
+ {
+  "q": "Will the mini program add per-part input for Special Events, inferring purchases and rerun materials?",
+  "a": "Only in theory. It's complex both in the interface and the logic: it has to account for each part's state, upgrades so far, storage, race progress and more. Buying one part more or less doesn't change much for winning the car. Winning the car is easy, take it easy!"
+ },
+ {
+  "q": "Can the mini program read my game progress?",
+  "a": "Very unlikely. Firemonkeys doesn't provide an interface or permission to read game progress (what's in it for them?), so all data in the mini program has to be entered by hand. Sorry for the inconvenience."
+ },
+ {
+  "q": "Will the mini program add car PR simulation?",
+  "a": "Unlikely. The PR formula can't currently be worked out; PR barely follows any ratio or pattern. Without the official formula it can't be simulated."
+ },
+ {
+  "q": "Will the garage stats add material-level input?",
+  "a": "Unlikely. Material-level input would be very tedious, materials change often, and frequent input and updates aren't practical for players. Some cars also have part structures unlike other cars of their class, which makes full support very hard, and a material input interface is a lot of work. In fact, one car's materials at one level are a small share of what the whole 108-car garage needs. Don't worry about it too much."
+ },
+ {
+  "q": "Can you simulate the blue 2 parts of the yellow dog, black horse and Ken's Fiesta?",
+  "a": "Not much point. These cars have unusual part structures that are hard to support. And choosing blue 2 or blue 3 makes no difference to the final resources (scrap, cash, materials), since you'll swap to the top parts like purple 4 or gold 5 and fill those with materials anyway."
+ },
+ {
+  "q": "Will the garage stats add storage inventory input?",
+  "a": "Unlikely. Like part materials, storage changes a lot and often, which means frequent updates by players. The system is just for a rough idea of the numbers. Don't worry about it too much."
+ },
+ {
+  "q": "Still have questions?",
+  "a": "Follow the \"极品飞车无极限\" WeChat account and join its WeChat/QQ group; friendly players will help."
+ }
+]
