@@ -35,7 +35,13 @@ window.__APPCFG__ = {
   "pages/se/se": {
    "title": ""
   },
+  "pages/series/series": {
+   "title": ""
+  },
   "pages/search/search": {
+   "title": ""
+  },
+  "pages/lstseries/lstseries": {
    "title": ""
   },
   "pages/separtsnotes/separtsnotes": {

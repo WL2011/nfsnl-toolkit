@@ -23,6 +23,8 @@ const KEEP = new Set([
   'pages/se/se',                  // 特殊赛信息
   'pages/separtsnotes/separtsnotes', // 特殊赛零件计算器
   'pages/compare/compare',        // 赛车对比（地下赛 VS）
+  'pages/lstseries/lstseries',    // 系列赛一览
+  'pages/series/series',          // 系列赛详情
 ]);
 fs.mkdirSync(GEN, { recursive: true });
 
@@ -560,6 +562,13 @@ const DATA_INJECT = {
     + `ex.versinfo=Object.assign(o,ex.versinfo);`
     + `Object.keys(cut).forEach(function(v){var t=ex.versinfo[v];if(typeof t!=="string")return;cut[v].forEach(function(s){t=t.split(s).join("")});ex.versinfo[v]=t.replace(/\\s+$/,"")})`
     + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.versinfo || {})))},${JSON.stringify(JSON.parse(noMeta(ovr.versinfoCut || {})))});`,
+  // series: fix = fields to replace in a mini program series (by its name2052); add = series the mini program does not
+  // have yet, skipped once it has one with the same car list
+  'data/series.js': `;(function(s,fix,add){var by={};s.forEach(function(x){by[x.name2052]=x});`
+    + `Object.keys(fix).forEach(function(n){if(by[n])Object.assign(by[n],fix[n])});`
+    + `var key=function(c){return c.slice().sort(function(a,b){return a-b}).join(",")};var have={};s.forEach(function(x){have[key(x.cars)]=1});`
+    + `add.forEach(function(x){if(!have[key(x.cars)])s.push(x)})`
+    + `})(module.exports.series,${JSON.stringify((ovr.series || {}).fix || {})},${JSON.stringify((ovr.series || {}).add || [])});`,
   'data/under.js': `;(function(ex,extra){${OVR_RES}`
     + `var ug=ex.underground,have={};ug.forEach(function(w){have[w.Date]=1});`
     // "!name": a car not in the game yet, kept as that text (the page shows it, a text id has no car page)

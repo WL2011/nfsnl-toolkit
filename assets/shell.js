@@ -9,6 +9,7 @@
     '地下': '<path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/>',
     '活动': '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     '信息': '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    '系列赛': '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     tool: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.6-.7-.7-2.6 2.7-2.1Z"/>',
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
     game: '<rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/>',
@@ -22,7 +23,7 @@
   const svg = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.tool}</svg>`;
 
   // titles for pages that don't set one themselves
-  const TITLES = { 'pages/search/search': '搜索', 'pages/car/car': '赛车详情', 'pages/se/se': '特殊赛信息', 'pages/separtsnotes/separtsnotes': '特殊赛零件计算器', 'pages/compare/compare': '赛车对比' };
+  const TITLES = { 'pages/search/search': '搜索', 'pages/car/car': '赛车详情', 'pages/se/se': '特殊赛信息', 'pages/separtsnotes/separtsnotes': '特殊赛零件计算器', 'pages/compare/compare': '赛车对比', 'pages/lstseries/lstseries': '系列赛', 'pages/series/series': '系列赛详情' };
   const SKINS = ['nfsnl', 'blue', 'purple', 'pink', 'red', 'orange', 'yellow', 'grass', 'gray', 'nfspk'];
 
   window.NFSNLShell = {
@@ -36,6 +37,9 @@
     <nav class="nav">
       <button v-for="t in tabs" :key="t.route" class="nav-item" :class="{ active: tabActive(t.route) }" @click="go(t.route)">
         <span class="nav-ico" v-html="icon(t.text)"></span><span>{{ t.text }}</span>
+      </button>
+      <button class="nav-item" :class="{ active: pageActive('pages/lstseries/lstseries') || pageActive('pages/series/series') }" @click="go('pages/lstseries/lstseries')">
+        <span class="nav-ico" v-html="icon('系列赛')"></span><span>系列赛</span>
       </button>
       <div class="nav-sep"></div>
       <button class="nav-item" :class="{ active: pageActive('pages/search/search') }" @click="go('pages/search/search')">

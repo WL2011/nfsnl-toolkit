@@ -412,7 +412,9 @@
           <span class="panel-chev" :class="{ open: CarPageSetting?.IsCarShowSeries }">›</span>
         </header>
         <div v-if="CarPageSetting?.IsCarShowSeries" class="panel-body tight">
-          <div v-for="(item, k) in __list(series)" :key="k" class="link-row plain">{{ item[0]?.['name' + langIDs?.[langMode]] }}</div>
+          <button v-for="(item, k) in __list(series)" :key="k" type="button" class="link-row" @click="__nav($event, '../series/series?id=' + item[1], 'navigate')">
+            <img class="link-ico" src="img/icon20_sr.png" alt="">{{ item[0]?.['name' + langIDs?.[langMode]] }}<span>›</span>
+          </button>
         </div>
       </section>
 
