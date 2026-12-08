@@ -10,6 +10,8 @@
     '活动': '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     '信息': '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     '系列赛': '<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3 3 0 0 0 8 10.4M16 6h3v1.5a3 3 0 0 1-3 2.9M12 13v4M9 20h6M10 17h4"/>',
+    '地图档案': '<path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/>',
+    ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
     tool: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.4 2.4-2.6-.7-.7-2.6 2.7-2.1Z"/>',
     list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
     game: '<rect x="3" y="7" width="18" height="11" rx="3"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/>',
@@ -25,7 +27,7 @@
   // titles for pages that don't set one themselves
   const TITLES = { 'pages/search/search': '搜索', 'pages/car/car': '赛车详情', 'pages/se/se': '特殊赛信息', 'pages/separtsnotes/separtsnotes': '特殊赛零件计算器', 'pages/compare/compare': '赛车对比', 'pages/lstseries/lstseries': '系列赛', 'pages/series/series': '系列赛详情' };
   // English shell text (sidebar 中文 / EN); page content follows the mini program's langMode where pages support it
-  const EN = { '赛车': 'Cars', '零件': 'Parts', '地下': 'Underground', '活动': 'Events', '信息': 'Info', '系列赛': 'Series', '搜索': 'Search', '返回': 'Back',
+  const EN = { '赛车': 'Cars', '零件': 'Parts', '地下': 'Underground', '活动': 'Events', '信息': 'Info', '系列赛': 'Series', '地图档案': 'Map Archive', '搜索': 'Search', '返回': 'Back',
     'NFSNL 工具箱': 'NFSNL Toolbox', '极品飞车：无极限 · 数据助手': 'NFS No Limits · data helper', '浅色': 'Light', '深色': 'Dark', '跟随系统': 'System' };
   const EN_TITLES = { 'pages/index/index': 'Cars', 'pages/underground/underground': 'Underground Rivals', 'pages/activity/activity': 'Events',
     'pages/search/search': 'Search', 'pages/car/car': 'Car details', 'pages/se/se': 'Special Event', 'pages/separtsnotes/separtsnotes': 'SE parts planner',
@@ -47,6 +49,9 @@
       <button class="nav-item" :class="{ active: pageActive('pages/lstseries/lstseries') || pageActive('pages/series/series') }" @click="go('pages/lstseries/lstseries')">
         <span class="nav-ico" v-html="icon('系列赛')"></span><span>{{ tr('系列赛') }}</span>
       </button>
+      <a class="nav-item" href="https://wl2011.github.io/nfsnl-map-viewer/viewer/" target="_blank" rel="noopener" @click="navOpen = false">
+        <span class="nav-ico" v-html="icon('地图档案')"></span><span>{{ tr('地图档案') }}</span><span class="nav-ext" v-html="icon('ext')"></span>
+      </a>
       <div class="nav-sep"></div>
       <button class="nav-item" :class="{ active: pageActive('pages/search/search') }" @click="go('pages/search/search')">
         <span class="nav-ico" v-html="icon('search')"></span><span>{{ tr('搜索') }}</span>
