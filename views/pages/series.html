@@ -30,7 +30,7 @@
     </section>
 
     <section class="src-loot">
-      <div class="src-loot-final" :class="'r-' + (sr.final?.r || '')">
+      <div class="src-loot-final" :class="['r-' + (sr.final?.r || ''), 'k-' + sr.final?.kind]">
         <img :src="sr.final?.img" alt="">
         <div><div class="src-k">系列奖励</div><div class="src-v">{{ sr.final?.label }}</div><div class="src-s">{{ sr.final?.sub }}</div></div>
       </div>

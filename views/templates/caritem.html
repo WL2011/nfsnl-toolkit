@@ -33,7 +33,7 @@
     <img v-if="caritem?.colorIndex > 10000 && !caritem?.colorIndex2" class="cc-badge" src="img/icon20_empf.gif" title="法拉利/Rimac 专属色" alt="">
     <img v-if="caritem?.colorIndex2?.length > 0" class="cc-badge" src="img/icon20_emp2.gif" title="可改装，并拥有特殊赛涂装" alt="">
     <img v-if="caritem?.colorIndex == -1" class="cc-badge" src="img/icon20_emp_no.gif" title="不可改装" alt="">
-    <img v-if="caritem?.HasSeries" class="cc-badge" src="img/icon20_sr.png" title="有系列赛" alt="">
+    <img v-if="caritem?.HasSeries" class="cc-badge" src="img/icon_series.svg" title="有系列赛" alt="">
     <span v-if="owndate" class="cc-owndate">{{ owndate }}</span>
   </div>
 

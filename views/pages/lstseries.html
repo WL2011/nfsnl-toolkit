@@ -39,7 +39,7 @@
           <button v-for="c in __list(x.cars)" :key="c.id" type="button" class="car-chip" :class="'r-' + c.r"
             @click.stop="__e($event, 'carNavi', { idx: c.id }, 'view', '')"><img class="srl-ct" :src="'img/cartype' + (c.type + 1) + '.gif'" alt="">{{ c.short }}</button>
         </div>
-        <div class="srl-final" :class="'r-' + (x.final?.r || '')">
+        <div class="srl-final" :class="['r-' + (x.final?.r || ''), 'k-' + x.final?.kind]">
           <img :src="x.final?.img" alt="" loading="lazy">
           <div><div class="srl-final-k">系列奖励</div><div class="srl-final-v">{{ x.final?.label }}<small v-if="x.final?.sub"> · {{ x.final.sub }}</small></div></div>
         </div>

@@ -873,7 +873,8 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .srl-cars .car-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; font-size: 12px; }
 .srl-ct { width: 14px; height: 14px; }
 .srl-final { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border-radius: 10px; padding: 7px 10px; margin-top: auto; }
-.srl-final img { width: 34px; height: 34px; object-fit: contain; border-radius: 6px; flex: none; }
+.srl-final img { width: 36px; height: 36px; object-fit: contain; flex: none; }
+.srl-final.k-bp img { width: 56px; }
 .srl-final-k { font-size: 11px; color: var(--text-3); }
 .srl-final-v { font-size: 13px; font-weight: 650; color: var(--r, var(--text)); }
 .srl-final-v small { font-weight: 500; color: var(--text-3); }
@@ -900,14 +901,15 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .src-cars { display: flex; flex-wrap: wrap; gap: 10px; }
 .src-car { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 6px 14px 6px 6px; color: #fff; cursor: pointer; text-align: left; transition: background .15s; }
 .src-car:hover { background: rgba(255,255,255,.16); }
-.src-car img { width: 92px; height: 52px; object-fit: cover; border-radius: 8px; background: rgba(255,255,255,.06); }
+.src-car img { width: 104px; height: 60px; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(0,0,0,.45)); }
 .src-car span { display: flex; flex-direction: column; }
 .src-car b { font-size: 14px; color: color-mix(in srgb, var(--r, #fff) 55%, #fff); }
 .src-car small { font-size: 11.5px; opacity: .6; }
 .src-loot { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: flex-start; margin: 18px 0; padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow-sm); }
 .src-loot .note { flex-basis: 100%; margin: 0; }
 .src-loot-final { display: flex; align-items: center; gap: 12px; padding-right: 24px; border-right: 1px solid var(--border); }
-.src-loot-final img { width: 56px; height: 56px; object-fit: contain; border-radius: 10px; }
+.src-loot-final img { width: 64px; height: 56px; object-fit: contain; }
+.src-loot-final.k-bp img { width: 96px; }
 .src-k { font-size: 11.5px; color: var(--text-3); margin-bottom: 4px; }
 .src-v { font-size: 16px; font-weight: 750; color: var(--r, var(--text)); }
 .src-s { font-size: 12px; color: var(--text-3); }
@@ -915,7 +917,8 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .src-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .src-tag { display: inline-flex; align-items: center; gap: 5px; border: 1px solid color-mix(in srgb, var(--r, var(--border)) 35%, var(--border)); background: var(--surface); color: var(--r, var(--text-2)); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; }
 .src-tag.bp { cursor: pointer; }
-.src-tag img { width: 18px; height: 18px; object-fit: contain; }
+.src-tag img { width: 20px; height: 20px; object-fit: contain; }
+.src-tag.bp img { width: 34px; height: 22px; }
 .src-tag small { font-weight: 500; color: var(--text-3); }
 .src-chaps { display: flex; flex-direction: column; gap: 10px; }
 .src-chap { display: grid; grid-template-columns: 120px minmax(0, 1fr) 190px; gap: 14px; align-items: start; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-sm); }
@@ -929,8 +932,8 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .src-stage { position: relative; display: flex; align-items: center; gap: 9px; border: 1px solid var(--border); border-radius: 11px; padding: 8px 10px; min-width: 0; background: var(--surface); }
 .src-stage.link { cursor: pointer; }
 .src-stage.link:hover { border-color: var(--r, var(--border-strong)); }
-.src-stage img { width: 34px; height: 34px; object-fit: contain; flex: none; border-radius: 6px; }
-.src-stage.k-part img { object-fit: cover; }
+.src-stage img { width: 36px; height: 36px; object-fit: contain; flex: none; }
+.src-stage.k-bp img { width: 56px; margin: 0 -4px; }
 .src-no { position: absolute; top: 4px; right: 7px; font-size: 10.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .src-txt { display: flex; flex-direction: column; min-width: 0; padding-right: 22px; }
 .src-txt b { font-size: 12.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--r, var(--text)); }

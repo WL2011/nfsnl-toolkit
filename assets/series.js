@@ -8,7 +8,10 @@
  */
 (function () {
   const LIST = 'pages/lstseries/lstseries', DETAIL = 'pages/series/series';
-  const IMG = 'https://nfsnl.oss-cn-beijing.aliyuncs.com/';
+  // images: textures unpacked from the game (img/cars = car card renders, img/mats = materials / kits / scanners by mini program id,
+  // img/parts = part icons by type and grade, img/rewards = gold / cash); no screenshots
+  const PART_TEX = ['Engine', 'Turbo', 'Gearbox', 'Tyres', 'ECU', 'Nitro'], PART_GRADE = ['A', 'B', 'C', 'D', 'F', 'F'];
+  const carImg = id => 'img/cars/' + id + '.webp';
   const STARS = { 24: '★★☆☆', 34: '★★★☆', 44: '★★★★', 35: '★★★☆☆', 45: '★★★★☆', 55: '★★★★★', 46: '★★★★☆☆', 56: '★★★★★☆', 66: '★★★★★★',
     57: '★★★★★☆☆', 67: '★★★★★★☆', 77: '★★★★★★★', 78: '★★★★★★★☆', 88: '★★★★★★★★' };
   const RAR = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'black'];
@@ -31,11 +34,11 @@
     const { cars, BPColors, mats, partTypes, carTypes } = M;
     if (!c) return null;
     switch (c[0]) {
-      case 0: { const car = cars[c[1]] || {}; return { kind: 'bp', img: 'img/bp' + (car.BPColor || 0) + '.gif', label: car.ShortName || '?', sub: '蓝图 × ' + (c[2] || 1), r: BPColors[car.BPColor], car: c[1], n: c[2] || 1 }; }
-      case 1: { const m = mats[c[1]] || {}; return { kind: 'mat', img: IMG + 'materialimgs_new/' + c[1] + '.gif', label: m.name2052 || '材料', sub: '材料' }; }
-      case 2: return { kind: 'gold', img: 'img/materials/999.gif', label: fmt(c[1]), sub: '金币', n: c[1] };
-      case 3: return { kind: 'cash', img: 'img/materials/997.gif', label: fmt(c[1]), sub: '现金', n: c[1] };
-      case 4: { const p = c[1]; return { kind: 'part', img: IMG + 'partimgs_new/' + (p[2] + 1) + p[3] + p[4] + '.jpg', label: (carTypes[p[2]] || '') + (partTypes[p[4] - 1] || '零件'), sub: RAR_CN[p[3] - 1] + ' ' + (STARS['' + p[0] + p[1]] || ''), r: RAR[p[3] - 1] }; }
+      case 0: { const car = cars[c[1]] || {}; return { kind: 'bp', img: carImg(c[1]), label: car.ShortName || '?', sub: '蓝图 × ' + (c[2] || 1), r: BPColors[car.BPColor], car: c[1], n: c[2] || 1 }; }
+      case 1: { const m = mats[c[1]] || {}; return { kind: 'mat', img: 'img/mats/' + c[1] + '.webp', label: m.name2052 || '材料', sub: '材料' }; }
+      case 2: return { kind: 'gold', img: 'img/rewards/gold.webp', label: fmt(c[1]), sub: '金币', n: c[1] };
+      case 3: return { kind: 'cash', img: 'img/rewards/cash.webp', label: fmt(c[1]), sub: '现金', n: c[1] };
+      case 4: { const p = c[1]; return { kind: 'part', img: 'img/parts/' + PART_TEX[p[4] - 1] + '_' + PART_GRADE[p[3] - 1] + '.webp', label: (carTypes[p[2]] || '') + (partTypes[p[4] - 1] || '零件'), sub: RAR_CN[p[3] - 1] + ' ' + (STARS['' + p[0] + p[1]] || ''), r: RAR[p[3] - 1] }; }
     }
     return { kind: '?', label: '?', sub: '' };
   }
@@ -56,8 +59,8 @@
     const prs = s.PRLimit.filter(Boolean);
     const stages = s.chapters.reduce((a, c) => a + c.length, 0);
     const rep = s.chapters.reduce((a, c, k) => a + c.length * (s.rep_reward[k] || 0), 0);
-    const carList = s.cars.map(id => ({ id, name: carName(cars[id]), short: (cars[id] || {}).ShortName || '?', r: M.BPColors[(cars[id] || {}).BPColor], type: (cars[id] || {}).Type, img: window.__carImg ? window.__carImg(id) : '' }));
-    const bpList = Object.keys(bps).map(id => ({ id: +id, short: (cars[id] || {}).ShortName || '?', n: bps[id], r: M.BPColors[(cars[id] || {}).BPColor], img: 'img/bp' + ((cars[id] || {}).BPColor || 0) + '.gif' })).sort((a, b) => b.n - a.n);
+    const carList = s.cars.map(id => ({ id, name: carName(cars[id]), short: (cars[id] || {}).ShortName || '?', r: M.BPColors[(cars[id] || {}).BPColor], type: (cars[id] || {}).Type, img: carImg(id) }));
+    const bpList = Object.keys(bps).map(id => ({ id: +id, short: (cars[id] || {}).ShortName || '?', n: bps[id], r: M.BPColors[(cars[id] || {}).BPColor], img: carImg(id) })).sort((a, b) => b.n - a.n);
     s._sum = {
       index: i, name: s.name2052, en: s.name1033, cover: s.cover || '', note: s.note || '',
       chapters: s.chapters.length, stages, fuel: s.fuel, fuelAll: stages * s.fuel,

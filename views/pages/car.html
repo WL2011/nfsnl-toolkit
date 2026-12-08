@@ -413,7 +413,7 @@
         </header>
         <div v-if="CarPageSetting?.IsCarShowSeries" class="panel-body tight">
           <button v-for="(item, k) in __list(series)" :key="k" type="button" class="link-row" @click="__nav($event, '../series/series?id=' + item[1], 'navigate')">
-            <img class="link-ico" src="img/icon20_sr.png" alt="">{{ item[0]?.['name' + langIDs?.[langMode]] }}<span>›</span>
+            <img class="link-ico" src="img/icon_series.svg" alt="">{{ item[0]?.['name' + langIDs?.[langMode]] }}<span>›</span>
           </button>
         </div>
       </section>
@@ -469,7 +469,7 @@
           <div><img src="img/icon20_empf.gif" alt="">法拉利 / Rimac 专属色</div>
           <div><img src="img/icon20_emp2.gif" alt="">可改装，并拥有特殊赛涂装</div>
           <div><img src="img/icon20_emp_no.gif" alt="">不可改装</div>
-          <div><img src="img/icon20_sr.png" alt="">有系列赛</div>
+          <div><img src="img/icon_series.svg" alt="">有系列赛</div>
           <div><img src="img/icon20_3fuel.png" alt="">5 个“三油车”之一</div>
           <div><img src="img/icon20_cart.png" alt="">4 个“人民币车”之一</div>
           <div><img src="img/crew.gif" alt="">可通过车队箱子开出</div>
