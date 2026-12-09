@@ -62,10 +62,10 @@
       <span class="mb-slot">零件 {{ slot }}</span>
       <template v-for="(item, i) in materialsCount" :key="i">
         <div v-if="i % 10 == slot && i < 800" class="mb-cell"
-          :class="[i < 20 ? 'm-g' : (i < 30 ? 'm-u' : 'm-k'), { done: (dropOf?.[i] || 0) + (OwnedSEMaterials?.[i] || 0) >= (need?.[i] || 0), none: SESelectedPartMode == 'cheap' && !need?.[i] }]">
+          :class="[i < 20 ? 'm-g' : (i < 30 ? 'm-u' : 'm-k'), { done: (dropOf?.[i] || 0) + (OwnedSEMaterials?.[i] || 0) >= (need?.[i] || 0), none: SESelectedPartMode == 'cheap' && !need?.[i], nobuy: planOn && nobuy?.[i] }]">
           <img class="mb-img" :src="newOldMode == 0 ? (ImageUrl + 'materialimgs_new/' + i + '.gif') : (ImageUrl + 'materialimgs/' + i + '.png')" alt="" loading="lazy">
           <div class="mb-info">
-            <div class="mb-name">{{ materials?.[newOldMode]?.[i]?.['name' + langIDs?.[langMode]] }}</div>
+            <div class="mb-name"><span class="mb-nm">{{ materials?.[newOldMode]?.[i]?.['name' + langIDs?.[langMode]] }}</span><button v-if="planOn" type="button" class="mb-nb" :class="{ on: nobuy?.[i] }" :title="nobuy?.[i] ? '已标为不买：采购清单不会在商店买这种材料，只用掉落和已获得的。再点一次取消' : '标为不买：商店刷不出或不想买时点这里，采购清单按这种材料一个不买重算'" @click="__e($event, 'toggleNobuy', { idx: i }, 'view', '')">不买</button></div>
             <div class="mb-sub">已获得 {{ OwnedSEMaterials?.[i] || 0 }} · 共需购买 {{ Math.max(0, (need?.[i] || 0) - (dropOf?.[i] || 0)) }}</div>
           </div>
           <div class="mb-num">{{ Math.max(0, (need?.[i] || 0) - (dropOf?.[i] || 0) - (OwnedSEMaterials?.[i] || 0)) }}</div>
@@ -77,6 +77,8 @@
       </template>
     </div>
   </div>
+
+  <p v-if="planOn" class="note">某种材料商店刷不出、或者不想买（比如要花金条的套件），点它格子里的「不买」，零件目标和采购清单会按这种材料一个不买重新算。</p>
 
   <template v-if="planOn">
     <div class="v-section-title">采购清单 <span class="muted">过目标 PR 锁最少要买什么</span></div>
@@ -115,7 +117,7 @@
       </div>
 
       <div v-if="planBusy" class="plan-busy"><span class="spinner"></span>正在计算{{ planSmart ? (planScope == 'route' ? '全程智能路线（复杂赛事最多二十几秒）' : '过这道锁的智能方案') : (planScope == 'route' ? '全程最省路线（复杂赛事最多十几秒）' : '过这道锁的最省方案') }}…</div>
-      <div v-else-if="plan?.error" class="plan-err">{{ plan.error }}</div>
+      <div v-else-if="plan?.error" class="plan-err">{{ plan.error }}<template v-if="plan.nobuy && nobuyText"><span>标了不买：</span><b>{{ nobuyText }}</b></template></div>
       <template v-else-if="plan?.ok">
         <div class="plan-head">
           <h3>{{ plan.scope == 'route' ? '开赛到' : '过' }}第 {{ plan.last.day }} 天第 {{ plan.last.race }} 场（{{ plan.last.wall }} PR）{{ plan.withOwned ? '还要' : (plan.smart ? '智能方案' : '最少') }} <b>{{ (planMode == 'shop' ? plan.shop : plan.total).toLocaleString('zh-CN') }}</b> {{ planMode == 'shop' ? '采购积分' : '积分' }}</h3>
@@ -128,6 +130,7 @@
           <div><span>安装材料</span><b>{{ plan.fit.toLocaleString('zh-CN') }}</b></div>
           <div><span>重建部件</span><b>{{ plan.rebuild.toLocaleString('zh-CN') }}</b></div>
         </div>
+        <p v-if="plan.nobuy && nobuyText" class="note nobuy-note">已按不买计算：<b>{{ nobuyText }}</b>一个都不买，只用掉落和已获得的。</p>
         <p v-if="plan.withOwned" class="note owned-note">已按上方记录的已获得材料重新计算：这些材料当作手里已有，下面只列还要买的；记录改动后会自动重算。<template v-if="plan.spare?.length">这套方案用不上的已获得材料：{{ plan.spare.join('、') }}。</template></p>
         <p v-if="plan.scope != 'route'" class="note">只算这一道锁：它之前各关的必得材料都已扣除，不管前面的锁怎么过。<template v-if="plan.ref && (planMode == 'shop' ? plan.ref.shop : plan.ref.total) > (planMode == 'shop' ? plan.shop : plan.total)">如果每道锁都要过，最少 {{ (planMode == 'shop' ? plan.ref.shop : plan.ref.total).toLocaleString('zh-CN') }}，多出的部分是为了先过前面的锁、在奖励发下来之前提前买的。</template></p>
         <p v-else-if="plan.ref && (planMode == 'shop' ? plan.ref.shop : plan.ref.total) < (planMode == 'shop' ? plan.shop : plan.total)" class="note">

@@ -7,6 +7,8 @@
  *  - 零件目标：最省钱方案 / 智能配置 / 全紫 4（全紫 5 不再显示）。智能配置 = 比最省钱至多贵 5%、但每种材料买得最少
  *    的方案（商店每次刷新只有 2 个灰、2 个绿、1 个套件格子，随机六种之一，同一种买太多很难刷到），见 se-worker.js
  *    smartPlan；选它时下方采购清单也按智能方案算
+ *  - 「不买」：材料格上可以把某种材料标成不买（比如商店刷不出、不想花金条），零件目标和采购清单都按这种材料限购 0
+ *    重算；按赛事存在 SENoteMulti[id].nb（跟着跨设备同步）
  * 求解在 Web Worker（assets/se-worker.js）里跑，结果按参数缓存在浏览器里。数据：data/seplan/（tools/seplan.js 生成）
  */
 (function () {
@@ -32,7 +34,8 @@
   const jobs = {};
   function solve(tag, ver, msg) {
     const own = msg.owned ? Object.entries(msg.owned).filter(([, n]) => n > 0).sort().map(([k, n]) => k + ':' + n).join(',') : '';
-    const key = [ver, msg.f, msg.last, msg.mode, msg.scope, own, msg.smart ? 'smart' : '', msg.tier ? 'tier' + msg.tier.join('.') : ''].join('|');
+    const nb = msg.nobuy && msg.nobuy.length ? 'nb' + msg.nobuy.join('.') : '';
+    const key = [ver, msg.f, msg.last, msg.mode, msg.scope, own, msg.smart ? 'smart' : '', msg.tier ? 'tier' + msg.tier.join('.') : '', nb].join('|');
     const hit = cacheGet(key); if (hit) return Promise.resolve(hit);
     if (jobs[tag]) { jobs[tag].w.terminate(); jobs[tag].reject(new Error('cancelled')); }
     return new Promise((resolve, reject) => {
@@ -55,7 +58,7 @@
     const orig = { onLoad: def.onLoad };
     Object.assign(def.data, {
       planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'route', planOwned: true, planSmart: false, planBusy: false, plan: null,
-      aimState: '', aimPlan: null, smartState: '', aimSmart: null, tierPR: null, need: {}, dropOf: {}, boardExtra: [],
+      aimState: '', aimPlan: null, smartState: '', aimSmart: null, tierPR: null, need: {}, dropOf: {}, boardExtra: [], nobuy: {}, nobuyText: '',
     });
     const origUnload = def.onUnload;
     def.onUnload = function () {
@@ -68,6 +71,7 @@
         const id = o && o.id, notes = wx.getStorageSync('SENoteMulti') || {}, savedAim = id && notes[id] && notes[id].aim;
         orig.onLoad.call(this, o);
         if (!this.data.se_item) return;
+        this.loadNobuy(id && notes[id] && notes[id].nb);
         this.fixAim();
         // of the mini program's aims only 全紫 4 (second to last) is shown; a saved 全紫 5 or older aim becomes the smart plan
         if (savedAim === 'cheap' || savedAim === 'smart') this.setAim(savedAim, true); // the original onLoad resets unknown aims and saves that, so save it back
@@ -87,9 +91,12 @@
           const note = (wx.getStorageSync('SENoteMulti') || {})[id];
           if (note) {
             this.setData({ OwnedSEMaterials: { ...(note.m || {}) } });
+            const nbChanged = (note.nb || []).map(Number).sort((a, b) => a - b).join() !== this.nobuyMsg().join();
+            if (nbChanged) this.loadNobuy(note.nb);
             if (note.aim && note.aim !== this.data.SESelectedPartMode) this.setAim(note.aim, false); else this.refreshNeed();
             const scope = note.scope === 'last' ? 'last' : 'route';
             if (this.data.planOn && scope !== this.data.planScope) { this.setData({ planScope: scope }); this.runAim(); this.runPlan(); }
+            else if (nbChanged && this.data.planOn) { this.runAim(true); this.runPlan(); }
             else this.ownedChanged(null, -1);
           }
         }
@@ -97,6 +104,31 @@
           const k = (wx.getStorageSync('SEPlanVer') || {})[id], v = (this.vers || []).findIndex(x => x.k === k);
           if (v >= 0 && v !== this.data.planVer) this.useVersion(v);
         }
+      },
+      // ---- 不买 -----------------------------------------------------------------------------
+      // slots marked 不买 (never bought in the shop): { slot: true } on the page, [slot…] in SENoteMulti[id].nb
+      loadNobuy(list) {
+        const nobuy = {}; for (const i of list || []) if (SLOTS.includes(+i)) nobuy[+i] = true;
+        this.setData({ nobuy }); this.nobuyLabel();
+      },
+      nobuyMsg() { return Object.keys(this.data.nobuy || {}).filter(i => this.data.nobuy[i]).map(Number).sort((a, b) => a - b); },
+      // names of the 不买 materials, as the board shows them
+      nobuyLabel() {
+        const d = this.data, names = (d.materials || [])[d.newOldMode] || {}, key = 'name' + ((d.langIDs || [])[d.langMode] ?? '');
+        this.setData({ nobuyText: this.nobuyMsg().map(i => (names[i] && names[i][key]) || String(i)).join('、') });
+      },
+      toggleNobuy(ev) {
+        const i = +ev.currentTarget.dataset.idx, nobuy = { ...this.data.nobuy };
+        if (nobuy[i]) delete nobuy[i]; else nobuy[i] = true;
+        this.setData({ nobuy }); this.nobuyLabel();
+        const m = wx.getStorageSync('SENoteMulti') || {}, id = this.data.cur_id, nb = this.nobuyMsg();
+        m[id] ? (m[id].nb = nb) : (m[id] = { aim: this.data.SESelectedPartMode, m: this.data.OwnedSEMaterials, d: new Date(), nb });
+        wx.setStorageSync('SENoteMulti', m);
+        if (!this.data.planOn) return;
+        // re-plan once the taps stop (several materials are often marked in a row)
+        this._stale = { aimPlan: true, aimSmart: true, plan: true };
+        clearTimeout(this._ownedT);
+        this._ownedT = setTimeout(() => { this._stale = {}; this.runAim(true, 'cheap'); this.runAim(true, 'smart'); this.runPlan(); }, 700);
       },
       // ---- aims ---------------------------------------------------------------------------
       selectMode(ev) { this.setAim(ev.currentTarget.dataset.idx, true); },
@@ -312,7 +344,7 @@
         for (const kind of which ? [which] : ['cheap', 'smart']) {
           const smart = kind === 'smart', pk = smart ? 'aimSmart' : 'aimPlan', sk = smart ? 'smartState' : 'aimState';
           if (!keep) { this.setData({ [sk]: 'busy', [pk]: null }); this.refreshNeed(); }
-          solve((smart ? 'smart:' : 'aim:') + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: this.data.planScope, owned: this.ownedMsg(), smart }).then(r => {
+          solve((smart ? 'smart:' : 'aim:') + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: this.data.planScope, owned: this.ownedMsg(), smart, nobuy: this.nobuyMsg() }).then(r => {
             r = withNote(x.k, r);
             this.setData({ [pk]: r, [sk]: r.ok ? 'ok' : 'err' }); this.refreshNeed(); this.reconcileRoute();
           }, () => {});
@@ -338,7 +370,7 @@
         const x = this.vers[this.data.planVer];
         this.setData({ planBusy: true });
         const owned = this.ownedMsg();
-        solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned, smart: this.data.planSmart }).then(r => {
+        solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned, smart: this.data.planSmart, nobuy: this.nobuyMsg() }).then(r => {
           r = withNote(x.k, r);
           this.setData({ plan: r, planBusy: false }); this.reconcileRoute();
         }, () => {});

@@ -1173,5 +1173,13 @@
  "黑扫描": "Black scanner",
  "黑脊山修车党": "Blackridge Mechanics",
  "默": "Default",
- "，购买": ", buy"
+ "，购买": ", buy",
+ "不买": "Skip",
+ "已标为不买：采购清单不会在商店买这种材料，只用掉落和已获得的。再点一次取消": "Marked skip: the shopping list won't buy this material in the shop, only drops and what you own are used. Click again to undo",
+ "标为不买：商店刷不出或不想买时点这里，采购清单按这种材料一个不买重算": "Mark skip: click when the shop won't offer it or you don't want to buy it; the shopping list is recalculated without buying any",
+ "某种材料商店刷不出、或者不想买（比如要花金条的套件），点它格子里的「不买」，零件目标和采购清单会按这种材料一个不买重新算。": "If the shop won't offer a material or you don't want to buy it (e.g. a kit that costs gold), click \"Skip\" on its tile: the parts target and shopping list are recalculated without buying any of it.",
+ "已按不买计算：": "Planned with skipped materials: ",
+ "一个都不买，只用掉落和已获得的。": " none bought, only drops and what you own.",
+ "标了不买：": " Skipped: ",
+ "标了「不买」的材料一个都不买的话，凑不出能过这道锁的升级。取消其中一项再试。": "Without buying any of the skipped materials, no upgrade passes this lock. Unskip one and try again."
 }

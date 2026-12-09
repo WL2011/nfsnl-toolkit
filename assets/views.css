@@ -611,7 +611,14 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .mb-cell.done { background: color-mix(in srgb, #22a06b 7%, var(--surface)); border-color: color-mix(in srgb, #22a06b 35%, var(--border)); }
 .mb-img { width: 40px; height: 40px; object-fit: contain; }
 .mb-info { min-width: 0; }
-.mb-name { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+.mb-name { font-size: 13px; font-weight: 650; color: var(--text); display: flex; align-items: center; gap: 6px; min-width: 0; }
+.mb-nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mb-nb { flex: none; border: 1px solid var(--border); background: transparent; color: var(--text-3); border-radius: 999px; font-size: 10.5px; font-weight: 650; line-height: 1; padding: 3px 7px; cursor: pointer; }
+.mb-nb:hover { border-color: var(--border-strong); color: var(--text-2); }
+.mb-nb.on { background: #e5484d; border-color: #e5484d; color: #fff; }
+.mb-cell.nobuy { background: repeating-linear-gradient(135deg, var(--surface) 0 8px, var(--surface-2) 8px 16px); border-style: dashed; }
+.mb-cell.nobuy .mb-num { color: var(--text-3); }
+.nobuy-note b, .plan-err b { margin: 0 .25em; }
 .mb-sub { font-size: 11.5px; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mb-num { font-size: 26px; font-weight: 800; min-width: 34px; text-align: right; font-variant-numeric: tabular-nums; color: #e5484d; }
 .mb-cell.done .mb-num { color: #22a06b; }

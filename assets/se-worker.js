@@ -3,6 +3,7 @@
  * 过锁用 se-prformula.js（Codex 从 9.6.0 原生代码整理的车库 PR 公式：最终三围 → 车库 PR），
  * 返回已经整理好的显示数据。消息：{ f, last, mode, scope, owned } → { ok, ... } 或 { error }
  * owned（可选）= 肝它里记录的已获得材料 { 槽位: 数量 }，算作每道锁前都已在手、不用再买
+ * nobuy（可选）= 标了「不买」的材料槽位 [槽位…]：这些材料商店一个都不买（限购 0），只用掉落和已获得的
  */
 const VER = new URLSearchParams(self.location.search).get('v') || '';
 importScripts('se-route.js?v=' + VER, 'se-prformula.js?v=' + VER);
@@ -29,14 +30,31 @@ function slotId(slot, prefix) {
   if (slot > 10 && slot < 20) return prefix + 'MATERIAL_' + ((p - 1) * 5 + 1);
   return null;
 }
+// the event's material id prefix (e.g. "LTS_"), from its shop
+function idPrefix(event) {
+  const m = Object.keys(event.prices || {}).map(id => /^(.*?)MATERIAL_(?:CONV_)?\d+$/.exec(id)).find(Boolean);
+  return m ? m[1] : '';
+}
 // materials the player already has (the 肝它 board's 已获得: bought so far) -> { game id: count }
 function ownedExtra(owned, event) {
-  const ids = Object.keys(event.prices || {}), m = ids.map(id => /^(.*?)MATERIAL_(?:CONV_)?\d+$/.exec(id)).find(Boolean);
-  const prefix = m ? m[1] : '', out = {};
+  const ids = Object.keys(event.prices || {}), prefix = idPrefix(event), out = {};
   for (const [slot, n] of Object.entries(owned || {})) {
     const id = slotId(+slot, prefix);
     if (id && n > 0 && ids.includes(id)) out[id] = (out[id] || 0) + n;
   }
+  return out;
+}
+// materials marked 不买 on the board -> shop cap 0 { game id: 0 } (only ones the shop sells)
+function nobuyCaps(nobuy, event) {
+  const ids = Object.keys(event.prices || {}), prefix = idPrefix(event), out = {};
+  for (const slot of nobuy || []) { const id = slotId(+slot, prefix); if (id && ids.includes(id)) out[id] = 0; }
+  return out;
+}
+// two sets of caps together: the lower one wins
+function mergeCaps(a, b) {
+  if (!b) return a;
+  const out = { ...a };
+  for (const [id, n] of Object.entries(b)) out[id] = out[id] == null ? n : Math.min(out[id], n);
   return out;
 }
 
@@ -58,11 +76,11 @@ function smartPlan(data, k, last, extra, mode, opts, prices) {
   const R0 = refreshesOf(base), want = cost(base) * (1 + SMART_TOL);
   let lo = 1, hi = Math.ceil(R0 / 3), best = null; // R = 3 * step; step hi is the cheapest plan itself
   while (lo < hi) {
-    const mid = (lo + hi) >> 1, v = SERoute.solve(data, k, last, extra, mode, { ...one, maxBuy: capsFor(prices, mid * 3) });
+    const mid = (lo + hi) >> 1, v = SERoute.solve(data, k, last, extra, mode, { ...one, maxBuy: mergeCaps(capsFor(prices, mid * 3), opts.maxBuy) });
     if (!v.error && cost(v) <= want + 1e-6) { hi = mid; best = v; } else lo = mid + 1;
   }
   const R = hi * 3;
-  let v = opts.single ? best || base : SERoute.solve(data, k, last, extra, mode, { ...opts, maxBuy: capsFor(prices, R) });
+  let v = opts.single ? best || base : SERoute.solve(data, k, last, extra, mode, { ...opts, maxBuy: mergeCaps(capsFor(prices, R), opts.maxBuy) });
   if (v.error) v = SERoute.solve(data, k, last, extra, mode, opts); // route scope: the caps may not fit earlier locks
   if (v.error) return v;
   // compared with the cheapest only for one lock: the full-route search is time-limited, so its "cheapest" is not
@@ -77,7 +95,8 @@ self.onmessage = async ev => {
   // scope 'route': every lock up to the target must be passed
   // owned: material the player already has (counted as free at every lock), to re-plan after buying
   // smart: the smart plan (see smartPlan) instead of the cheapest one
-  const { f, last, mode, scope = 'last', owned, smart } = ev.data, single = scope !== 'route';
+  // nobuy: board slots marked 不买 — the shop never buys those (cap 0)
+  const { f, last, mode, scope = 'last', owned, smart, nobuy } = ev.data, single = scope !== 'route';
   try {
     if (!index) index = await getJSON('../data/seplan/index.json?v=' + VER);
     const s = await getJSON('../data/seplan/ev/' + f + '.json?v=' + VER);
@@ -85,18 +104,19 @@ self.onmessage = async ev => {
     if (ev.data.tier) { postMessage(tierPR(s, pr, ev.data.tier)); return; }
     const data = { events: { [s.k]: s.event }, nodes: s.nodes, curves: s.curves };
     const extra = ownedExtra(owned, s.event), withOwned = Object.keys(extra).length > 0;
-    const opts = single ? { pr, single: true, extraAll: true } : { pr, extraAll: true };
+    const caps = nobuyCaps(nobuy, s.event), capped = Object.keys(caps).length > 0, maxBuy = capped ? caps : undefined;
+    const opts = single ? { pr, single: true, extraAll: true, maxBuy } : { pr, extraAll: true, maxBuy };
+    const name = id => String(index.names[id] || id).replace(/^限时\s*/, '');
     const v = smart ? smartPlan(data, s.k, last, extra, mode, opts, s.event.prices) : SERoute.solve(data, s.k, last, extra, mode, opts);
-    if (v.error) { postMessage({ error: v.error }); return; }
+    if (v.error) { postMessage({ error: capped ? '标了「不买」的材料一个都不买的话，凑不出能过这道锁的升级。取消其中一项再试。' : v.error, nobuy: capped }); return; }
     // the other scope, as a reference figure (optional; not for the smart plan)
     let ref = null;
-    if (!smart) try { const q = SERoute.solve(data, s.k, last, extra, mode, single ? { pr, timeLimit: 4000, extraAll: true } : { pr, single: true, extraAll: true }); if (!q.error) ref = { shop: q.shop, total: q.total }; } catch (e) { /* optional */ }
+    if (!smart) try { const q = SERoute.solve(data, s.k, last, extra, mode, single ? { pr, timeLimit: 4000, extraAll: true, maxBuy } : { pr, single: true, extraAll: true, maxBuy }); if (!q.error) ref = { shop: q.shop, total: q.total }; } catch (e) { /* optional */ }
     const out = view(v, ref, s, data, mode, pr);
     if (v.smart) out.smart = { ...v.smart, most: Math.max(0, ...out.items.map(it => it.buy)) };
     // owned material this plan does not use (bought too many, or not needed)
-    const name = id => String(index.names[id] || id).replace(/^限时\s*/, '');
     const spare = withOwned ? Object.entries(extra).map(([id, n]) => [id, n - ((v.items[id] || {}).bonus || 0)]).filter(([, n]) => n > 0).map(([id, n]) => name(id) + ' ×' + n) : [];
-    postMessage({ ...out, scope: single ? 'last' : 'route', withOwned, spare });
+    postMessage({ ...out, scope: single ? 'last' : 'route', withOwned, spare, nobuy: capped });
   } catch (e) {
     postMessage({ error: e && e.name === 'PREvidenceError' ? 'PR 公式不认识这张车卡（' + e.message + '），暂时算不了。' : '计算出错：' + (e && e.message || e) });
   }
