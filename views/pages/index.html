@@ -1,6 +1,6 @@
 <!--
   赛车 (pages/index/index) — desktop layout.
-  Same data/handlers as the original page: switchTab, ViewCrew, carNavi, ShowMySE, ToggleIndex, ScrollIntoView.
+  Same data/handlers as the original page: switchTab, ViewCrew, carNavi, ShowMySE (the 快速定位 / ToggleIndex row was removed).
   Sort / filter bar (cf*): assets/carfilter.js.
 -->
 <div class="v-page v-index">
@@ -97,15 +97,6 @@
       </span>
     </template>
     <div v-if="syncMsg" class="sync-msg">{{ syncMsg }}</div>
-  </div>
-
-  <div v-if="currentNavtab == -1 && !cfOn" class="chip-row">
-    <button type="button" class="chip-btn ghost" @click="__e($event, 'ToggleIndex', { idx: 'Cars' }, 'view', '')">{{ IndexSetting?.Cars ? '收起索引' : '快速定位' }}</button>
-    <template v-if="IndexSetting?.Cars">
-      <template v-for="(item, k) in __list(Cars)" :key="k">
-        <button v-if="k % 5 == 0" type="button" class="chip small" @click="__e($event, 'ScrollIntoView', { idx: k }, 'view', '')">{{ item.ShortName }}</button>
-      </template>
-    </template>
   </div>
 
   <div v-if="cfOn" class="car-grid">
