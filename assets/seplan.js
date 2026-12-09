@@ -9,7 +9,9 @@
  *    smartPlan；选它时下方采购清单也按智能方案算
  *  - 「不买」：材料格上可以把某种材料标成不买（比如商店刷不出、不想花金条），零件目标和采购清单都按这种材料限购 0
  *    重算；按赛事存在 SENoteMulti[id].nb（跟着跨设备同步）
- * 求解在 Web Worker（assets/se-worker.js）里跑，结果按参数缓存在浏览器里。数据：data/seplan/（tools/seplan.js 生成）
+ * 求解在 Web Worker（assets/se-worker.js）里跑，结果按参数缓存在浏览器里（localStorage，按最近使用保留约 200 个）：
+ *    重进网站、参数没变就直接用存着的；记录材料后就地更新的方案也按新参数存下来；算不出的结果也存（换数据或求解器版本
+ *    才失效，旧版本的结果在写入时清掉）。数据：data/seplan/（tools/seplan.js 生成）
  */
 (function () {
   const ROUTE = 'pages/separtsnotes/separtsnotes';
@@ -21,27 +23,52 @@
   let indexP = null;
   const loadIndex = () => indexP || (indexP = fetch('data/seplan/index.json', { cache: 'no-cache' }).then(r => r.json()).catch(e => { indexP = null; throw e; }));
 
-  // ---- result cache (localStorage, small LRU) ----
-  const cacheGet = key => { try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); return c[key] && c[key].v; } catch (e) { return null; } };
-  const cachePut = (key, v) => {
-    try {
-      const c = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); c[key] = { v, t: Date.now() };
-      const keys = Object.keys(c).sort((a, b) => c[b].t - c[a].t); for (const k of keys.slice(30)) delete c[k];
-      localStorage.setItem(CACHE_KEY, JSON.stringify(c));
-    } catch (e) { /* quota or private mode: just don't cache */ }
+  // ---- result cache (localStorage, LRU) ----
+  // key = data+solver version | event | lock | mode | scope | owned | smart | tier | 不买 (cacheKey). Entries of another
+  // version can never be hit again, so they are dropped on every write; the rest are kept by last use.
+  const CACHE_MAX = 200, CACHE_BYTES = 2e6;
+  const cacheKey = (ver, msg) => {
+    const own = msg.owned ? Object.entries(msg.owned).filter(([, n]) => n > 0).sort().map(([k, n]) => k + ':' + n).join(',') : '';
+    const nb = msg.nobuy && msg.nobuy.length ? 'nb' + msg.nobuy.join('.') : '';
+    return [ver, msg.f, msg.last, msg.mode, msg.scope, own, msg.smart ? 'smart' : '', msg.tier ? 'tier' + msg.tier.join('.') : '', nb].join('|');
   };
+  const cacheRead = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { return {}; } };
+  const cacheWrite = (c, ver) => {
+    for (const k of Object.keys(c)) if (ver && !k.startsWith(ver + '|')) delete c[k];
+    let keys = Object.keys(c).sort((a, b) => c[b].t - c[a].t);
+    for (const k of keys.slice(CACHE_MAX)) delete c[k];
+    keys = keys.slice(0, CACHE_MAX);
+    for (;;) {
+      const s = JSON.stringify(c);
+      if (s.length <= CACHE_BYTES || keys.length <= 1) {
+        try { localStorage.setItem(CACHE_KEY, s); return; } catch (e) { if (keys.length <= 1) return; } // quota: drop more
+      }
+      for (const k of keys.splice(Math.ceil(keys.length * 0.75))) delete c[k]; // the least recently used quarter
+    }
+  };
+  const verOf = key => key.slice(0, key.indexOf('|'));
+  const cacheGet = key => {
+    const c = cacheRead(), e = c[key];
+    if (!e) return null;
+    // mark it used (at most once a minute, to keep page loads light)
+    if (Date.now() - e.t > 60000) { e.t = Date.now(); try { cacheWrite(c, verOf(key)); } catch (x) { /* ignore */ } }
+    return e.v;
+  };
+  const cachePut = (key, v) => {
+    try { const c = cacheRead(); c[key] = { v, t: Date.now() }; cacheWrite(c, verOf(key)); } catch (e) { /* private mode: just don't cache */ }
+  };
+  // results worth keeping: a plan, or the solver's own "can't be done" answer (not a network / worker failure)
+  const keepable = r => r && (r.ok || (r.error && !['计算出错：', '数据下载失败（'].some(x => String(r.error).startsWith(x))));
   // one worker per job, so a stale job can be cancelled by terminating it
   const jobs = {};
   function solve(tag, ver, msg) {
-    const own = msg.owned ? Object.entries(msg.owned).filter(([, n]) => n > 0).sort().map(([k, n]) => k + ':' + n).join(',') : '';
-    const nb = msg.nobuy && msg.nobuy.length ? 'nb' + msg.nobuy.join('.') : '';
-    const key = [ver, msg.f, msg.last, msg.mode, msg.scope, own, msg.smart ? 'smart' : '', msg.tier ? 'tier' + msg.tier.join('.') : '', nb].join('|');
+    const key = cacheKey(ver, msg);
     const hit = cacheGet(key); if (hit) return Promise.resolve(hit);
     if (jobs[tag]) { jobs[tag].w.terminate(); jobs[tag].reject(new Error('cancelled')); }
     return new Promise((resolve, reject) => {
       const w = new Worker('assets/se-worker.js?v=' + ver);
       jobs[tag] = { w, reject };
-      w.onmessage = e => { w.terminate(); delete jobs[tag]; if (e.data.ok) cachePut(key, e.data); resolve(e.data); };
+      w.onmessage = e => { w.terminate(); delete jobs[tag]; if (keepable(e.data)) cachePut(key, e.data); resolve(e.data); };
       w.onerror = e => { w.terminate(); delete jobs[tag]; resolve({ error: '计算出错：' + (e.message || '后台线程失败') }); };
       try { w.postMessage(msg); } catch (e) { w.terminate(); delete jobs[tag]; resolve({ error: '计算出错：' + (e.message || e) }); }
     });
@@ -331,7 +358,12 @@
           return from >= 0 ? { ...l, buys, shop, cum: l.cum - unit } : l;
         });
         const tier = (p.tier || [0, 0, 0]).slice(); tier[cls(i)] = Math.max(0, tier[cls(i)] - 1);
-        this.setData({ [k]: { ...p, items, locks, tier, shop: p.shop - unit, total: p.total - unit } });
+        const np = { ...p, items, locks, tier, shop: p.shop - unit, total: p.total - unit };
+        this.setData({ [k]: np });
+        // keep it under the new material record too, so the next visit does not solve it again
+        // (not while a re-plan of it is pending or running: what is shown is then older than the record)
+        const m = this._msg && this._msg[k], tag = { aimPlan: 'aim:', aimSmart: 'smart:', plan: 'plan:' }[k] + this.__key;
+        if (m && !jobs[tag] && !(this._stale && this._stale[k])) { const nm = { ...m, owned: this.ownedMsg() }; this._msg[k] = nm; cachePut(cacheKey(this.ver, nm), JSON.parse(JSON.stringify(np))); }
         return true;
       },
       // recorded material (已获得) as a plain object for the worker — the page data is a reactive proxy
@@ -344,7 +376,9 @@
         for (const kind of which ? [which] : ['cheap', 'smart']) {
           const smart = kind === 'smart', pk = smart ? 'aimSmart' : 'aimPlan', sk = smart ? 'smartState' : 'aimState';
           if (!keep) { this.setData({ [sk]: 'busy', [pk]: null }); this.refreshNeed(); }
-          solve((smart ? 'smart:' : 'aim:') + this.__key, this.ver, { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: this.data.planScope, owned: this.ownedMsg(), smart, nobuy: this.nobuyMsg() }).then(r => {
+          const msg = { f: x.f, last: x.gates.length - 1, mode: 'shop', scope: this.data.planScope, owned: this.ownedMsg(), smart, nobuy: this.nobuyMsg() };
+          solve((smart ? 'smart:' : 'aim:') + this.__key, this.ver, msg).then(r => {
+            (this._msg || (this._msg = {}))[pk] = msg;
             r = withNote(x.k, r);
             this.setData({ [pk]: r, [sk]: r.ok ? 'ok' : 'err' }); this.refreshNeed(); this.reconcileRoute();
           }, () => {});
@@ -369,8 +403,9 @@
       runPlan() {
         const x = this.vers[this.data.planVer];
         this.setData({ planBusy: true });
-        const owned = this.ownedMsg();
-        solve('plan:' + this.__key, this.ver, { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned, smart: this.data.planSmart, nobuy: this.nobuyMsg() }).then(r => {
+        const msg = { f: x.f, last: this.data.planGate, mode: this.data.planMode, scope: this.data.planScope, owned: this.ownedMsg(), smart: this.data.planSmart, nobuy: this.nobuyMsg() };
+        solve('plan:' + this.__key, this.ver, msg).then(r => {
+          (this._msg || (this._msg = {})).plan = msg;
           r = withNote(x.k, r);
           this.setData({ plan: r, planBusy: false }); this.reconcileRoute();
         }, () => {});
