@@ -1,6 +1,7 @@
 <!--
   赛车 (pages/index/index) — desktop layout.
   Same data/handlers as the original page: switchTab, ViewCrew, carNavi, ShowMySE, ToggleIndex, ScrollIntoView.
+  Sort / filter bar (cf*): assets/carfilter.js.
 -->
 <div class="v-page v-index">
   <div class="v-toolbar">
@@ -16,6 +17,39 @@
     <div class="v-actions">
       <button type="button" class="chip-btn" @click="__nav($event, '../search/search', 'navigate')">搜索</button>
       <button type="button" class="chip-btn" @click="__e($event, 'ViewCrew', {}, 'view', '')">车队</button>
+    </div>
+  </div>
+
+  <!-- sort + filter (assets/carfilter.js) -->
+  <div class="cf-bar">
+    <span class="sf-k">排序</span>
+    <div class="seg sm">
+      <button type="button" class="seg-item" :class="{ on: !cfSort }" @click="__e($event, 'cfSetSort', { v: '' }, 'view', '')">默认</button>
+      <button type="button" class="seg-item" :class="{ on: cfSort == 'asc' }" @click="__e($event, 'cfSetSort', { v: 'asc' }, 'view', '')">PR 从低到高</button>
+      <button type="button" class="seg-item" :class="{ on: cfSort == 'desc' }" @click="__e($event, 'cfSetSort', { v: 'desc' }, 'view', '')">PR 从高到低</button>
+    </div>
+    <div v-if="cfSort" class="seg sm">
+      <button type="button" class="seg-item" :class="{ on: cfBy == 1 }" @click="__e($event, 'cfSetBy', { v: 1 }, 'view', '')">满星 PR</button>
+      <button type="button" class="seg-item" :class="{ on: cfBy == 0 }" @click="__e($event, 'cfSetBy', { v: 0 }, 'view', '')">初始 PR</button>
+    </div>
+    <button type="button" class="chip-btn cf-btn" :class="{ on: cfOpen || cfCount }" @click="__e($event, 'cfToggleOpen', {}, 'view', '')">筛选<b v-if="cfCount" class="cf-n">{{ cfCount }}</b></button>
+    <span v-if="cfOn" class="cf-total"><b>{{ cfList?.length || 0 }}</b> 辆<button type="button" class="link-btn" @click="__e($event, 'cfClear', {}, 'view', '')">清除筛选和排序</button></span>
+  </div>
+  <div v-if="cfOpen" class="sf cf-panel">
+    <div class="sf-row">
+      <span class="sf-k">稀有度</span>
+      <button v-for="(name, i) in __list(cfRarity)" :key="i" type="button" class="sf-chip" :class="['r-' + BPColors?.[i], { on: cf.r.includes(i) }]"
+        @click="__e($event, 'cfToggle', { g: 'r', v: i }, 'view', '')"><i class="sf-dot"></i>{{ name }}</button>
+    </div>
+    <div v-if="cfSeTypes?.length" class="sf-row">
+      <span class="sf-k">特殊赛</span>
+      <button v-for="t in __list(cfSeTypes)" :key="t.v" type="button" class="sf-chip" :class="{ on: cf.s.includes(t.v) }" :title="t.n + ' 辆'"
+        @click="__e($event, 'cfToggle', { g: 's', v: t.v }, 'view', '')">{{ t.cn }}</button>
+    </div>
+    <div class="sf-row">
+      <span class="sf-k">标签</span>
+      <button v-for="t in __list(cfTags)" :key="t.k" type="button" class="sf-chip" :class="{ on: cf.g.includes(t.k) }"
+        @click="__e($event, 'cfToggle', { g: 'g', v: t.k }, 'view', '')">{{ t.t }}</button>
     </div>
   </div>
 
@@ -65,7 +99,7 @@
     <div v-if="syncMsg" class="sync-msg">{{ syncMsg }}</div>
   </div>
 
-  <div v-if="currentNavtab == -1" class="chip-row">
+  <div v-if="currentNavtab == -1 && !cfOn" class="chip-row">
     <button type="button" class="chip-btn ghost" @click="__e($event, 'ToggleIndex', { idx: 'Cars' }, 'view', '')">{{ IndexSetting?.Cars ? '收起索引' : '快速定位' }}</button>
     <template v-if="IndexSetting?.Cars">
       <template v-for="(item, k) in __list(Cars)" :key="k">
@@ -74,7 +108,21 @@
     </template>
   </div>
 
-  <div class="car-grid" v-into="toView">
+  <div v-if="cfOn" class="car-grid">
+    <div v-if="currentNavtab == -2 && !(collectionlist?.length > 0)" class="empty-state">
+      <div class="empty-ico">★</div>
+      <div class="empty-title">还没有收藏的赛车</div>
+      <div class="empty-sub">进入赛车详情页，点亮底部的小星星即可收藏常看的赛车。</div>
+    </div>
+    <div v-else-if="!(cfList?.length > 0)" class="empty-state">
+      <div class="empty-title">没有符合条件的赛车</div>
+      <div class="empty-sub">换个类别，或者少选几个筛选条件。</div>
+    </div>
+    <template v-for="caritem in __list(cfList)" :key="'f' + caritem?.ID">
+      <div class="grid-cell" :id="'carf_' + caritem?.ID"><include-template name="caritem" /></div>
+    </template>
+  </div>
+  <div v-else class="car-grid" v-into="toView">
     <div v-if="currentNavtab == -2 && !(collectionlist?.length > 0)" class="empty-state">
       <div class="empty-ico">★</div>
       <div class="empty-title">还没有收藏的赛车</div>

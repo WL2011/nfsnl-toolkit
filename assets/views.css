@@ -967,3 +967,12 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
   .src-stage.reward { align-self: auto; }
   .src-loot-final { border-right: 0; padding-right: 0; }
 }
+
+/* ---- 赛车首页：排序和筛选 (assets/carfilter.js) ---- */
+.cf-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 12px 0 0; }
+.cf-bar .sf-k { width: auto; }
+.cf-btn.on { border-color: var(--accent); color: var(--accent-text, var(--accent)); }
+.cf-n { display: inline-block; min-width: 18px; margin-left: 6px; padding: 0 5px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+.cf-total { font-size: 13px; color: var(--text-2); display: inline-flex; align-items: center; gap: 4px; }
+.cf-total b { color: var(--text); }
+.cf-panel { margin: 10px 0 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
