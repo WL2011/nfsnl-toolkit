@@ -168,32 +168,6 @@
           </table>
         </div>
 
-        <div class="plan-sub">全程累计采购清单 <span class="muted">「已获得」取自上方材料记录</span></div>
-        <div class="plan-table">
-          <table v-if="plan.withOwned">
-            <thead><tr><th>材料</th><th class="r">需用</th><th class="r">关卡掉落</th><th class="r">已获得（用上）</th><th class="r">还要买</th><th class="r">单价</th><th class="r">小计</th></tr></thead>
-            <tbody>
-              <tr v-for="it in plan.items" :key="it.id" :class="{ dim: !it.buy }">
-                <td>{{ it.name }}</td><td class="r">{{ it.gross }}</td><td class="r">{{ it.free }}</td><td class="r">{{ it.used || 0 }}</td><td class="r owed"><b>{{ it.buy }}</b></td>
-                <td class="r">{{ it.unit == null ? '—' : it.unit.toLocaleString('zh-CN') }}</td>
-                <td class="r">{{ it.unit == null ? '—' : (it.buy * it.unit).toLocaleString('zh-CN') }}</td>
-              </tr>
-            </tbody>
-          </table>
-          <table v-else>
-            <thead><tr><th>材料</th><th class="r">需用</th><th class="r">关卡掉落</th><th class="r">须买</th><th class="r">单价</th><th class="r">小计</th><th class="r">已获得</th><th class="r">还要买</th></tr></thead>
-            <tbody>
-              <tr v-for="it in plan.items" :key="it.id" :class="{ dim: !it.buy }">
-                <td>{{ it.name }}</td><td class="r">{{ it.gross }}</td><td class="r">{{ it.free }}</td><td class="r"><b>{{ it.buy }}</b></td>
-                <td class="r">{{ it.unit == null ? '—' : it.unit.toLocaleString('zh-CN') }}</td>
-                <td class="r">{{ it.unit == null ? '—' : (it.buy * it.unit).toLocaleString('zh-CN') }}</td>
-                <td class="r">{{ it.idx != null ? (OwnedSEMaterials?.[it.idx] || 0) : '—' }}</td>
-                <td class="r owed">{{ Math.max(0, it.buy - (it.idx != null ? (OwnedSEMaterials?.[it.idx] || 0) : 0)) }}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
         <details class="plan-final">
           <summary>六件最终升到哪里</summary>
           <p class="note">从赛事原厂件起，低于下列目标层的材料槽依次装满并重建；到目标层只装列出的槽位。</p>
