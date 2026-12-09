@@ -4,6 +4,7 @@
  *  - 忽略大小写、空格和符号（gtr = GT-R，911gt3 = 911 GT3），英文允许 1 个字母的拼写错误
  *  - 按相关度排序，命中部分高亮
  *  - 稀有度 / 类别 / 标签筛选 + 排序；不输入关键词也能按筛选浏览全部赛车
+ *  - 标签「有系列赛」：车出现在系列赛（data/series.js 的 cars）里，不是小程序车辆数据里的字段，单独算
  *  - 最近搜索、最近查看；键盘 ↑↓ 选择、Enter 打开、Esc 清空；任意页面按 / 或 Ctrl/⌘+K 打开搜索
  */
 (function () {
@@ -28,8 +29,11 @@
     { cn: 'B.R.A.V.O.', en: 'B.R.A.V.O.', kw: 'bravo' },
   ];
   let SE = {}; // car id -> { type, name }
+  let SERIES = new Set(); // car ids that a car series (系列赛) gives
+  // a tag of car id: most are fields of the car data, 有系列赛 comes from the series list
+  const hasTag = (id, c, k) => (k === 'HasSeries' ? SERIES.has(String(id)) : !!c[k]);
   const TAGS = [
-    { k: 'HasSEs', t: '有特殊赛' }, { k: 'HasSePartData', t: '有零件数据' }, { k: 'Under', t: '地下赛用车' },
+    { k: 'HasSEs', t: '有特殊赛' }, { k: 'HasSeries', t: '有系列赛' }, { k: 'HasSePartData', t: '有零件数据' }, { k: 'Under', t: '地下赛用车' },
     { k: 'inPC', t: '金箱子' }, { k: 'crew', t: '车队箱' }, { k: 'CanWasteBuy', t: '废料兑换' }, { k: 'inVault', t: '保存库' },
   ];
   const SORTS = [{ v: 'rel', t: '相关度' }, { v: 'prd', t: 'PR 从高到低' }, { v: 'pra', t: 'PR 从低到高' }, { v: 'rar', t: '稀有度' }, { v: 'id', t: '游戏顺序' }];
@@ -148,7 +152,7 @@
       // English model name under the Chinese one, only when it actually differs
       alt: lm == 0 && norm(String(c.Name).slice(String(c.Name).indexOf(' ') + 1)) !== norm(n.slice(sp + 1)) ? highlight(String(c.Name).slice(String(c.Name).indexOf(' ') + 1), toks) : '',
       pr0: c.PR?.[0] || 0, pr1: c.PR?.[1] || 0,
-      tags: [...(SE[e.id] ? [SE_TYPES[SE[e.id].type]?.cn || '特殊赛'] : []), ...TAGS.filter(t => c[t.k] && !(t.k === 'HasSEs' && SE[e.id])).map(t => t.t)],
+      tags: [...(SE[e.id] ? [SE_TYPES[SE[e.id].type]?.cn || '特殊赛'] : []), ...TAGS.filter(t => hasTag(e.id, c, t.k) && !(t.k === 'HasSEs' && SE[e.id])).map(t => t.t)],
     };
   }
 
@@ -161,6 +165,7 @@
     const tr = window.__tr, faqs = (req('data/faqs.js').faqs || []).map(f => (tr ? Object.assign({}, f, { q: tr(f.q), a: tr(f.a), kw: (f.kw || []).map(tr) }) : f));
     SE = {};
     for (const src of [sesMod.sesX || {}, sesMod.ses || {}]) for (const k of Object.keys(src)) if (data.cars[k]) SE[k] = { type: src[k].Type, name: src[k].Name };
+    SERIES = new Set(((req('data/series.js') || {}).series || []).flatMap(x => x.cars || []).map(String));
     const seTypeList = SE_TYPES.map((t, i) => ({ v: i, cn: t.cn, en: t.en, n: Object.values(SE).filter(x => x.type === i).length })).filter(t => t.n);
     const cars = data.cars;
     const origStart = def.startsearch, origLoad = def.onLoad;
@@ -175,13 +180,13 @@
         origLoad && origLoad.call(this, o);
         buildIndex(cars, data.Types2052);
         this.setData({
-          tagList: TAGS.filter(t => Object.values(cars).some(c => c[t.k])),
+          tagList: TAGS.filter(t => Object.entries(cars).some(([id, c]) => hasTag(id, c, t.k))),
           history: wx.getStorageSync('searchHistory') || [],
           recent: this.recentRows(),
         });
         if (o && o.q) this.setQuery(decodeURIComponent(o.q));
       },
-      onShow() { if (INDEX) this.setData({ recent: this.recentRows(), tagList: TAGS.filter(t => Object.values(cars).some(c => c[t.k])) }); },
+      onShow() { if (INDEX) this.setData({ recent: this.recentRows(), tagList: TAGS.filter(t => Object.entries(cars).some(([id, c]) => hasTag(id, c, t.k))) }); },
       recentRows() {
         const lm = this.data.langMode;
         return (wx.getStorageSync('searchRecentCars') || []).map(id => INDEX.find(e => e.id == id)).filter(Boolean).map(e => row(e, lm, [], 0));
@@ -222,7 +227,7 @@
           const c = e.c;
           if (f.r.length && !f.r.includes(c.BPColor)) continue;
           if (f.t.length && !f.t.includes(c.Type)) continue;
-          if (f.g.length && !f.g.every(k => c[k])) continue;
+          if (f.g.length && !f.g.every(k => hasTag(e.id, c, k))) continue;
           if (f.s.length && !(SE[e.id] && f.s.includes(SE[e.id].type))) continue;
           const s = toks.length ? scoreCar(e, toks, compact) : 1;
           if (s > 0) list.push({ e, s });
