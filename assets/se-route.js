@@ -452,13 +452,16 @@ const SERoute = (() => {
     if (coarse && (!bestAll || bestAll.cost[0] > upper + EPS)) return { ...coarse, optimal: coarse.optimal && !searchCut, searchCut };
     if (!bestAll) return { error: '在现有积分货架、锁前奖励与星级下，找不到能过每道锁的六件升级路线；这不代表实际过不去。' };
     if (exact) polish(bestAll);
-    return report(base, gatesAll, L, bestAll, extra, mode, { shared, truncated: C.some(x => x.truncated) || searchCut, approx: exact && G > 1, extraAll: !!opts.extraAll });
+    return report(base, gatesAll, L, bestAll, extra, mode, { shared, truncated: C.some(x => x.truncated) || searchCut, approx: exact && G > 1, extraAll: !!opts.extraAll, pr: exact ? opts.pr : null });
   }
 
   /* ---------- turn the chosen routes into a purchase plan ---------- */
   // The optimum is found with "use purchased material as early as possible" routes. For the plan we re-time it lazily:
   // at each lock take, per axis, the cheapest-so-far pair of states between last lock's states and the optimal route's
   // states (so the rest of the optimal route is always still reachable). The final purchase total cannot exceed the optimum.
+  // With the exact PR formula (flags.pr, 2026-12-08) the three axes are chosen together: the cheapest-so-far states whose
+  // garage PR reaches this lock's wall, so each segment buys only what that lock needs. (Per-axis thresholds taken from
+  // the optimal route's own stats — what polish leaves in sol.pick — would just re-create its "buy early" states.)
   const leq = (s, t) => s.lv < t.lv || (s.lv === t.lv && (s.mask & ~t.mask) === 0);
   function report(base, gates, L, sol, extra, mode, flags) {
     const G = gates.length, sel = sol.sel, prices = base.prices;
@@ -468,12 +471,57 @@ const SERoute = (() => {
     const axesIx = AX.map((_, j) => L.map((l, i) => AX.indexOf(l[0].attr) === j ? i : -1).filter(i => i >= 0));
     const allowed = (i, s, star) => { for (let lv = 0; lv < s.lv; lv++) if (!L[i][lv].canUp || star < L[i][lv].star) return false; return true; };
     const bought = {}, history = []; let prev = null;
+    const axisMats = axesIx.map(ix => { const ms = new Set(); for (const i of ix) L[i].forEach(lv => lv.slots.forEach(s => ms.add(s.m))); return [...ms]; });
+    // states of all six parts at lock g: least shop spending so far (then fees, then the lowest PR) with PR >= the wall.
+    // Spending splits by axis (each part has its own materials; shared materials -> fall back to the per-axis rule), so
+    // per axis keep the Pareto front of (spending, stat) over its two parts' states, then walk the three fronts.
+    function lazyLock(g, free, cand) {
+      if (flags.shared && flags.shared.length) return null;
+      const cs = gates[g].cs, wall = gates[g].wall;
+      const fronts = [0, 1, 2].map(j => {
+        const [ia, ib] = axesIx[j], A = cand(ia), B = cand(ib), list = [];
+        for (const a of A) for (const b of B) {
+          let spend = 0;
+          for (const m of axisMats[j]) {
+            const short = Math.max(0, (a.req[m] || 0) + (b.req[m] || 0) - (free[m] || 0));
+            spend += Math.max(short, bought[m] || 0) * (prices[m] ?? 1e12);
+          }
+          list.push({ a, b, spend, fees: a.fees + b.fees, stat: project(cs[j], a.value + b.value) });
+        }
+        list.sort((x, y) => x.spend - y.spend || y.stat - x.stat || x.fees - y.fees);
+        const keep = [];
+        for (const x of list) if (!keep.length || x.stat > keep[keep.length - 1].stat + 1e-9) keep.push(x);
+        return keep;
+      });
+      if (fronts.some(f => !f.length)) return null;
+      const [F0, F1, F2] = fronts, pass = (x, y, z) => flags.pr([x.stat, y.stat, z.stat]) >= wall;
+      let best = null;
+      const better = k => !best || k[0] < best.key[0] - EPS || (Math.abs(k[0] - best.key[0]) <= EPS && (k[1] < best.key[1] - EPS || (Math.abs(k[1] - best.key[1]) <= EPS && k[2] < best.key[2])));
+      for (const x of F0) {
+        if (best && x.spend + F1[0].spend + F2[0].spend > best.key[0] + EPS) break;
+        // fronts rise in stat as spending rises, so the cheapest passing z only moves down as y rises (two pointers)
+        let k = F2.length;
+        for (const y of F1) {
+          if (best && x.spend + y.spend + F2[0].spend > best.key[0] + EPS) break;
+          while (k > 0 && pass(x, y, F2[k - 1])) k--;
+          if (k === F2.length) continue;
+          const z = F2[k], key = [x.spend + y.spend + z.spend, x.fees + y.fees + z.fees, flags.pr([x.stat, y.stat, z.stat])];
+          if (better(key)) best = { key, picks: [x, y, z] };
+        }
+      }
+      if (!best) return null;
+      const out = [];
+      best.picks.forEach((p, j) => { out[axesIx[j][0]] = p.a; out[axesIx[j][1]] = p.b; });
+      return out;
+    }
     for (let g = 0; g < G; g++) {
       const free = freeAt(g), cap = R(g), pick = sol.pick[g], cur = [];
       const spend = req => { let v = 0; for (const m in req) { const short = Math.max(0, req[m] - (free[m] || 0)); v += Math.max(short, bought[m] || 0) * (prices[m] ?? 1e12); } return v; };
-      for (let j = 0; j < 3; j++) {
+      const cand = i => fin[i].filter(s => leq(s, cap[i]) && (!prev || leq(prev[i], s)) && allowed(i, s, gates[g].star));
+      const joint = flags.pr ? lazyLock(g, free, cand) : null;
+      if (joint) joint.forEach((s, i) => { cur[i] = s; });
+      else for (let j = 0; j < 3; j++) {
         const [ia, ib] = axesIx[j], thr = need(gates[g].cs[j], pick[j]);
-        const cand = i => fin[i].filter(s => leq(s, cap[i]) && (!prev || leq(prev[i], s)) && allowed(i, s, gates[g].star));
         let best = null;
         for (const a of cand(ia)) for (const b of cand(ib)) {
           if (a.value + b.value < thr - 1e-9) continue;
