@@ -78,7 +78,7 @@
       <tr v-if="caritem?.Max6Star?.[0]" class="sub"><th class="lbl">六满</th><td>{{ caritem.Max6Star[0] }}</td><td>{{ caritem.Max6Star[1] }}</td><td>{{ caritem.Max6Star[2] }}</td><td class="pr">{{ caritem?.Max5Star ? caritem?.PR3?.[1] : caritem?.PR3?.[0] }}</td></tr>
       <tr v-if="caritem?.Max7Star?.[0]" class="sub"><th class="lbl">七满</th><td>{{ caritem.Max7Star[0] }}</td><td>{{ caritem.Max7Star[1] }}</td><td>{{ caritem.Max7Star[2] }}</td><td class="pr">{{ caritem?.Max7Star ? caritem?.PR3?.[2] : caritem?.PR3?.[1] }}</td></tr>
       <tr class="max"><th class="lbl">满星</th><td>{{ caritem?.Max?.[0] || '' }}</td><td>{{ caritem?.Max?.[1] || '' }}</td><td>{{ caritem?.Max?.[2] || '' }}</td><td class="pr">{{ caritem?.PR?.[1] || '' }}</td></tr>
-      <tr class="tuned"><th class="lbl">满调</th><td>{{ caritem?.Tuned?.[0] || '' }}</td><td>{{ caritem?.Tuned?.[1] || '' }}</td><td>{{ caritem?.Tuned?.[2] || '' }}</td><td class="pr">{{ caritem?.PR?.[2] || '' }}</td></tr>
+      <tr v-if="caritem?.Type >= 3" class="tuned"><th class="lbl">满调</th><td>{{ caritem?.Tuned?.[0] || '' }}</td><td>{{ caritem?.Tuned?.[1] || '' }}</td><td>{{ caritem?.Tuned?.[2] || '' }}</td><td class="pr">{{ caritem?.PR?.[2] || '' }}</td></tr>
     </tbody>
   </table>
 </article>
