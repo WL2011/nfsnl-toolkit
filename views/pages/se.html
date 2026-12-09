@@ -16,7 +16,8 @@
           <span class="se-brand">{{ functions.getCarBrand(langMode, caritem || {}) }}</span>
           <span class="se-name">{{ functions.getCarName(langMode, caritem || {}) }}</span>
         </div>
-        <button type="button" class="gan-btn" :class="{ on: Ganging }" @click="__e($event, 'StartRace', {}, 'view', 'StartRace')">
+        <!-- noGan: old events rebuilt from game data (data/overrides.json ses) have no parts planner -->
+        <button v-if="!se_item?.noGan" type="button" class="gan-btn" :class="{ on: Ganging }" @click="__e($event, 'StartRace', {}, 'view', 'StartRace')">
           {{ Ganging ? '正在肝 →' : '肝它！' }}
         </button>
       </div>
