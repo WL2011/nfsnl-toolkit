@@ -28,6 +28,20 @@
     </div>
   </div>
 
+  <div v-if="kitDrops" class="kit-drops">
+    <span class="kd-k">套件掉落</span>
+    <span class="kd-all">每种各掉 1 个</span>
+    <span class="kd-sep"></span>
+    <template v-if="kitDrops.length">
+      <span class="kd-k2">第二次掉落</span>
+      <span v-for="k in kitDrops" :key="k.idx" class="kd-item">
+        <img class="kd-img" :src="newOldMode == 0 ? (ImageUrl + 'materialimgs_new/' + k.idx + '.gif') : (ImageUrl + 'materialimgs/' + k.idx + '.png')" alt="">
+        <b>{{ k.name }}</b><span class="kd-when">第 {{ k.day }} 天第 {{ k.race }} 场</span>
+      </span>
+    </template>
+    <span v-else class="kd-none">没有第二次掉落的套件</span>
+  </div>
+
   <div class="v-section-title">零件目标</div>
   <div class="aim-row">
     <button v-if="planOn" type="button" class="aim aim-cheap" :class="{ on: SESelectedPartMode == 'cheap', off: aimState == 'err' }"

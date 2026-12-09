@@ -596,6 +596,15 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .gt b { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .gt.credit { background: var(--accent-soft); color: var(--accent-text); }
 .gan-actions { display: flex; gap: 8px; }
+.kit-drops { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; font-size: 13px; }
+.kit-drops .kd-k { font-weight: 700; color: var(--m-k); }
+.kit-drops .kd-all, .kit-drops .kd-when { color: var(--text-3); font-size: 12px; }
+.kit-drops .kd-sep { width: 1px; height: 16px; background: var(--border); }
+.kit-drops .kd-k2 { font-weight: 650; color: var(--text-2); }
+.kit-drops .kd-item { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--surface-2); }
+.kit-drops .kd-item b { font-weight: 650; }
+.kit-drops .kd-img { width: 26px; height: 26px; object-fit: contain; }
+.kit-drops .kd-none { color: var(--text-2); }
 .aim-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .aim { border: 1.5px solid var(--border); background: var(--surface); border-radius: 14px; padding: 12px 14px; cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 4px; transition: border-color .15s, box-shadow .15s; }
 .aim:hover { border-color: var(--r, var(--r-common)); }

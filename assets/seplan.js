@@ -9,6 +9,7 @@
  *    smartPlan；选它时下方采购清单也按智能方案算
  *  - 「不买」：材料格上可以把某种材料标成不买（比如商店刷不出、不想花金条），零件目标和采购清单都按这种材料限购 0
  *    重算；按赛事存在 SENoteMulti[id].nb（跟着跨设备同步）
+ *  - 顶部「套件掉落」：六种套件每个赛事都各掉 1 个；这里列出第二次掉落的是哪几种、在第几天第几场（有的赛事没有）
  * 求解在 Web Worker（assets/se-worker.js）里跑，结果按参数缓存在浏览器里（localStorage，按最近使用保留约 200 个）：
  *    重进网站、参数没变就直接用存着的；记录材料后就地更新的方案也按新参数存下来；算不出的结果也存（换数据或求解器版本
  *    才失效，旧版本的结果在写入时清掉）。数据：data/seplan/（tools/seplan.js 生成）
@@ -85,7 +86,7 @@
     const orig = { onLoad: def.onLoad };
     Object.assign(def.data, {
       planOn: false, planVers: [], planVer: 0, planGates: [], planGate: 0, planMode: 'shop', planScope: 'route', planOwned: true, planSmart: false, planBusy: false, plan: null,
-      aimState: '', aimPlan: null, smartState: '', aimSmart: null, tierPR: null, need: {}, dropOf: {}, boardExtra: [], nobuy: {}, nobuyText: '',
+      kitDrops: null, aimState: '', aimPlan: null, smartState: '', aimSmart: null, tierPR: null, need: {}, dropOf: {}, boardExtra: [], nobuy: {}, nobuyText: '',
     });
     const origUnload = def.onUnload;
     def.onUnload = function () {
@@ -99,6 +100,7 @@
         orig.onLoad.call(this, o);
         if (!this.data.se_item) return;
         this.loadNobuy(id && notes[id] && notes[id].nb);
+        this.kitDropsInit();
         this.fixAim();
         // of the mini program's aims only 全紫 4 (second to last) is shown; a saved 全紫 5 or older aim becomes the smart plan
         if (savedAim === 'cheap' || savedAim === 'smart') this.setAim(savedAim, true); // the original onLoad resets unknown aims and saves that, so save it back
@@ -131,6 +133,22 @@
           const k = (wx.getStorageSync('SEPlanVer') || {})[id], v = (this.vers || []).findIndex(x => x.k === k);
           if (v >= 0 && v !== this.data.planVer) this.useVersion(v);
         }
+      },
+      // ---- kit drops ------------------------------------------------------------------------
+      // se_item.drops[day][race] = material slot of that race's drop (101-106 = the six upgrade kits). Every event drops
+      // each kit once; kitDrops = the kits dropped a second time, with the race of that second drop ([] = none)
+      kitDropsInit() {
+        const d = this.data, drops = d.se_item && d.se_item.drops;
+        if (!Array.isArray(drops)) { this.setData({ kitDrops: null }); return; }
+        const names = (d.materials || [])[d.newOldMode] || {}, key = 'name' + ((d.langIDs || [])[d.langMode] ?? '');
+        const seen = {}, out = [];
+        drops.forEach((day, di) => (day || []).forEach((x, ri) => {
+          if (!(x > 100 && x < 107)) return;
+          seen[x] = (seen[x] || 0) + 1;
+          if (seen[x] === 2) out.push({ idx: x, day: di + 1, race: ri + 1, name: (names[x] && names[x][key]) || '' });
+        }));
+        out.sort((a, b) => a.idx - b.idx);
+        this.setData({ kitDrops: out });
       },
       // ---- 不买 -----------------------------------------------------------------------------
       // slots marked 不买 (never bought in the shop): { slot: true } on the page, [slot…] in SENoteMulti[id].nb
