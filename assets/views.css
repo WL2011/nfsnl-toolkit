@@ -598,7 +598,7 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .gan-actions { display: flex; gap: 8px; }
 .kit-drops { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; padding: 10px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; font-size: 13px; }
 .kit-drops .kd-k { font-weight: 700; color: var(--m-k); }
-.kit-drops .kd-all, .kit-drops .kd-when { color: var(--text-3); font-size: 12px; }
+.kit-drops .kd-when { color: var(--text-3); font-size: 12px; }
 .kit-drops .kd-sep { width: 1px; height: 16px; background: var(--border); }
 .kit-drops .kd-k2 { font-weight: 650; color: var(--text-2); }
 .kit-drops .kd-item { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--surface-2); }
