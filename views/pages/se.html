@@ -30,11 +30,17 @@
           <button type="button" class="mini-toggle" title="切换新/旧版材料图标" @click="__e($event, 'ToggleNewOld', {}, 'view', '')">材料图 {{ newOldDisplays?.[newOldMode] }}</button>
         </span>
       </div>
-      <div class="se-kits">
-        <span class="kits-k">购买套件</span>
-        <template v-for="(k, n) in [101, 102, 103, 104, 105, 106]" :key="n">
-          <span v-if="materialsCount?.[k] == 1" class="kit">{{ materials?.[newOldMode]?.[k]?.['name' + langIDs?.[langMode]] }}</span>
+      <!-- 掉落套件: kits dropped a second time (each kit drops once in every event), as on the parts planner (assets/seplan.js) -->
+      <div v-if="kitDrops" class="se-kits">
+        <span class="kits-k">掉落套件</span>
+        <template v-if="kitDrops.length">
+          <span class="kd-k2">第二次掉落</span>
+          <span v-for="k in kitDrops" :key="k.idx" class="kd-item">
+            <img class="kd-img" :src="newOldMode == 0 ? (ImageUrl + 'materialimgs_new/' + k.idx + '.gif') : (ImageUrl + 'materialimgs/' + k.idx + '.png')" alt="">
+            <b>{{ k.name }}</b><span class="kd-when">第 {{ k.day }} 天第 {{ k.race }} 场</span>
+          </span>
         </template>
+        <span v-else class="kd-none">没有第二次掉落的套件</span>
       </div>
 
       <div class="bp-block">

@@ -79,7 +79,31 @@
   const withNote = (k, r) => (r.error && NOTES[k] ? { ...r, error: r.error + ' ' + NOTES[k] } : r);
   const fmtDate = t => { if (!t) return ''; const d = new Date(t * 1000); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
 
+  // kits dropped a second time (every event drops each of the six kits once): se_item.drops[day][race] = material slot,
+  // 101-106 = the kits. [] = none, null = no drop data. Shared by the parts planner and the SE page (掉落套件).
+  function kitDropsOf(d) {
+    const drops = d.se_item && d.se_item.drops;
+    if (!Array.isArray(drops)) return null;
+    const names = (d.materials || [])[d.newOldMode] || {}, key = 'name' + ((d.langIDs || [])[d.langMode] ?? '');
+    const seen = {}, out = [];
+    drops.forEach((day, di) => (day || []).forEach((x, ri) => {
+      if (!(x > 100 && x < 107)) return;
+      seen[x] = (seen[x] || 0) + 1;
+      if (seen[x] === 2) out.push({ idx: x, day: di + 1, race: ri + 1, name: (names[x] && names[x][key]) || '' });
+    }));
+    return out.sort((a, b) => a.idx - b.idx);
+  }
+
   window.__pagePatches = window.__pagePatches || [];
+  // 特殊赛信息: 掉落套件 (replaces the mini program's 购买套件 row)
+  window.__pagePatches.push(function (defs) {
+    const def = defs['pages/se/se'];
+    if (!def) return;
+    def.data.kitDrops = null;
+    const onLoad = def.onLoad, newOld = def.ToggleNewOld;
+    def.onLoad = function (o) { const r = onLoad && onLoad.call(this, o); this.setData({ kitDrops: kitDropsOf(this.data) }); return r; };
+    if (newOld) def.ToggleNewOld = function (e) { const r = newOld.call(this, e); this.setData({ kitDrops: kitDropsOf(this.data) }); return r; };
+  });
   window.__pagePatches.push(function (defs) {
     const def = defs[ROUTE];
     if (!def) return;
@@ -137,19 +161,7 @@
       // ---- kit drops ------------------------------------------------------------------------
       // se_item.drops[day][race] = material slot of that race's drop (101-106 = the six upgrade kits). Every event drops
       // each kit once; kitDrops = the kits dropped a second time, with the race of that second drop ([] = none)
-      kitDropsInit() {
-        const d = this.data, drops = d.se_item && d.se_item.drops;
-        if (!Array.isArray(drops)) { this.setData({ kitDrops: null }); return; }
-        const names = (d.materials || [])[d.newOldMode] || {}, key = 'name' + ((d.langIDs || [])[d.langMode] ?? '');
-        const seen = {}, out = [];
-        drops.forEach((day, di) => (day || []).forEach((x, ri) => {
-          if (!(x > 100 && x < 107)) return;
-          seen[x] = (seen[x] || 0) + 1;
-          if (seen[x] === 2) out.push({ idx: x, day: di + 1, race: ri + 1, name: (names[x] && names[x][key]) || '' });
-        }));
-        out.sort((a, b) => a.idx - b.idx);
-        this.setData({ kitDrops: out });
-      },
+      kitDropsInit() { this.setData({ kitDrops: kitDropsOf(this.data) }); },
       // ---- 不买 -----------------------------------------------------------------------------
       // slots marked 不买 (never bought in the shop): { slot: true } on the page, [slot…] in SENoteMulti[id].nb
       loadNobuy(list) {
