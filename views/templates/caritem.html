@@ -21,7 +21,8 @@
     <img v-if="caritem?.Under" class="cc-badge" src="img/icon20_rival.png" title="有地下赛指定用车" alt="">
     <img v-if="caritem?.inPC" class="cc-badge" src="img/icon20_premiumcrate.png" title="码头金箱子里能开到" alt="">
     <img v-if="caritem?.HasSEs" class="cc-badge" src="img/icon20_se.png" title="有特殊赛" alt="">
-    <img v-if="caritem?.HasSEs && !caritem?.inVault && caritem?.ID != 31" class="cc-badge" src="img/fb.png" title="可能出现在未来闪回列表中" alt="">
+    <!-- no flashback mark for cars whose SE data is gone from the game (31 LaFerrari, 28 Hoonicorn): they will not return -->
+    <img v-if="caritem?.HasSEs && !caritem?.inVault && caritem?.ID != 31 && caritem?.ID != 28" class="cc-badge" src="img/fb.png" title="可能出现在未来闪回列表中" alt="">
     <img v-if="caritem?.hasNeon" class="cc-badge" src="img/icon20_neon.png" title="可设置霓虹灯改装" alt="">
     <img v-if="caritem?.inVault" class="cc-badge" src="img/vault.png" title="出现在保存库赛事中" alt="">
     <img v-if="caritem?.HasSePartData" class="cc-badge" src="img/flag.gif" title="收录了特殊赛详细信息" alt="">

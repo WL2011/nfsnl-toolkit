@@ -976,3 +976,24 @@ th.m-g, th.m-u, th.m-k { font-weight: 700; }
 .cf-total { font-size: 13px; color: var(--text-2); display: inline-flex; align-items: center; gap: 4px; }
 .cf-total b { color: var(--text); }
 .cf-panel { margin: 10px 0 0; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+
+/* ---- 特殊赛提车排行 (assets/serank.js) ---- */
+.rk-intro { margin-top: 0; }
+.rk-filters { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+.rk-filters .rk-k2 { width: auto; margin-left: 10px; }
+.rk-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.rk-table th.on { color: var(--accent-text, var(--accent)); }
+.rk-table th, .rk-table td { text-align: left; padding: 6px 10px; }
+.rk-table th.r, .rk-table td.r { text-align: right; font-variant-numeric: tabular-nums; }
+.rk-row { cursor: pointer; }
+.rk-row:hover td { background: var(--surface-2); }
+.rk-n { color: var(--text-3); font-variant-numeric: tabular-nums; width: 34px; }
+.rk-car { white-space: nowrap; border-left: 3px solid var(--r, transparent); }
+.rk-brand { color: var(--text-3); font-size: 12px; }
+.rk-ev { white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.rk-tags { white-space: nowrap; }
+.rk-tag { display: inline-block; font-size: 11px; line-height: 1.6; padding: 0 6px; border-radius: 5px; margin-right: 4px; background: var(--surface-2); color: var(--text-2); }
+.rk-tag.fast { background: color-mix(in srgb, #f5b301 18%, var(--surface)); color: #9a6b00; }
+.rk-tag.waste { background: color-mix(in srgb, #22a06b 14%, var(--surface)); color: #17794f; }
+.rk-tag.series { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); color: var(--accent-text, var(--accent)); }
+.rk-more { margin: 12px 0; text-align: center; }

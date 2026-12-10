@@ -46,6 +46,9 @@ window.__APPCFG__ = {
   },
   "pages/separtsnotes/separtsnotes": {
    "title": ""
+  },
+  "pages/serank/serank": {
+   "title": "特殊赛提车排行"
   }
  }
 };

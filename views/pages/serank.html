@@ -1,0 +1,102 @@
+<!--
+  特殊赛提车排行 (pages/serank/serank) — a page of this site only (no mini program original). Logic: assets/serank.js.
+-->
+<div class="v-page v-serank">
+  <p class="note rk-intro">每个特殊赛过<b>最后一道锁</b>最少要在商店花多少，和采购清单用同一个求解器、按游戏车库 PR 公式算，不算已获得的材料。点一行打开那个特殊赛。</p>
+
+  <div class="sf rk-filters">
+    <div class="sf-row">
+      <span class="sf-k">排序</span>
+      <div class="seg sm">
+        <button type="button" class="seg-item" :class="{ on: set.by == 'shop' }" @click="__e($event, 'setOpt', { k: 'by', v: 'shop' }, 'view', '')">商店采购</button>
+        <button type="button" class="seg-item" :class="{ on: set.by == 'total' }" @click="__e($event, 'setOpt', { k: 'by', v: 'total' }, 'view', '')">总积分</button>
+      </div>
+    </div>
+    <div class="sf-row">
+      <span class="sf-k">版本</span>
+      <div class="seg sm">
+        <button type="button" class="seg-item" :class="{ on: set.kind == 'vault' }" @click="__e($event, 'setOpt', { k: 'kind', v: 'vault' }, 'view', '')">保存库</button>
+        <button type="button" class="seg-item" :class="{ on: set.kind == 'live' }" @click="__e($event, 'setOpt', { k: 'kind', v: 'live' }, 'view', '')">限时赛</button>
+        <button type="button" class="seg-item" :class="{ on: set.kind == 'all' }" @click="__e($event, 'setOpt', { k: 'kind', v: 'all' }, 'view', '')">全部</button>
+      </div>
+      <button type="button" class="sf-chip" :class="{ on: set.one }" title="一辆车有好几个版本时只算最新的那个" @click="__e($event, 'toggleOne', {}, 'view', '')">每辆车只算最新版本</button>
+    </div>
+    <div class="sf-row">
+      <span class="sf-k">分类</span>
+      <div class="seg sm">
+        <button type="button" class="seg-item" :class="{ on: !set.cat }" @click="__e($event, 'setOpt', { k: 'cat', v: '' }, 'view', '')">全部</button>
+        <button type="button" class="seg-item" :class="{ on: set.cat == 'story' }" @click="__e($event, 'setOpt', { k: 'cat', v: 'story' }, 'view', '')">剧情</button>
+        <button type="button" class="seg-item" :class="{ on: set.cat == 'bounty' }" @click="__e($event, 'setOpt', { k: 'cat', v: 'bounty' }, 'view', '')">赏金</button>
+      </div>
+      <template v-if="set.cat == 'bounty'">
+        <button v-for="n in tierList" :key="n" type="button" class="sf-chip" :class="{ on: set.tiers.includes(n) }" @click="__e($event, 'toggleOpt', { k: 'tiers', v: n }, 'view', '')">档位 {{ n }}</button>
+      </template>
+    </div>
+    <div class="sf-row">
+      <span class="sf-k">天数</span>
+      <button v-for="d in dayList" :key="d" type="button" class="sf-chip" :class="{ on: set.days.includes(d) }" @click="__e($event, 'toggleOpt', { k: 'days', v: d }, 'view', '')">{{ d }} 天</button>
+    </div>
+    <div class="sf-row">
+      <span class="sf-k">类别</span>
+      <button v-for="(t, i) in __list(typeNames)" :key="i" type="button" class="sf-chip" :class="{ on: set.types.includes(i) }" @click="__e($event, 'toggleOpt', { k: 'types', v: i }, 'view', '')"><img :src="'img/cartype' + (i + 1) + '.gif'" alt="">{{ t }}</button>
+    </div>
+    <div class="sf-row">
+      <span class="sf-k">稀有度</span>
+      <button v-for="(t, i) in __list(rarityNames)" :key="i" type="button" class="sf-chip" :class="['r-' + BPColors?.[i], { on: set.rar.includes(i) }]" @click="__e($event, 'toggleOpt', { k: 'rar', v: i }, 'view', '')"><i class="sf-dot"></i>{{ t }}</button>
+    </div>
+    <div class="sf-row">
+      <span class="sf-k">快车道</span>
+      <div class="seg sm">
+        <button type="button" class="seg-item" :class="{ on: set.fast == 'show' }" @click="__e($event, 'setOpt', { k: 'fast', v: 'show' }, 'view', '')">显示</button>
+        <button type="button" class="seg-item" :class="{ on: set.fast == 'hide' }" @click="__e($event, 'setOpt', { k: 'fast', v: 'hide' }, 'view', '')">排除</button>
+        <button type="button" class="seg-item" :class="{ on: set.fast == 'only' }" @click="__e($event, 'setOpt', { k: 'fast', v: 'only' }, 'view', '')">只看</button>
+      </div>
+      <span class="sf-k rk-k2">废料车</span>
+      <div class="seg sm">
+        <button type="button" class="seg-item" :class="{ on: set.waste == 'show' }" @click="__e($event, 'setOpt', { k: 'waste', v: 'show' }, 'view', '')">显示</button>
+        <button type="button" class="seg-item" :class="{ on: set.waste == 'hide' }" @click="__e($event, 'setOpt', { k: 'waste', v: 'hide' }, 'view', '')">排除</button>
+        <button type="button" class="seg-item" :class="{ on: set.waste == 'only' }" @click="__e($event, 'setOpt', { k: 'waste', v: 'only' }, 'view', '')">只看</button>
+      </div>
+      <span class="sf-k rk-k2">系列赛</span>
+      <div class="seg sm">
+        <button type="button" class="seg-item" :class="{ on: set.series == 'all' }" @click="__e($event, 'setOpt', { k: 'series', v: 'all' }, 'view', '')">不限</button>
+        <button type="button" class="seg-item" :class="{ on: set.series == 'only' }" @click="__e($event, 'setOpt', { k: 'series', v: 'only' }, 'view', '')">只看有系列赛</button>
+      </div>
+    </div>
+  </div>
+
+  <div v-if="state == 'busy'" class="plan-busy"><span class="spinner"></span>正在加载排行…</div>
+  <div v-else-if="state == 'err'" class="plan-err">{{ error }}</div>
+  <template v-else>
+    <div class="sr-bar">
+      <div class="sr-count"><b>{{ total }}</b> 个特殊赛<template v-if="shown < total">，显示前 <b>{{ shown }}</b> 个</template>
+        <button type="button" class="link-btn" @click="__e($event, 'reset', {}, 'view', '')">恢复默认筛选</button>
+      </div>
+    </div>
+    <div v-if="!rows.length" class="empty-state small"><div class="empty-title">没有符合条件的特殊赛</div><div class="empty-sub">少选几个筛选条件试试。</div></div>
+    <div v-else class="tbl-wrap rk-wrap">
+      <table class="data-table rk-table">
+        <thead><tr><th class="r">#</th><th>赛车</th><th>赛事</th><th>分组</th><th class="r">天数</th><th class="r">最后一道锁</th><th class="r" :class="{ on: set.by == 'shop' }">商店采购</th><th class="r" :class="{ on: set.by == 'total' }">总积分</th><th>标签</th></tr></thead>
+        <tbody>
+          <tr v-for="r in rows" :key="r.f" class="rk-row" @click="__e($event, 'open', { id: r.id }, 'view', '')">
+            <td class="r rk-n">{{ r.rank }}</td>
+            <td class="rk-car" :class="'r-' + BPColors?.[r.BPColor]"><span class="rk-brand">{{ r.brand }}</span> <b>{{ r.name }}</b></td>
+            <td class="rk-ev">{{ r.type }}<span v-if="r.ev && r.ev != r.type" class="muted"> · {{ r.ev }}</span></td>
+            <td class="nowrap">{{ r.group }}</td>
+            <td class="r">{{ r.days || '' }}</td>
+            <td class="r nowrap">{{ r.wall }} <span class="muted">{{ r.star }}★</span></td>
+            <td class="r"><b v-if="set.by == 'shop'">{{ r.shop.toLocaleString('zh-CN') }}</b><template v-else>{{ r.shop.toLocaleString('zh-CN') }}</template></td>
+            <td class="r"><b v-if="set.by == 'total'">{{ r.totalCost != null ? r.totalCost.toLocaleString('zh-CN') : '—' }}</b><template v-else>{{ r.totalCost != null ? r.totalCost.toLocaleString('zh-CN') : '—' }}</template></td>
+            <td class="rk-tags">
+              <span v-if="r.fast" class="rk-tag fast">快车道</span>
+              <span v-if="r.waste" class="rk-tag waste">废料车</span>
+              <span v-if="r.series" class="rk-tag series" :title="r.series.join('、')">系列赛</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div v-if="total > 50" class="rk-more"><button type="button" class="chip-btn" @click="__e($event, 'showAll', {}, 'view', '')">{{ set.all ? '只看前 50 个' : '显示全部 ' + total + ' 个' }}</button></div>
+    <p class="note">只看最后一道锁：它之前各关的必得材料都已扣除，不管前面的锁怎么过；按「每道锁都要过」算通常会更贵一些，具体见各特殊赛的零件计算器。档位是保存库里赏金分类的 1 新手、2 路人、3 职业车手、4 专家、5 大师。</p>
+  </template>
+</div>
