@@ -538,6 +538,11 @@ fs.writeFileSync(path.join(GEN, 'legacy.css'), cssOut);
 // activity version is skipped when the mini program has that version or an SE (type 0) starting on the same day.
 const OVR_FILE = path.join(ROOT, 'data', 'overrides.json');
 const ovr = fs.existsSync(OVR_FILE) ? JSON.parse(fs.readFileSync(OVR_FILE, 'utf8')) : {};
+// local images in overrides (img/...) get ?v=<content hash>, so a replaced picture is not served from the browser / CDN cache
+const coverUrls = m => Object.fromEntries(Object.entries(m).filter(([k]) => !k.startsWith('_')).map(([k, u]) => {
+  const f = path.join(ROOT, u);
+  return [k, /^img\//.test(u) && fs.existsSync(f) ? u + '?v=' + require('crypto').createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8) : u];
+}));
 const noMeta = o => JSON.stringify(o || [], (k, v) => (k.startsWith('_') ? undefined : v));
 const OVR_KEY = 'var key=function(s){return String(s).toUpperCase().replace(/[^A-Z0-9]/g,"")};';
 // car given by id or by Name (exact, else the first mini program name that contains it)
@@ -572,7 +577,7 @@ const DATA_INJECT = {
     + `acts.slice().reverse().forEach(function(a){var se=a.acts.filter(function(x){return x.type===0}).map(function(x){return x.Date});`
     + `if(ex.activity.some(function(v){return v.ver===a.ver||v.acts.some(function(x){return x.type===0&&se.indexOf(x.Date)>=0})}))return;`
     + `ex.activity.unshift({ver:a.ver,acts:a.acts.map(function(x){return x.cars===undefined?x:Object.assign({},x,{cars:res(x.cars)})})})})`
-    + `;(function(c){ex.seCovers={};Object.keys(c).forEach(function(k){var id=/^[0-9]+$/.test(k)?+k:res(k);if(id!==undefined)ex.seCovers[id]=c[k]})})(${JSON.stringify(ovr.seCovers || {})})`
+    + `;(function(c){ex.seCovers={};Object.keys(c).forEach(function(k){var id=/^[0-9]+$/.test(k)?+k:res(k);if(id!==undefined)ex.seCovers[id]=c[k]})})(${JSON.stringify(coverUrls(ovr.seCovers || {}))})`
     + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.sesNew || {})))},${noMeta(ovr.activity)});`,
   // game version notes the mini program does not have yet, put before the existing ones (the list is newest first);
   // versinfoCut: sentences to remove from a version's notes, then the trailing blank lines
