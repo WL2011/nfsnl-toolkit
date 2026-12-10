@@ -559,11 +559,13 @@ const DATA_INJECT = {
   // runs); they replace a sesX stub.
   // sesX: SEs known only by name and length (no stage data yet), so lists show "7 天『name』" without an SE page
   // SEType: the mini program's list stops at Crew Trials (5); B.R.A.V.O. events are Type 6
-  'data/ses.js': `;(function(ex,full,list){${OVR_RES}if(ex.SEType&&ex.SEType.length===6)ex.SEType.push("B.R.A.V.O.");`
+  // sesFix: field fixes on an SE entry by car id (e.g. PR locks the mini program left at 0), from the game data
+  'data/ses.js': `;(function(ex,full,list,fix){${OVR_RES}if(ex.SEType&&ex.SEType.length===6)ex.SEType.push("B.R.A.V.O.");`
     + `full.forEach(function(s){var id=res(s.car);if(id===undefined||(ex.ses[id]&&!s.replace))return;var e=Object.assign({},s);delete e.car;delete e.replace;ex.ses[id]=e;delete ex.sesX[id]});`
     + `list.forEach(function(s){var id=res(s.car);if(id===undefined||ex.ses[id]||ex.sesX[id])return;`
     + `ex.sesX[id]={Type:s.Type,Name:s.Name,drops:Array.apply(null,Array(s.days)).map(function(_,i){return i+1})}})`
-    + `})(module.exports,${noMeta(ovr.ses)},${noMeta(ovr.sesX)});`,
+    + `;Object.keys(fix).forEach(function(k){var id=/^[0-9]+$/.test(k)?+k:res(k);if(id!==undefined&&ex.ses[id])Object.assign(ex.ses[id],fix[k])})`
+    + `})(module.exports,${noMeta(ovr.ses)},${noMeta(ovr.sesX)},${JSON.stringify(JSON.parse(noMeta(ovr.sesFix || {})))});`,
   'data/activity.js': `;(function(ex,sn,acts){${OVR_RES}`
     + `Object.keys(sn).forEach(function(v){var o=sn[v];if(Object.keys(ex.sesNew).some(function(k){return ex.sesNew[k].Date===o.Date}))return;`
     + `ex.sesNew[v]={Date:o.Date,events:o.events.map(function(e){return{Date:e.Date,events:res(e.events)}})}});`
