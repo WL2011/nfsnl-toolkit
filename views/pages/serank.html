@@ -16,7 +16,7 @@
       <span class="sf-k">版本</span>
       <div class="seg sm">
         <button type="button" class="seg-item" :class="{ on: set.kind == 'vault' }" @click="__e($event, 'setOpt', { k: 'kind', v: 'vault' }, 'view', '')">保存库</button>
-        <button type="button" class="seg-item" :class="{ on: set.kind == 'live' }" @click="__e($event, 'setOpt', { k: 'kind', v: 'live' }, 'view', '')">限时赛</button>
+        <button type="button" class="seg-item" :class="{ on: set.kind == 'live' }" title="只看保存库里没有的车（只能等限时赛或闪回）" @click="__e($event, 'setOpt', { k: 'kind', v: 'live' }, 'view', '')">限时赛</button>
         <button type="button" class="seg-item" :class="{ on: set.kind == 'all' }" @click="__e($event, 'setOpt', { k: 'kind', v: 'all' }, 'view', '')">全部</button>
       </div>
       <button type="button" class="sf-chip" :class="{ on: set.one }" title="一辆车有好几个版本时只算最新的那个" @click="__e($event, 'toggleOne', {}, 'view', '')">每辆车只算最新版本</button>

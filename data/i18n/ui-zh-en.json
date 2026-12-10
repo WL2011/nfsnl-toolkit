@@ -1216,5 +1216,6 @@
  "恢复默认筛选": "Reset filters",
  "排行数据加载失败，请检查网络后刷新。": "Couldn't load the ranking; check your connection and refresh.",
  "赏金": "Bounty",
- "剧情": "Story"
+ "剧情": "Story",
+ "只看保存库里没有的车（只能等限时赛或闪回）": "Only cars the vault does not have (live events or flashbacks only)"
 }

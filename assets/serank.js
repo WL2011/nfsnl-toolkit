@@ -2,7 +2,7 @@
  * 特殊赛提车排行（pages/serank/serank，网站自己加的页面，模板 views/pages/serank.html）：
  * 每个特殊赛过最后一道锁最少要花多少商店采购积分 / 总积分，数据 data/seplan/rank.json（tools/seplan-rank.js，采购清单
  * 同一个求解器），赛事天数和保存库分组 data/seplan/meta.json（游戏数据）。
- *  - 筛选：版本（保存库 / 限时赛 / 全部）、分类（剧情 / 赏金）、赏金档位 1–5、天数、类别、稀有度、快车道、废料车、有系列赛
+ *  - 筛选：版本（保存库 / 限时赛 = 保存库里没有的车 / 全部）、分类（剧情 / 赏金）、赏金档位 1–5、天数、类别、稀有度、快车道、废料车、有系列赛
  *  - 每辆车默认只算一个版本：所选范围里最新的那个
  *  - 赛事类型、名称按各版本自己的（meta.json：游戏里的赛事标题），「快车道」「废料车」「系列赛」标签按车
  *  - 设置存在本地（SERankSet）；点一行打开该特殊赛
@@ -36,7 +36,7 @@
         const lm = wx.getStorageSync('langMode');
         this.setData({ set, lang: typeof lm === 'number' ? lm : 0 });
         load().then(([rank, meta]) => {
-          this.rank = rank; this.meta = meta;
+          this.rank = rank; this.meta = meta; this.inVault = new Set(rank.rows.filter(r => r.kind === 'vault').map(r => r.id));
           const days = [...new Set(rank.rows.map(r => (meta.events[r.f] || {}).days).filter(Boolean))].sort((a, b) => a - b);
           this.setData({ state: 'ok', dayList: days });
           this.apply();
@@ -70,6 +70,7 @@
         for (const r of this.rank.rows) {
           if (r.shop == null) continue;
           if (s.kind !== 'all' && r.kind !== s.kind) continue;
+          if (s.kind === 'live' && this.inVault.has(r.id)) continue;   // 限时赛 = cars the vault does not have
           if (s.one && seen.has(r.id)) continue;           // rows are newest first per car
           const c = cars[r.id]; if (!c) continue;
           const m = meta.events[r.f] || {}, g = m.group && G[m.group], se = ses[r.id] || {};
