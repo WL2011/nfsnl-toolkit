@@ -545,7 +545,8 @@ const DATA_INJECT = {
   // ses: full SE entries decoded from the game data (shape of data/ses.js), used while the mini program has none
   // for that car; they replace a sesX stub.
   // sesX: SEs known only by name and length (no stage data yet), so lists show "7 天『name』" without an SE page
-  'data/ses.js': `;(function(ex,full,list){${OVR_RES}`
+  // SEType: the mini program's list stops at Crew Trials (5); B.R.A.V.O. events are Type 6
+  'data/ses.js': `;(function(ex,full,list){${OVR_RES}if(ex.SEType&&ex.SEType.length===6)ex.SEType.push("B.R.A.V.O.");`
     + `full.forEach(function(s){var id=res(s.car);if(id===undefined||ex.ses[id])return;var e=Object.assign({},s);delete e.car;ex.ses[id]=e;delete ex.sesX[id]});`
     + `list.forEach(function(s){var id=res(s.car);if(id===undefined||ex.ses[id]||ex.sesX[id])return;`
     + `ex.sesX[id]={Type:s.Type,Name:s.Name,drops:Array.apply(null,Array(s.days)).map(function(_,i){return i+1})}})`
