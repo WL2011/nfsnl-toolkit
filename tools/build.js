@@ -554,7 +554,7 @@ const DATA_INJECT = {
   'data/data.js': `;(function(cars,extra,imgs,rn){${OVR_KEY}Object.keys(rn).forEach(function(k){if(cars[k])Object.assign(cars[k],rn[k])});`
     + `var names=Object.keys(cars).map(function(k){return key(cars[k].Name)});`
     + `var id=Math.max.apply(null,Object.keys(cars).map(Number));`
-    + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0}))cars[++id]=c});`
+    + `extra.forEach(function(c){var n=key(c.Name);if(!names.some(function(m){return m.indexOf(n)>=0}))cars[++id]=Object.assign({},c,rn[id])});`
     + `Object.keys(imgs).forEach(function(k){if(cars[k]&&!cars[k].img)cars[k].img=imgs[k]})`
     + `})(module.exports.cars,${noMeta(ovr.cars)},${JSON.stringify(ovr.images || {})},${JSON.stringify(JSON.parse(noMeta(ovr.carNames || {})))});`
     // newCars: the activity page's 即将登场新车, replaced by the unreleased cars found in the game data
