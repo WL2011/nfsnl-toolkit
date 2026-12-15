@@ -166,7 +166,7 @@
             </div>
             <span class="tune-v">{{ curNitro }}</span><span class="tune-d">+{{ deltaNitro }}</span><span class="tune-p">+{{ deltaNitroRatio }}%</span>
           </div>
-          <div v-if="caritem?.TopSpeed?.[tunedstring]" class="kv-line">当前调校最高时速 <b>{{ caritem.TopSpeed[tunedstring] }}</b> km/h</div>
+          <div v-if="__kph([curTS, curAcc, curNitro])" class="kv-line">当前调校最高时速 <b>{{ __kph([curTS, curAcc, curNitro]) }}</b> km/h<span class="muted">（开氮气 {{ __kph([curTS, curAcc, curNitro]) + __nitroKph([curTS, curAcc, curNitro]) }} km/h）</span></div>
           <p class="note">上述数值有 ±1 的偏差属正常现象，系游戏里不同设备、甚至同一设备在不同时间的数据表现。</p>
         </div>
       </section>
@@ -183,11 +183,11 @@
             <dd>
               <template v-if="__kph(caritem?.Max)">
                 <span class="pill">初始 <b>{{ __kph(caritem.Orig) }}</b> km/h</span>
-                <span v-if="__maxStar(caritem)" class="pill">满星 <b>{{ __kph(__maxStar(caritem)) }}</b> km/h</span>
-                <span class="pill">N满 <b>{{ __kph(caritem.Max) }}</b> km/h</span>
-                <span class="pill">N满开氮气 <b>{{ __kph(caritem.Max) + __nitroKph(caritem.Max) }}</b> km/h</span>
-                <template v-for="(v, k) in caritem?.TopSpeed" :key="k"><span v-if="k != '000'" class="pill">调校 {{ k }} <b>{{ v }}</b> km/h</span></template>
-                <div class="kv-note muted">按游戏公式由三围算出（极速分为主、氮气分占 15%）；开氮气为极速加氮气加成</div>
+                <template v-for="(n, k) in ['三', '四', '五', '六', '七']" :key="k"><span v-if="caritem?.['Max' + (k + 3) + 'Star']?.[0]" class="pill">{{ n }}满 <b>{{ __kph(caritem['Max' + (k + 3) + 'Star']) }}</b> km/h</span></template>
+                <span class="pill">满星 <b>{{ __kph(caritem.Max) }}</b> km/h</span>
+                <span v-if="caritem?.Type >= 3 && caritem?.Tuned?.[0]" class="pill">满调 <b>{{ __kph(caritem.Tuned) }}</b> km/h</span>
+                <span class="pill">满星开氮气 <b>{{ __kph(caritem.Max) + __nitroKph(caritem.Max) }}</b> km/h</span>
+                <div class="kv-note muted">按游戏公式由三围算出（极速为主、氮气占 15%）；各级调校见上方调教信息；开氮气为极速加氮气加成</div>
               </template>
               <span v-else class="muted">暂未收录</span>
             </dd>

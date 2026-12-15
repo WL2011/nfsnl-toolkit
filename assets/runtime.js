@@ -343,8 +343,6 @@
   const curveAt = (c, x) => { if (x <= c[0][0]) return c[0][1]; for (let i = 1; i < c.length; i++) if (x <= c[i][0]) return c[i - 1][1] + (c[i][1] - c[i - 1][1]) * (x - c[i - 1][0]) / (c[i][0] - c[i - 1][0]); return c[c.length - 1][1]; };
   window.__kph = st => (st && st.length > 2 ? Math.floor(curveAt(TS_T, 0.1 * (0.85 * curveAt(TS_R, st[0] / 1000) + 0.15 * curveAt(TS_R, st[2] / 1000))) + 1e-6) : null);
   window.__nitroKph = st => (st && st.length > 2 ? Math.floor(curveAt(TS_N, 0.1 * curveAt(TS_R, st[2] / 1000)) + 1e-6) : null);
-  // the car's top star stats (MaxNStar with the largest N), or null
-  window.__maxStar = c => { if (!c) return null; const k = Object.keys(c).filter(x => /^Max\dStar$/.test(x)).sort().pop(); return k ? c[k] : null; };
   // SE timeline with the vault entry merged in by date (oldest first, as the mini program lists it)
   window.__seTimeline = (se, id) => {
     const list = (se || []).map(x => ({ se: x, d: x[0] }));
