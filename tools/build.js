@@ -537,6 +537,24 @@ fs.writeFileSync(path.join(GEN, 'legacy.css'), cssOut);
 // Activity: a version's sesNew entry is skipped when the mini program has one with the same start date; an
 // activity version is skipped when the mini program has that version or an SE (type 0) starting on the same day.
 const OVR_FILE = path.join(ROOT, 'data', 'overrides.json');
+// Vault entry per car for the car page's SE timeline: the earliest vault version of the car's event in the
+// SE planner data (data/seplan, from 9.7.0 game data). The date is the version's DataExportDateSecsSinceEpoch
+// (the day the game team exported it; it goes live with the next update, usually days later).
+// id -> [YYYY-MM-DD, cat ('story' | 'bounty'), group zh, group en, group number, event zh, event en]
+function carVault() {
+  const dir = path.join(ROOT, 'data', 'seplan');
+  if (!fs.existsSync(path.join(dir, 'meta.json'))) return {};
+  const idx = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
+  const out = {};
+  for (const [id, vs] of Object.entries(idx.cars)) {
+    const v = vs.filter(x => x.kind === 'vault' && x.t).sort((a, b) => a.t - b.t)[0];
+    if (!v) continue;
+    const e = meta.events[v.f] || {}, g = meta.groups[e.group] || {};
+    out[id] = [new Date(v.t * 1000).toISOString().slice(0, 10), g.cat || '', g.zh || '', g.en || '', g.n || 0, e.zh || '', e.en || ''];
+  }
+  return out;
+}
 const ovr = fs.existsSync(OVR_FILE) ? JSON.parse(fs.readFileSync(OVR_FILE, 'utf8')) : {};
 // local images in overrides (img/...) get ?v=<content hash>, so a replaced picture is not served from the browser / CDN cache
 const coverUrls = m => Object.fromEntries(Object.entries(m).filter(([k]) => !k.startsWith('_')).map(([k, u]) => {
@@ -578,6 +596,7 @@ const DATA_INJECT = {
     + `if(ex.activity.some(function(v){return v.ver===a.ver||v.acts.some(function(x){return x.type===0&&se.indexOf(x.Date)>=0})}))return;`
     + `ex.activity.unshift({ver:a.ver,acts:a.acts.map(function(x){return x.cars===undefined?x:Object.assign({},x,{cars:res(x.cars)})})})})`
     + `;(function(c){ex.seCovers={};Object.keys(c).forEach(function(k){var id=/^[0-9]+$/.test(k)?+k:res(k);if(id!==undefined)ex.seCovers[id]=c[k]})})(${JSON.stringify(coverUrls(ovr.seCovers || {}))})`
+    + `;ex.carVault=${JSON.stringify(carVault())}`
     + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.sesNew || {})))},${noMeta(ovr.activity)});`,
   // game version notes the mini program does not have yet, put before the existing ones (the list is newest first);
   // versinfoCut: sentences to remove from a version's notes, then the trailing blank lines

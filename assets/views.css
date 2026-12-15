@@ -248,6 +248,9 @@ wx-picker:hover .select-like { border-color: var(--border-strong); }
 .tl-main { font-size: 13.5px; font-weight: 600; }
 .tl-item.first .tl-main { color: var(--accent-text); }
 .tl-sub { font-size: 12.5px; color: var(--text-2); }
+.tl-item.vault::before { background: var(--green, #2e9e5b); }
+.tl-item.vault .tl-main { color: var(--green, #2e9e5b); }
+.kv-note { font-size: 12px; margin-top: 4px; }
 .rr-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; }
 .rr-row { display: flex; align-items: center; gap: 6px; background: var(--surface-2); border-radius: 8px; padding: 5px 9px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 .rr-gap { color: var(--text-3); font-size: 11px; }

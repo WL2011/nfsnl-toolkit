@@ -1217,5 +1217,10 @@
  "排行数据加载失败，请检查网络后刷新。": "Couldn't load the ranking; check your connection and refresh.",
  "赏金": "Bounty",
  "剧情": "Story",
- "只看保存库里没有的车（只能等限时赛或闪回）": "Only cars the vault does not have (live events or flashbacks only)"
+ "只看保存库里没有的车（只能等限时赛或闪回）": "Only cars the vault does not have (live events or flashbacks only)",
+ "档": "tier",
+ "满开氮气": " Full + nitro",
+ "进赛事库 ·": "Entered vault ·",
+ "日期为游戏数据导出日，赛事通常随之后几天的版本更新进入赛事库": "Date the game team exported the event; it goes into the vault with the update a few days later",
+ "按游戏公式由三围算出（极速分为主、氮气分占 15%）；开氮气为极速加氮气加成": "Computed from the car's stats with the game's own formula (top speed stat, nitro stat 15%); with nitro = top speed + nitro boost"
 }

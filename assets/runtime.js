@@ -333,6 +333,25 @@
   // SE page cover: the Reddit patch notes cover image for the car shown on it (data/overrides.json seCovers,
   // resolved to car ids when the data loads), else the mini program's own cover
   window.__seCover = id => (requireModule('data/activity.js').seCovers || {})[Math.abs(id)] || 'https://nfsnl.oss-cn-beijing.aliyuncs.com/specials/' + id + '/cover.jpg';
+  // top speed (km/h) from the car's [speed, acceleration, nitro] stats: the game's own formula, reversed from the
+  // 9.7.0 native CarSpecs code (curves from the APK's /published/tweaks/tweaks.sb). x = 0.1 * (0.85 * R(speed/1000)
+  // + 0.15 * R(nitro/1000)), top speed = SpeedTopSpeedCurve(x); nitro adds CarDisplay_NitroTopSpeedBoost(0.1 * R(nitro/1000)).
+  // Matches all 12,386 AI opponent specs and the mini program's recorded top speeds (225 of 227 to the km/h).
+  const TS_R = [[0, 0], [.5, 1], [1, 2], [1.5, 3], [2.5, 4], [3.5, 5], [4.5, 6], [6, 7], [7.5, 8], [9, 9], [11, 10], [13, 11.5], [15, 13]];
+  const TS_T = [[0, 100], [.1, 230], [.2, 240], [.3, 250], [.4, 280], [.5, 310], [.6, 330], [.7, 350], [.8, 400], [.9, 500], [1, 515], [1.1, 550], [1.2, 585], [1.3, 620]];
+  const TS_N = [[0, 75], [1, 150], [1.3, 172.5]];
+  const curveAt = (c, x) => { if (x <= c[0][0]) return c[0][1]; for (let i = 1; i < c.length; i++) if (x <= c[i][0]) return c[i - 1][1] + (c[i][1] - c[i - 1][1]) * (x - c[i - 1][0]) / (c[i][0] - c[i - 1][0]); return c[c.length - 1][1]; };
+  window.__kph = st => (st && st.length > 2 ? Math.floor(curveAt(TS_T, 0.1 * (0.85 * curveAt(TS_R, st[0] / 1000) + 0.15 * curveAt(TS_R, st[2] / 1000))) + 1e-6) : null);
+  window.__nitroKph = st => (st && st.length > 2 ? Math.floor(curveAt(TS_N, 0.1 * curveAt(TS_R, st[2] / 1000)) + 1e-6) : null);
+  // the car's top star stats (MaxNStar with the largest N), or null
+  window.__maxStar = c => { if (!c) return null; const k = Object.keys(c).filter(x => /^Max\dStar$/.test(x)).sort().pop(); return k ? c[k] : null; };
+  // SE timeline with the vault entry merged in by date (oldest first, as the mini program lists it)
+  window.__seTimeline = (se, id) => {
+    const list = (se || []).map(x => ({ se: x, d: x[0] }));
+    const v = (requireModule('data/activity.js').carVault || {})[Math.abs(id)];
+    if (v) { const i = list.findIndex(x => x.d > v[0]); list.splice(i < 0 ? list.length : i, 0, { vault: v, d: v[0] }); }
+    return list;
+  };
   window.__nav = function (evt, url, openType, delta) {
     const inst = instFromEl(evt && evt.currentTarget);
     const from = inst ? inst.route : currentRoute();

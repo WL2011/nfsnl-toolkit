@@ -181,8 +181,13 @@
           <dl class="kv">
             <dt>最高时速</dt>
             <dd>
-              <template v-if="caritem?.TopSpeed">
-                <span v-for="(v, k) in caritem.TopSpeed" :key="k" class="pill">{{ k == '000' ? '满星' : '调校 ' + k }} <b>{{ v }}</b> km/h</span>
+              <template v-if="__kph(caritem?.Max)">
+                <span class="pill">初始 <b>{{ __kph(caritem.Orig) }}</b> km/h</span>
+                <span v-if="__maxStar(caritem)" class="pill">满星 <b>{{ __kph(__maxStar(caritem)) }}</b> km/h</span>
+                <span class="pill">N满 <b>{{ __kph(caritem.Max) }}</b> km/h</span>
+                <span class="pill">N满开氮气 <b>{{ __kph(caritem.Max) + __nitroKph(caritem.Max) }}</b> km/h</span>
+                <template v-for="(v, k) in caritem?.TopSpeed" :key="k"><span v-if="k != '000'" class="pill">调校 {{ k }} <b>{{ v }}</b> km/h</span></template>
+                <div class="kv-note muted">按游戏公式由三围算出（极速分为主、氮气分占 15%）；开氮气为极速加氮气加成</div>
               </template>
               <span v-else class="muted">暂未收录</span>
             </dd>
@@ -349,11 +354,18 @@
           <span class="panel-chev" :class="{ open: CarPageSetting?.IsCarShowSEs }">›</span>
         </header>
         <div v-if="CarPageSetting?.IsCarShowSEs" class="panel-body tight scrolly">
-          <div v-for="(seitem, i) in __list(se)" :key="i" class="tl-item" :class="{ first: i == 0 }">
-            <div class="tl-date">{{ seitem[0] }}</div>
-            <div class="tl-main">{{ seitem[2] }} 天赛 · {{ seitem[3] ? '唯一赛事' : '第' + seitem[4] + '顺位' }}</div>
-            <div class="tl-sub">『{{ seitem[1] }}』</div>
-          </div>
+          <template v-for="(t, i) in __seTimeline(se, id)" :key="i">
+            <div v-if="t.vault" class="tl-item vault" title="日期为游戏数据导出日，赛事通常随之后几天的版本更新进入赛事库">
+              <div class="tl-date">{{ t.vault[0] }}</div>
+              <div class="tl-main">进赛事库 · {{ t.vault[1] == 'bounty' ? '赏金 ' + t.vault[4] + ' 档' : (t.vault[1] == 'story' ? '剧情' : '') }}<template v-if="t.vault[1] == 'bounty'">（{{ langMode == 2 ? t.vault[3] : t.vault[2] }}）</template><template v-else-if="t.vault[2]"> · {{ langMode == 2 ? t.vault[3] : t.vault[2] }}</template></div>
+              <div v-if="t.vault[5]" class="tl-sub">『{{ langMode == 2 ? t.vault[6] : t.vault[5] }}』</div>
+            </div>
+            <div v-else class="tl-item" :class="{ first: t.se == se[0] }">
+              <div class="tl-date">{{ t.se[0] }}</div>
+              <div class="tl-main">{{ t.se[2] }} 天赛 · {{ t.se[3] ? '唯一赛事' : '第' + t.se[4] + '顺位' }}</div>
+              <div class="tl-sub">『{{ t.se[1] }}』</div>
+            </div>
+          </template>
         </div>
       </section>
 
