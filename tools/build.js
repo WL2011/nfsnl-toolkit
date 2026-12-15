@@ -540,6 +540,10 @@ const OVR_FILE = path.join(ROOT, 'data', 'overrides.json');
 // Vault entry per car for the car page's SE timeline: the earliest vault version of the car's event in the
 // SE planner data (data/seplan, from 9.7.0 game data). The date is the version's DataExportDateSecsSinceEpoch
 // (the day the game team exported it; it goes live with the next update, usually days later).
+// The vault itself opened with 4.5.5 (2020-06-09, its patch notes: 全新的特殊赛事模式已发布。赶快进入赛事库…), so an earlier
+// export date is the data of an earlier live run or flashback (BMW M3 GTR: exported 2020-05-11 for its 2020-05-15
+// flashback) and the car entered the vault on 2020-06-09.
+const VAULT_OPEN = '2020-06-09';
 // id -> [YYYY-MM-DD, cat ('story' | 'bounty'), group zh, group en, group number, event zh, event en]
 function carVault() {
   const dir = path.join(ROOT, 'data', 'seplan');
@@ -551,7 +555,8 @@ function carVault() {
     const v = vs.filter(x => x.kind === 'vault' && x.t).sort((a, b) => a.t - b.t)[0];
     if (!v) continue;
     const e = meta.events[v.f] || {}, g = meta.groups[e.group] || {};
-    out[id] = [new Date(v.t * 1000).toISOString().slice(0, 10), g.cat || '', g.zh || '', g.en || '', g.n || 0, e.zh || '', e.en || ''];
+    const d = new Date(v.t * 1000).toISOString().slice(0, 10);
+    out[id] = [d < VAULT_OPEN ? VAULT_OPEN : d, g.cat || '', g.zh || '', g.en || '', g.n || 0, e.zh || '', e.en || ''];
   }
   return out;
 }

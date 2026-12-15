@@ -358,7 +358,7 @@
             <div v-if="t.vault" class="tl-item vault" title="日期为游戏数据导出日，赛事通常随之后几天的版本更新进入赛事库">
               <div class="tl-date">{{ t.vault[0] }}</div>
               <div class="tl-main">进赛事库 · {{ t.vault[1] == 'bounty' ? '赏金 ' + t.vault[4] + ' 档' : (t.vault[1] == 'story' ? '剧情' : '') }}<template v-if="t.vault[1] == 'bounty'">（{{ langMode == 2 ? t.vault[3] : t.vault[2] }}）</template><template v-else-if="t.vault[2]"> · {{ langMode == 2 ? t.vault[3] : t.vault[2] }}</template></div>
-              <div v-if="t.vault[5]" class="tl-sub">『{{ langMode == 2 ? t.vault[6] : t.vault[5] }}』</div>
+              <div v-if="t.vault[6] || t.vault[5]" class="tl-sub">『{{ t.vault[6] || t.vault[5] }}』</div>
             </div>
             <div v-else class="tl-item" :class="{ first: t.se == se[0] }">
               <div class="tl-date">{{ t.se[0] }}</div>
