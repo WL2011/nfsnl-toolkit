@@ -1,0 +1,7586 @@
+{
+ "GameTimeScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Game/Time Scale",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 2.0
+ },
+ "ChaseCameraSmallCarLength": {
+  "Value": 4.0,
+  "DebugMenuPath": "Camera/Chase/Small Car Length",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "ChaseCameraLargeCarHeight": {
+  "Value": 1.600000023841858,
+  "DebugMenuPath": "Camera/Chase/Large Car Height",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "ChaseCameraLargeCarLength": {
+  "Value": 4.960000038146973,
+  "DebugMenuPath": "Camera/Chase/Large Car Length",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "UseCarDirectionChaseCamera": {
+  "Value": true,
+  "DebugMenuPath": "Camera/Chase/Car Direction Mode/Enabled"
+ },
+ "CarDirectionChaseCameraVelocityDirectionFactor": {
+  "Value": 0.3799999952316284,
+  "DebugMenuPath": "Camera/Chase/Car Direction Mode/Velocity Direction Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarDirectionChaseCameraDriftVelocityDirectionFactor": {
+  "Value": 0.8399999737739563,
+  "DebugMenuPath": "Camera/Chase/Car Direction Mode/Drift Velocity Direction Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CameraChaseSmallSizeLowSpeedLookFrom": {
+  "x": 0.0,
+  "y": 1.25,
+  "z": 4.300000190734863,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Small/Look From/Low Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseSmallSizeHighSpeedLookFrom": {
+  "x": 0.0,
+  "y": 1.399999976158142,
+  "z": 4.0,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Small/Look From/High Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseSmallSizeLowSpeedLookAt": {
+  "x": 0.0,
+  "y": 0.4000000059604645,
+  "z": 0.4000000059604645,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Small/Look At/Low Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseSmallSizeHighSpeedLookAt": {
+  "x": 0.0,
+  "y": 0.800000011920929,
+  "z": 0.800000011920929,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Small/Look At/High Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseMediumSizeLowSpeedLookFrom": {
+  "x": 0.0,
+  "y": 1.2000000476837158,
+  "z": 5.0,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Medium/Look From/Low Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseMediumSizeHighSpeedLookFrom": {
+  "x": 0.0,
+  "y": 1.5,
+  "z": 5.0,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Medium/Look From/High Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseMediumSizeLowSpeedLookAt": {
+  "x": 0.0,
+  "y": 0.550000011920929,
+  "z": 0.4000000059604645,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Medium/Look At/Low Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseMediumSizeHighSpeedLookAt": {
+  "x": 0.0,
+  "y": 0.5,
+  "z": 0.800000011920929,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Medium/Look At/High Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseLargeSizeLowSpeedLookFrom": {
+  "x": 0.0,
+  "y": 1.350000023841858,
+  "z": 6.5,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Large/Look From/Low Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseLargeSizeHighSpeedLookFrom": {
+  "x": 0.0,
+  "y": 1.25,
+  "z": 7.0,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Large/Look From/High Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseLargeSizeLowSpeedLookAt": {
+  "x": 0.0,
+  "y": 1.25,
+  "z": 0.4000000059604645,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Large/Look At/Low Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseLargeSizeHighSpeedLookAt": {
+  "x": 0.0,
+  "y": 1.25,
+  "z": 0.800000011920929,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Large/Look At/High Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseExtraLargeSizeLowSpeedLookFrom": {
+  "x": 0.0,
+  "y": 1.7000000476837158,
+  "z": 6.5,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Extra Large/Look From/Low Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseExtraLargeSizeHighSpeedLookFrom": {
+  "x": 0.0,
+  "y": 1.600000023841858,
+  "z": 7.0,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Extra Large/Look From/High Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseExtraLargeSizeLowSpeedLookAt": {
+  "x": 0.0,
+  "y": 1.25,
+  "z": 0.4000000059604645,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Extra Large/Look At/Low Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseExtraLargeSizeHighSpeedLookAt": {
+  "x": 0.0,
+  "y": 1.25,
+  "z": 0.800000011920929,
+  "DebugMenuPath": "Camera/Chase/Offsets Size Extra Large/Look At/High Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "CameraChaseStartSwitchSpeed": {
+  "Value": 4.0,
+  "DebugMenuPath": "Camera/Chase/Yaw/Start Switch Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CameraChaseEndSwitchSpeed": {
+  "Value": 5.0,
+  "DebugMenuPath": "Camera/Chase/Yaw/End Switch Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CameraChaseMinReverseSpeed": {
+  "Value": 25.0,
+  "DebugMenuPath": "Camera/Chase/Yaw/Min Reverse Speed (KPH)",
+  "SliderMin": 0.0,
+  "SliderMax": 60.0
+ },
+ "CameraChaseMinReverseTime": {
+  "Value": 2.0,
+  "DebugMenuPath": "Camera/Chase/Yaw/Min Reverse Time(Seconds)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CameraChaseFovLowSpeed": {
+  "Value": 55.0,
+  "DebugMenuPath": "Camera/Chase/Fov/Low Speed Fov",
+  "SliderMin": 0.0,
+  "SliderMax": 120.0
+ },
+ "CameraChaseFovHighSpeed": {
+  "Value": 60.0,
+  "DebugMenuPath": "Camera/Chase/Fov/High Speed Fov",
+  "SliderMin": 0.0,
+  "SliderMax": 120.0
+ },
+ "CameraChaseFovPR": {
+  "Value": 450.0,
+  "DebugMenuPath": "Camera/Chase/Fov/PR",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "CameraChaseFovPRChange": {
+  "Value": 0.0,
+  "DebugMenuPath": "Camera/Chase/Fov/PR Change",
+  "SliderMin": 0.0,
+  "SliderMax": 120.0
+ },
+ "CameraChaseFovMaxSpeedFraction": {
+  "Value": 0.8500000238418579,
+  "DebugMenuPath": "Camera/Chase/Fov/Max Car Speed Fraction",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 1.0
+ },
+ "CameraChaseFovFilter": {
+  "Value": 10.0,
+  "DebugMenuPath": "Camera/Chase/Fov/Filter Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "CameraChaseAccelerateFilter": {
+  "Value": 0.6499999761581421,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Accelerate Filter Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CameraChaseDecelerateFilter": {
+  "Value": 0.8500000238418579,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Decelerate Filter Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CameraChaseDecelerateGearChangeFilter": {
+  "Value": 0.699999988079071,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Gear Change Filter Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CameraChaseDecelerateGearChangeExtent": {
+  "Value": 0.6000000238418579,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Gear Change Extent",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CameraChaseDecelerateGearChangeLimit": {
+  "Value": -0.1899999976158142,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Gear Change Limit",
+  "SliderMin": -2.0,
+  "SliderMax": 2.0
+ },
+ "CameraChaseAccelerationMax": {
+  "Value": 7.699999809265137,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Acceleration Max",
+  "SliderMin": 0.0,
+  "SliderMax": 60.0
+ },
+ "CameraChaseAccelerationMaxGoodShift": {
+  "Value": 2.5,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Acceleration Max Good Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 60.0
+ },
+ "CameraChaseAccelerationMaxBadShift": {
+  "Value": 8.5,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Acceleration Max Bad Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 60.0
+ },
+ "CameraChaseAccelerationExtent": {
+  "Value": 0.5,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Acceleration Extent",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CameraChaseAccelerationExtentGoodShift": {
+  "Value": 2,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Acceleration Extent Good Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CameraChaseAccelerationExtentBadShift": {
+  "Value": 2,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Acceleration Extent Bad Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CameraChaseDecelerationExtent": {
+  "Value": 0.44999998807907104,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Deceleration Extent",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CameraChaseDecelerationExtentOnBadShift": {
+  "Value": 2,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Deceleration Extent Bad Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CameraChaseDecelerationExtentOnGoodShift": {
+  "Value": 0.3499999940395355,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Deceleration Extent Good Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "HandbrakeInputDelay": {
+  "Value": 0.25,
+  "DebugMenuPath": "Controls/Handbrake/Input Delay",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "HandbrakeTurnVelocityDelay": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "Controls/Handbrake/Velocity Delay",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "HandbrakeTurnStartSpeed": {
+  "Value": 170.0,
+  "DebugMenuPath": "Controls/Handbrake/Turn Start Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "HandbrakeTurnEndSpeed": {
+  "Value": 35.0,
+  "DebugMenuPath": "Controls/Handbrake/Turn End Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "HandbrakeTurnSpeedLossRatio": {
+  "Value": 1.5,
+  "DebugMenuPath": "Controls/Handbrake/Speed Loss Ratio",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "HandbrakeTurnTorque": {
+  "Value": 60000.0,
+  "DebugMenuPath": "Controls/Handbrake/Torque",
+  "SliderMin": 0.0,
+  "SliderMax": 500000.0
+ },
+ "StopHandbrakeWithBrake": {
+  "Value": true,
+  "DebugMenuPath": "Controls/Handbrake/Stop Drift with Brake"
+ },
+ "CameraRestoreDefaultChaseSpeed": {
+  "Value": 2.0,
+  "DebugMenuPath": "Camera/Chase/Acceleration/Time to Restore Default Chase Params",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "ChaseCameraUpAccelerationOffsetJumpLandingLength": {
+  "Value": 0.5,
+  "DebugMenuPath": "Camera/Chase/Up Offset/Jump Landing Length (Seconds)",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "ChaseCameraUpAccelerationOffsetAmplitude": {
+  "Value": 0.6000000238418579,
+  "DebugMenuPath": "Camera/Chase/Up Offset/Amplitude (Meters)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "ChaseCameraHandyCamYMax": {
+  "DebugMenuPath": "Camera/Chase/HandyCam/Y Max",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 400.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 0.5,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 100.0,
+    "y": 0.09099999815225601
+   },
+   {
+    "x": 200.0,
+    "y": 0.12999999523162842
+   },
+   {
+    "x": 300,
+    "y": 0.17000000178813934
+   }
+  ]
+ },
+ "ChaseCameraHandyCamYSpeed": {
+  "DebugMenuPath": "Camera/Chase/HandyCam/Y Speed",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 400.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 15,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 100.0,
+    "y": 1.8600000143051147
+   },
+   {
+    "x": 200.0,
+    "y": 3.6700000762939453
+   },
+   {
+    "x": 300,
+    "y": 4.670000076293945
+   },
+   {
+    "x": 400,
+    "y": 5.269999980926514
+   }
+  ]
+ },
+ "ChaseCameraJumpLandingUpOffset": {
+  "DebugMenuPath": "Camera/Chase/Up Offset/Landing Offsets",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": -1.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.10000000149011612,
+    "y": -1.0
+   },
+   {
+    "x": 0.15000000596046448,
+    "y": -1.0
+   },
+   {
+    "x": 0.5,
+    "y": -0.5
+   },
+   {
+    "x": 0.699999988079071,
+    "y": -0.20000000298023224
+   },
+   {
+    "x": 1.0,
+    "y": 0.0
+   }
+  ]
+ },
+ "BumperCameraLookAtOffset": {
+  "x": 0.0,
+  "y": 0.550000011920929,
+  "z": -1.0,
+  "DebugMenuPath": "Camera/Bumper/Look At Offset",
+  "SliderMin": -5.0,
+  "SliderMax": 5.0
+ },
+ "BumperCameraLookFromOffset": {
+  "x": 0.0,
+  "y": 0.550000011920929,
+  "z": 0.0,
+  "DebugMenuPath": "Camera/Bumper/Look From Offset",
+  "SliderMin": -5.0,
+  "SliderMax": 5.0
+ },
+ "BumperCameraCameraShakeDampingFactor": {
+  "Value": 0.05999999865889549,
+  "DebugMenuPath": "Camera/Bumper/Camera Shake Damping Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CameraRearViewFOV": {
+  "Value": 46.0,
+  "DebugMenuPath": "Camera/Rear View/FOV",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "CameraGarageMaxZoom": {
+  "Value": 7.0,
+  "DebugMenuPath": "Camera/Garage/Max Zoom",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "CameraGarageMinZoom": {
+  "Value": 5.0,
+  "DebugMenuPath": "Camera/Garage/Min Zoom",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "CameraGarageFOV": {
+  "Value": 30.600000381469727,
+  "DebugMenuPath": "Camera/Garage/FOV",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "CameraGarageFadeTime": {
+  "Value": 0.3799999952316284,
+  "DebugMenuPath": "Camera/Garage/FadeTime"
+ },
+ "CameraGarageOffset": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 0.0,
+  "DebugMenuPath": "Camera/Garage/Offset",
+  "SliderMin": -2.0,
+  "SliderMax": 2.0
+ },
+ "CameraGaragePaintPitch": {
+  "Value": 20.0,
+  "DebugMenuPath": "Camera/Garage/Paint/Pitch",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "CameraGaragePaintYaw": {
+  "Value": 140.0,
+  "DebugMenuPath": "Camera/Garage/Paint/Yaw",
+  "SliderMin": 0.0,
+  "SliderMax": 180.0
+ },
+ "CameraGaragePaintDistance": {
+  "Value": 4.5,
+  "DebugMenuPath": "Camera/Garage/Paint/Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CameraGaragePaintOffset": {
+  "x": 0.0,
+  "y": -0.5,
+  "z": 0.0,
+  "DebugMenuPath": "Camera/Garage/Paint/Offset",
+  "SliderMin": -5.0,
+  "SliderMax": 5.0
+ },
+ "CameraGarageWheelsPitch": {
+  "Value": 15.0,
+  "DebugMenuPath": "Camera/Garage/Wheels/Pitch",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "CameraGarageWheelsYaw": {
+  "Value": 90.0,
+  "DebugMenuPath": "Camera/Garage/Wheels/Yaw",
+  "SliderMin": 0.0,
+  "SliderMax": 180.0
+ },
+ "CameraGarageWheelsDistance": {
+  "Value": 1.399999976158142,
+  "DebugMenuPath": "Camera/Garage/Wheels/Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CameraGarageWheelsOffset": {
+  "x": 0.0,
+  "y": -0.20000000298023224,
+  "z": 0.0,
+  "DebugMenuPath": "Camera/Garage/Wheels/Offset",
+  "SliderMin": -5.0,
+  "SliderMax": 5.0
+ },
+ "CameraGarageSpoilerPitch": {
+  "Value": 35.0,
+  "DebugMenuPath": "Camera/Garage/Spoiler/Pitch",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "CameraGarageSpoilerYaw": {
+  "Value": 50.0,
+  "DebugMenuPath": "Camera/Garage/Spoiler/Yaw",
+  "SliderMin": 0.0,
+  "SliderMax": 180.0
+ },
+ "CameraGarageSpoilerDistance": {
+  "Value": 1.5,
+  "DebugMenuPath": "Camera/Garage/Spoiler/Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CameraGarageSpoilerOffset": {
+  "x": 0.3499999940395355,
+  "y": 0.10000000149011612,
+  "z": 0.0,
+  "DebugMenuPath": "Camera/Garage/Spoiler/Offset",
+  "SliderMin": -5.0,
+  "SliderMax": 5.0
+ },
+ "CameraMouseLookRaceMoveSpeedDefault": {
+  "Value": 20.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Move Speed (meters per second)/Default",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 500.0
+ },
+ "CameraMouseLookRaceMoveSpeedFast": {
+  "Value": 120.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Move Speed (meters per second)/Fast",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 500.0
+ },
+ "CameraMouseLookRaceMoveSpeedSlow": {
+  "Value": 5.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Move Speed (meters per second)/Slow",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 500.0
+ },
+ "CameraMouseLookRaceRotationSpeedDefault": {
+  "Value": 40.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Rotation Speed (degrees per second)/Default",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 360.0
+ },
+ "CameraMouseLookRaceRotationSpeedFast": {
+  "Value": 120.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Rotation Speed (degrees per second)/Fast",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 360.0
+ },
+ "CameraMouseLookRaceRotationSpeedSlow": {
+  "Value": 4.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Rotation Speed (degrees per second)/Slow",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 360.0
+ },
+ "CameraMouseLookRaceFovSpeedDefault": {
+  "Value": 25.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Zoom Speed (fov degrees per second)/Default",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 50.0
+ },
+ "CameraMouseLookRaceFovSpeedFast": {
+  "Value": 50.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Zoom Speed (fov degrees per second)/Fast",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 50.0
+ },
+ "CameraMouseLookRaceFovSpeedSlow": {
+  "Value": 10.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Zoom Speed (fov degrees per second)/Slow",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 50.0
+ },
+ "CameraMouseLookRaceMouseRotationSpeed": {
+  "Value": 0.4000000059604645,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Mouse Rotation Speed (degrees per pixel)",
+  "SliderMin": 0.0010000000474974513,
+  "SliderMax": 2.0
+ },
+ "CameraMouseLookRaceNearClip": {
+  "Value": 0.5,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Near clip (meters)",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 20.0
+ },
+ "CameraMouseLookRaceFarClip": {
+  "Value": 400.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/In Race/Far clip (meters)",
+  "SliderMin": 21.0,
+  "SliderMax": 2000.0
+ },
+ "CameraMouseLookFrontEndMoveSpeedDefault": {
+  "Value": 5.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Move Speed (meters per second)/Default",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 100.0
+ },
+ "CameraMouseLookFrontEndMoveSpeedFast": {
+  "Value": 10.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Move Speed (meters per second)/Fast",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 100.0
+ },
+ "CameraMouseLookFrontEndMoveSpeedSlow": {
+  "Value": 2.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Move Speed (meters per second)/Slow",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 100.0
+ },
+ "CameraMouseLookFrontEndRotationSpeedDefault": {
+  "Value": 40.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Rotation Speed (degrees per second)/Default",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 360.0
+ },
+ "CameraMouseLookFrontEndRotationSpeedFast": {
+  "Value": 120.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Rotation Speed (degrees per second)/Fast",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 360.0
+ },
+ "CameraMouseLookFrontEndRotationSpeedSlow": {
+  "Value": 4.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Rotation Speed (degrees per second)/Slow",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 360.0
+ },
+ "CameraMouseLookFrontEndFovSpeedDefault": {
+  "Value": 25.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Zoom Speed (fov degrees per second)/Default",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 50.0
+ },
+ "CameraMouseLookFrontEndFovSpeedFast": {
+  "Value": 50.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Zoom Speed (fov degrees per second)/Fast",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 100.0
+ },
+ "CameraMouseLookFrontEndFovSpeedSlow": {
+  "Value": 10.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Zoom Speed (fov degrees per second)/Slow",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 50.0
+ },
+ "CameraMouseLookFrontEndMouseRotationSpeed": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Mouse Rotation Speed (degrees per pixel)",
+  "SliderMin": 0.0010000000474974513,
+  "SliderMax": 1.0
+ },
+ "CameraMouseLookFrontEndNearClip": {
+  "Value": 0.5,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Near clip (meters)",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 20.0
+ },
+ "CameraMouseLookFrontEndFarClip": {
+  "Value": 400.0,
+  "DebugMenuPath": "Camera/Free Look (PC)/Front End/Far clip (meters)",
+  "SliderMin": 21.0,
+  "SliderMax": 2000.0
+ },
+ "MaxAccelerometerSteeringAngle": {
+  "Value": 25.0,
+  "DebugMenuPath": "Controls/Max Accelerometer Steering Angle",
+  "SliderMin": 3.0,
+  "SliderMax": 60.0
+ },
+ "TiltDragHoldPressLength": {
+  "Value": 0.3400000035762787,
+  "DebugMenuPath": "Controls/Tilt Drag Hold Press Length",
+  "SliderMin": 0.0,
+  "SliderMax": 3.0
+ },
+ "TiltDragDeadZone": {
+  "Value": 0.14000000059604645,
+  "DebugMenuPath": "Controls/Tilt Drag Dead Zone",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "SwipeToNitro": {
+  "Value": true,
+  "DebugMenuPath": "Controls/Swipe To Nitro"
+ },
+ "AssistedFreeDriving": {
+  "Value": true,
+  "DebugMenuPath": "Controls/AssistedFreeDriving"
+ },
+ "VirtualSteeringWheelControlSchemeRiseRate": {
+  "Value": 20.0,
+  "DebugMenuPath": "Control Schemes/Virtual Wheel/Rise Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "VirtualSteeringWheelControlSchemeOppositeSignRiseRate": {
+  "Value": 20.0,
+  "DebugMenuPath": "Control Schemes/Virtual Wheel/Opposite Sign Rise Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "VirtualSteeringWheelControlSchemeFallRate": {
+  "Value": 20.0,
+  "DebugMenuPath": "Control Schemes/Virtual Wheel/Fall Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "TouchSidesControlSchemeRiseRate": {
+  "Value": 1.2000000476837158,
+  "DebugMenuPath": "Control Schemes/Touch Sides/Rise Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "TouchSidesControlSchemeOppositeSignRiseRate": {
+  "Value": 10.0,
+  "DebugMenuPath": "Control Schemes/Touch Sides/Opposite Sign Rise Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "TouchSidesControlSchemeFallRate": {
+  "Value": 10.0,
+  "DebugMenuPath": "Control Schemes/Touch Sides/Fall Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PointerControlLowSpeedSteeringMaxSpeed": {
+  "Value": 32.0,
+  "DebugMenuPath": "Control Schemes/Pointer/Low Speed Max Speed (KPH)",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "PointerControlHighSpeedSteeringMinSpeed": {
+  "Value": 64.0,
+  "DebugMenuPath": "Control Schemes/Pointer/High Speed Min Speed (KPH)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PointerControlLowSpeedSteeringInputMap": {
+  "DebugMenuPath": "Control Schemes/Pointer/Low Speed Input Map",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.029999999329447746,
+    "y": 0.0
+   },
+   {
+    "x": 0.10000000149011612,
+    "y": 0.029999999329447746
+   },
+   {
+    "x": 0.4000000059604645,
+    "y": 0.20000000298023224
+   },
+   {
+    "x": 0.6000000238418579,
+    "y": 0.5
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "PointerControlHighSpeedSteeringInputMap": {
+  "DebugMenuPath": "Control Schemes/Pointer/High Speed Input Map",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.029999999329447746,
+    "y": 0.0
+   },
+   {
+    "x": 0.10000000149011612,
+    "y": 0.029999999329447746
+   },
+   {
+    "x": 0.4000000059604645,
+    "y": 0.20000000298023224
+   },
+   {
+    "x": 0.6000000238418579,
+    "y": 0.5
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "PointerControlSchemeDriftDamping": {
+  "Value": 1.0,
+  "DebugMenuPath": "Control Schemes/Pointer/Drift Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "PointerControlSchemeRiseRate": {
+  "Value": 3.880000114440918,
+  "DebugMenuPath": "Control Schemes/Pointer/Rise Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PointerControlSchemeOppositeSignRiseRate": {
+  "Value": 20.0,
+  "DebugMenuPath": "Control Schemes/Pointer/Opposite Sign Rise Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PointerControlSchemeFallRate": {
+  "Value": 20.0,
+  "DebugMenuPath": "Control Schemes/Pointer/Fall Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PointerControlSchemeInputFilterRate": {
+  "Value": 1.0,
+  "DebugMenuPath": "Control Schemes/Pointer/Input Filter Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CopsControlSchemeBrakingRiseRate": {
+  "Value": 2.5,
+  "DebugMenuPath": "Control Schemes/Cops/Braking/Rise Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "CopsControlSchemeBrakingFallRate": {
+  "Value": 20.0,
+  "DebugMenuPath": "Control Schemes/Cops/Braking/Fall Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "CopsControlSchemeBrakingThreshold": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Control Schemes/Cops/Braking/Threshold",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "BrakeLightBrakingThreshold": {
+  "Value": 0.0,
+  "DebugMenuPath": "Control Schemes/Cops/Braking/Brake light Braking Threshold",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "BrakeMinSpeedLimit": {
+  "Value": 10.0,
+  "DebugMenuPath": "Control Schemes/Cops/Braking/Speed Limit/Min Speed Limit (KPH)",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "CopsTouchControlSchemeBrakingInputDelay": {
+  "Value": 0.2800000011920929,
+  "DebugMenuPath": "Control Schemes/Cops/Braking/Touch Sides Held Input Delay",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CopsVirtualControlSchemeBrakingInputDelay": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Control Schemes/Cops/Braking/Virtual Steer Held Input Delay",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CopsControlSchemeBrakeIconYOffset": {
+  "Value": 50.0,
+  "DebugMenuPath": "Control Schemes/Cops/Brake Icon Y Offset",
+  "SliderMin": -100.0,
+  "SliderMax": 100.0
+ },
+ "OpponentHealthBarType": {
+  "Value": 0,
+  "DebugMenuPath": "UI/Markers/Opponent/Health Bar Type",
+  "Choices": [
+   0,
+   1,
+   2
+  ],
+  "Labels": [
+   "None",
+   "Bumper",
+   "Avatar_Marker"
+  ]
+ },
+ "InterceptorOpponentHealth": {
+  "Value": 50.0,
+  "DebugMenuPath": "Damage/Opponent Health/Interceptor",
+  "SliderMin": 10.0,
+  "SliderMax": 1000.0
+ },
+ "BustNitroAmount": {
+  "Value": 0.0,
+  "DebugMenuPath": "Nitro/Nitro awarded after a bust",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "SimulatorControlSteeringInputMap": {
+  "DebugMenuPath": "Control Schemes/Simulator/Input Map",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.1599999964237213,
+    "y": 0.12999999523162842
+   },
+   {
+    "x": 0.44999998807907104,
+    "y": 0.4000000059604645
+   },
+   {
+    "x": 0.8500000238418579,
+    "y": 0.75
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "AccelerometerControlSteeringInputMap": {
+  "DebugMenuPath": "Control Schemes/Accelerometer/Input Map",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.019999999552965164,
+    "y": 0.0
+   },
+   {
+    "x": 0.4000000059604645,
+    "y": 0.25
+   },
+   {
+    "x": 0.75,
+    "y": 0.5
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "HDMIAccelerometerControlSteeringInputMap": {
+  "DebugMenuPath": "Control Schemes/Accelerometer/HDMI Input Map",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.029999999329447746,
+    "y": 0.0
+   },
+   {
+    "x": 0.6000000238418579,
+    "y": 0.25
+   },
+   {
+    "x": 0.8399999737739563,
+    "y": 0.4000000059604645
+   },
+   {
+    "x": 1.0,
+    "y": 0.800000011920929
+   }
+  ]
+ },
+ "VirtualSteeringWheelSteeringInputWindowWidth": {
+  "Value": 75.86000061035156,
+  "DebugMenuPath": "Control Schemes/Virtual Steering Wheel/Input Window Width",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "VirtualSteeringWheelSteeringWheelYOffset": {
+  "Value": 20.0,
+  "DebugMenuPath": "Control Schemes/Virtual Steering Wheel/Steering Wheel Y Offset",
+  "SliderMin": -100.0,
+  "SliderMax": 100.0
+ },
+ "VirtualSteeringWheelMaxSteeringWheelAngle": {
+  "Value": 85.0,
+  "DebugMenuPath": "Control Schemes/Virtual Steering Wheel/Max Steering Wheel Angle (Degrees)",
+  "SliderMin": 0,
+  "SliderMax": 180.0
+ },
+ "FreeSwipeLowSpeedRangeStart": {
+  "Value": 20.0,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Low Speed Range Start",
+  "SliderMin": 0,
+  "SliderMax": 100.0
+ },
+ "FreeSwipeLowSpeedRangeEnd": {
+  "Value": 30.0,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Low Speed Range End",
+  "SliderMin": 0,
+  "SliderMax": 100.0
+ },
+ "FreeSwipeSensitivityMin": {
+  "Value": 1.0,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Sensitivity Min",
+  "SliderMin": 1.0,
+  "SliderMax": 10.0
+ },
+ "FreeSwipeSensitivityMax": {
+  "Value": 2.5,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Sensitivity Max",
+  "SliderMin": 1.0,
+  "SliderMax": 10.0
+ },
+ "FreeSwipeHeldTimeMin": {
+  "Value": 0.3499999940395355,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Held Time Min",
+  "SliderMin": 0,
+  "SliderMax": 2.0
+ },
+ "FreeSwipeHeldTimeMax": {
+  "Value": 0.4000000059604645,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Held Time Max",
+  "SliderMin": 0,
+  "SliderMax": 2.0
+ },
+ "FreeSwipeHorizontalActionMin": {
+  "Value": 0.009999999776482582,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Horizontal Action Min",
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "FreeSwipeHorizontalActionMax": {
+  "Value": 0.15000000596046448,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Horizontal Action Max",
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "FreeSwipeVerticalActionLength": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Vertical Action Length",
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "SwipeMaxDeathTime": {
+  "Value": 0.15000000596046448,
+  "DebugMenuPath": "Control Schemes/Swipe Max Death Time",
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "FreeSwipeDecayMin": {
+  "Value": 2.0,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Steering Angle Decay Min",
+  "SliderMin": 0,
+  "SliderMax": 10
+ },
+ "FreeSwipeDecayMax": {
+  "Value": 10.0,
+  "DebugMenuPath": "Control Schemes/Free Swipe/Steering Angle Decay Max",
+  "SliderMin": 0,
+  "SliderMax": 10
+ },
+ "DoubleTapInterval": {
+  "Value": 0.75,
+  "DebugMenuPath": "Control Schemes/Double Tap/Double Tap Interval(Sec)",
+  "SliderMin": 0.20000000298023224,
+  "SliderMax": 1.5
+ },
+ "MaxDistanceBetweenTaps": {
+  "Value": 100,
+  "DebugMenuPath": "Control Schemes/Double Tap/Max Distance Between Taps(Px)",
+  "SliderMin": 10,
+  "SliderMax": 300
+ },
+ "ChangeLaneDistance": {
+  "Value": 0.49000000953674316,
+  "DebugMenuPath": "Controls/Change Lane Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "HoldInputDelayTime": {
+  "Value": 0.0,
+  "DebugMenuPath": "Controls/Hold Input Delay Time",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "HoldInputDistanceThreshold": {
+  "Value": 5.0,
+  "DebugMenuPath": "Controls/Hold Input Distance Threshold",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "ReverseTime": {
+  "Value": 0.009999999776482582,
+  "DebugMenuPath": "Controls/Reverse Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "ReverseEnabled": {
+  "Value": false,
+  "DebugMenuPath": "Controls/Reverse Enabled"
+ },
+ "SwipeDistanceThreshold": {
+  "Value": 8.0,
+  "DebugMenuPath": "Controls/Swipe Distance Threshold",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "SwipeDeadZone": {
+  "Value": 0,
+  "DebugMenuPath": "Controls/Swipe Dead Zone Size",
+  "SliderMin": 0,
+  "SliderMax": 45
+ },
+ "SwipeAngleOffset": {
+  "Value": 0,
+  "DebugMenuPath": "Controls/Swipe Angle Offset",
+  "SliderMin": -45.0,
+  "SliderMax": 45.0
+ },
+ "SwipeExpireTime": {
+  "Value": 0.5,
+  "DebugMenuPath": "Controls/Swipe Expire Time",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "AutoBrakeMinSpeedGripMap": {
+  "DebugMenuPath": "Auto Brake/Min Speed Grip Map (kph)",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10000.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 500.0,
+  "Nodes": [
+   {
+    "x": 6644.0,
+    "y": 90.0
+   },
+   {
+    "x": 8404.0,
+    "y": 100.0
+   },
+   {
+    "x": 8737.0,
+    "y": 110.0
+   },
+   {
+    "x": 12231.0,
+    "y": 130.0
+   },
+   {
+    "x": 13413.0,
+    "y": 140.0
+   },
+   {
+    "x": 13683.0,
+    "y": 150.0
+   },
+   {
+    "x": 15579.0,
+    "y": 200.0
+   }
+  ]
+ },
+ "AutoBrakeMaxSpeedGripMap": {
+  "DebugMenuPath": "Auto Brake/Max Speed Grip Map (kph)",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10000.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 500.0,
+  "Nodes": [
+   {
+    "x": 6644.0,
+    "y": 180.0
+   },
+   {
+    "x": 8404.0,
+    "y": 190.0
+   },
+   {
+    "x": 8737.0,
+    "y": 200.0
+   },
+   {
+    "x": 12231.0,
+    "y": 220.0
+   },
+   {
+    "x": 13413.0,
+    "y": 230.0
+   },
+   {
+    "x": 13683.0,
+    "y": 240.0
+   },
+   {
+    "x": 15579.0,
+    "y": 290.0
+   }
+  ]
+ },
+ "HardCollisionThreshold": {
+  "Value": 100.0,
+  "DebugMenuPath": "Collision/Thresholds/Normal Collisions/Hard",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "MediumCollisionThreshold": {
+  "Value": 50.0,
+  "DebugMenuPath": "Collision/Thresholds/Normal Collisions/Medium",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "LightCollisionThreshold": {
+  "Value": 10.0,
+  "DebugMenuPath": "Collision/Thresholds/Normal Collisions/Light",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "HardScrapeSpeedThreshold": {
+  "Value": 100.0,
+  "DebugMenuPath": "Collision/Thresholds/Scrape Speed/Hard",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "MediumScrapeSpeedThreshold": {
+  "Value": 50.0,
+  "DebugMenuPath": "Collision/Thresholds/Scrape Speed/Medium",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "LightScrapeSpeedThreshold": {
+  "Value": 5.0,
+  "DebugMenuPath": "Collision/Thresholds/Scrape Speed/Light",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "HardInCrashCollisionThreshold": {
+  "Value": 40.0,
+  "DebugMenuPath": "Collision/Thresholds/In-crash/Hard",
+  "SliderMin": 1.0,
+  "SliderMax": 100.0
+ },
+ "MediumInCrashCollisionThreshold": {
+  "Value": 20.0,
+  "DebugMenuPath": "Collision/Thresholds/In-crash/Medium",
+  "SliderMin": 1.0,
+  "SliderMax": 100.0
+ },
+ "LightInCrashCollisionThreshold": {
+  "Value": 3.0,
+  "DebugMenuPath": "Collision/Thresholds/In-crash/Light",
+  "SliderMin": 1.0,
+  "SliderMax": 100.0
+ },
+ "WallCollisionInertiaScaleFactor": {
+  "Value": 2.5,
+  "DebugMenuPath": "Collision/Inertia Scale/Walls",
+  "SliderMin": 1.0,
+  "SliderMax": 5.0
+ },
+ "GroundCollisionInertiaScaleFactor": {
+  "Value": 2.0,
+  "DebugMenuPath": "Collision/Inertia Scale/Ground",
+  "SliderMin": 1.0,
+  "SliderMax": 5.0
+ },
+ "TrafficCollisionInertiaScaleFactor": {
+  "Value": 2.0,
+  "DebugMenuPath": "Collision/Inertia Scale/Traffic",
+  "SliderMin": 1.0,
+  "SliderMax": 5.0
+ },
+ "JumpCollisionInertiaScaleFactor": {
+  "Value": 10.0,
+  "DebugMenuPath": "Collision/Inertia Scale/Jumps",
+  "SliderMin": 1.0,
+  "SliderMax": 20.0
+ },
+ "JumpCollisionAngularFactor": {
+  "Value": 0.0,
+  "DebugMenuPath": "Collision/Angular Factor/Jumps",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "WallCollisionAngularFactor": {
+  "Value": 0.0,
+  "DebugMenuPath": "Collision/Angular Factor/Walls",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "GroundCarCollisionAngularFactor": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "Collision/Angular Factor/Ground vs Car",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "GroundTrafficCollisionAngularFactor": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Collision/Angular Factor/Ground vs Traffic",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarTrafficCollisionCarAngularFactor": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Collision/Angular Factor/Car Vs. Traffic",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarTrafficCollisionTrafficAngularFactor": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Collision/Angular Factor/Traffic Vs. Car",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarCarCollisionCarAngularFactor": {
+  "Value": 0.699999988079071,
+  "DebugMenuPath": "Collision/Angular Factor/AI Car Vs. AI Car",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PlayerCarCarCollisionCarAngularFactor": {
+  "Value": 0.699999988079071,
+  "DebugMenuPath": "Collision/Angular Factor/Player Car Vs. AI Car",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CollidedWithPlayerCarCarCollisionCarAngularFactor": {
+  "Value": 0.699999988079071,
+  "DebugMenuPath": "Collision/Angular Factor/AI Car Vs. Player Car",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PlayerCopCollisionCarAngularFactor": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Collision/Angular Factor/Player Vs. Cop Car",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AICopCollisionCarAngularFactor": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Collision/Angular Factor/AI Car Vs. Cop Car",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CopCopCollisionCarAngularFactor": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Collision/Angular Factor/Cop Car Vs. Cop Car",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarCarCollisionFriction": {
+  "Value": 0.0,
+  "DebugMenuPath": "Collision/Car Car/Friction",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarCarCollisionRestitution": {
+  "Value": 0.25,
+  "DebugMenuPath": "Collision/Car Car/Restitution",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "RoadblockCarLinearDamping": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Collision/Damping/Roadblock Car Linear Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "RoadblockCarAngularDamping": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Collision/Damping/Roadblock Car Angular Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TrafficCarLinearDamping": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "Collision/Damping/Traffic Car Linear Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TrafficCarAngularDamping": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "Collision/Damping/Traffic Car Angular Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CollisionVelocityLimitEnable": {
+  "Value": true,
+  "DebugMenuPath": "Collision/Damping/Enable Collision Velocity Limiting"
+ },
+ "CollisionWallAngularVelocityLimit": {
+  "Value": 2.5999999046325684,
+  "DebugMenuPath": "Collision/Damping/Wall Collision Max Angular Velocity",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "CollisionWallLinearVelocityLimit": {
+  "Value": 20.0,
+  "DebugMenuPath": "Collision/Damping/Wall Collision Max Linear Velocity Direction",
+  "SliderMin": 0.0,
+  "SliderMax": 180.0
+ },
+ "CollisionWallVelocityLimitTime": {
+  "Value": 0.25,
+  "DebugMenuPath": "Collision/Damping/Wall Collision Velocity Limiting Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CollisionJumpAngularVelocityLimit": {
+  "Value": 1.0,
+  "DebugMenuPath": "Collision/Damping/Jump Collision Max Angular Velocity",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "CollisionJumpLinearVelocityLimit": {
+  "Value": 5.0,
+  "DebugMenuPath": "Collision/Damping/Jump Collision Max Linear Velocity Direction Change",
+  "SliderMin": 0.0,
+  "SliderMax": 180.0
+ },
+ "CollisionJumpVelocityLimitTime": {
+  "Value": 0.15000000596046448,
+  "DebugMenuPath": "Collision/Damping/Jump Collision Velocity Limiting Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "UseProportionalDamagePenalty": {
+  "Value": false,
+  "DebugMenuPath": "Collision Penalties/Use Proportional Damage Penalty"
+ },
+ "TimePenaltySoftCollision": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Collision Penalties/Time Penalty Soft Collision",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "TimePenaltyMediumCollision": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "Collision Penalties/Time Penalty Medium Collision",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "TimePenaltyHardCollision": {
+  "Value": 1.0,
+  "DebugMenuPath": "Collision Penalties/Time Penalty Hard Collision",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "SoftCollisionSpeed": {
+  "Value": 10.0,
+  "DebugMenuPath": "Collision Penalties/Soft Collision Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "MediumCollisionSpeed": {
+  "Value": 50.0,
+  "DebugMenuPath": "Collision Penalties/Medium Collision Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "HardCollisionSpeed": {
+  "Value": 75.0,
+  "DebugMenuPath": "Collision Penalties/Hard Collision Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CollisionPenaltyCooldownTime": {
+  "Value": 3.0,
+  "DebugMenuPath": "Collision Penalties/Cooldown Time",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "TrafficCarRadius": {
+  "Value": 8.0,
+  "DebugMenuPath": "Collision/Traffic/Radius",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "TrafficCarMaxLookAhead": {
+  "Value": 50.0,
+  "DebugMenuPath": "Collision/Traffic/Max Look Ahead",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "PlayerMinSpeedForTrafficHorn": {
+  "Value": 0.0,
+  "DebugMenuPath": "Collision/Traffic/Player Min Speed For Traffic Horn",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "MinDistanceBetweenTrafficCars": {
+  "Value": 20.0,
+  "DebugMenuPath": "Collision/Traffic/Min Distance Between Traffic",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "LaunchControlCoefficientKp": {
+  "Value": 0.02500000037252903,
+  "DebugMenuPath": "AI/Launch Control/Kp",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "LaunchControlCoefficientKi": {
+  "Value": 0.02500000037252903,
+  "DebugMenuPath": "AI/Launch Control/Ki",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "LaunchControlCoefficientKd": {
+  "Value": 0.25,
+  "DebugMenuPath": "AI/Launch Control/Kd",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIRacelineSmoothIn": {
+  "Value": 0.6499999761581421,
+  "DebugMenuPath": "AI/Raceline/Radius Smooth In Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIRacelineSmoothOut": {
+  "Value": 0.699999988079071,
+  "DebugMenuPath": "AI/Raceline/Radius Smooth Out Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIRacelineRadiusMultiplyFactor": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Raceline/Radius Multiply Factor",
+  "SliderMin": 0.5,
+  "SliderMax": 1.5
+ },
+ "AIRacelineUpdateTime": {
+  "Value": 0.5,
+  "DebugMenuPath": "AI/Raceline/Update Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "AIRacelineLength": {
+  "Value": 300.0,
+  "DebugMenuPath": "AI/Raceline/Raceline Length",
+  "SliderMin": 100.0,
+  "SliderMax": 600.0
+ },
+ "AIRacelineCorridorLimit": {
+  "Value": 30,
+  "DebugMenuPath": "AI/Raceline/Vis Corridor Look Ahead Limit",
+  "SliderMin": 20,
+  "SliderMax": 50
+ },
+ "AIRacelineTrackEdge": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Raceline/Track Edge",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "AIRacelineSpeedScaleFactor": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Raceline/Corner Speed Scale Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIMaxSpeedToAllowCloseOppositeSidedLaneSnap": {
+  "Value": 0.4000000059604645,
+  "DebugMenuPath": "AI/Steering/DragMode/Velocity To Snap To Nearest Lane On Skid",
+  "SliderMin": 0.0,
+  "SliderMax": 15.0
+ },
+ "AISteeringTurnRate": {
+  "Value": 3.0,
+  "DebugMenuPath": "AI/Steering/DragMode/Steering Turn Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "AIDragSteeringDamping": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/DragMode/Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIDragSteeringMaxAngle": {
+  "Value": 45.0,
+  "DebugMenuPath": "AI/Steering/DragMode/Max Steering Angle (degrees)",
+  "SliderMin": 0.0,
+  "SliderMax": 45.0
+ },
+ "AIDragSteeringMinAngle": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Steering/DragMode/Min Steering Angle (degrees)",
+  "SliderMin": 0.0,
+  "SliderMax": 45.0
+ },
+ "AICarPositionWeightTowardsSteeringTarget": {
+  "Value": 0.5,
+  "DebugMenuPath": "AI/Steering/DragMode/Car Position Weight Towards Steering Target",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIDragMinLookAheadDistance": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Steering/DragMode/Drag Min Look Ahead Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIDragMaxLookAheadDistance": {
+  "Value": 17.0,
+  "DebugMenuPath": "AI/Steering/DragMode/Drag Max Look Ahead Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIDragLookAheadTime": {
+  "Value": 0.3499999940395355,
+  "DebugMenuPath": "AI/Steering/DragMode/Drag Look Ahead Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "AILaneAssistMinLookAheadDistance": {
+  "Value": 8.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Look Ahead Distance Min",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AILaneAssistMaxLookAheadDistance": {
+  "Value": 15.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Look Ahead Distance Max",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AILaneAssistLookAheadTime": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Look Ahead Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "AILaneAssistTurnRateMin": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Steering Turn Rate (Min)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "AILaneAssistTurnRateMax": {
+  "Value": 2.5899999141693115,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Steering Turn Rate (Max)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "AILaneAssistTurnRateMaxSpeed": {
+  "Value": 200.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Steering Turn Rate (Speed Max kmh)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "AILaneAssistSteerScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Lane Steer Assist Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AILaneAssistSteerMax": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Lane Steer Assist Max Force",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "AILaneAssistSteerTorqueStiffness": {
+  "Value": 403.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Torque Spring Stiffness",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "AILaneAssistSteerTorqueDamping": {
+  "Value": 42.7599983215332,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Torque Spring Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AILaneAssistSteerTorqueMax": {
+  "Value": 100.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Torque Spring Max",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "AILaneAssistCollisionTime": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Collision Time",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "AILaneAssistLaneCancelDelay": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Lane Cancel Delay Time",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "AILaneAssistBlendMultiplier": {
+  "Value": 1.5,
+  "DebugMenuPath": "AI/Steering/LaneAssist/AI/Lane Assist Blend Multiplier",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "PlayerLaneAssistMinLookAheadDistance": {
+  "Value": 8.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Look Ahead Distance Min",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "PlayerLaneAssistMaxLookAheadDistance": {
+  "Value": 15.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Look Ahead Distance Max",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "PlayerLaneAssistLookAheadTime": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Look Ahead Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "PlayerLaneAssistTurnRateMin": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Steering Turn Rate (Min)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "PlayerLaneAssistTurnRateMax": {
+  "Value": 2.5899999141693115,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Steering Turn Rate (Max)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "PlayerLaneAssistTurnRateMaxSpeed": {
+  "Value": 200.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Steering Turn Rate (Speed Max kmh)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PlayerLaneAssistSteerScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Lane Steer Assist Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PlayerLaneAssistSteerMax": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Lane Steer Assist Max Force",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "PlayerLaneAssistSteerTorqueStiffness": {
+  "Value": 403.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Torque Spring Stiffness",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "PlayerLaneAssistSteerTorqueDamping": {
+  "Value": 42.7599983215332,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Torque Spring Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "PlayerLaneAssistSteerTorqueMax": {
+  "Value": 100.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Torque Spring Max",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "PlayerLaneAssistRollTorqueStiffness": {
+  "Value": 0.0689999982714653,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Body Roll Spring Stiffness",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "PlayerLaneAssistRollTorqueDamping": {
+  "Value": 0.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Body Roll Spring Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 0.5
+ },
+ "PlayerLaneAssistRollTorqueMax": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Body Roll Spring Max",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PlayerLaneAssistCollisionTime": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Collision Time",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "PlayerLaneAssistLaneCancelDelay": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "AI/Steering/LaneAssist/Player/Lane Cancel Delay Time",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "AIFreeSteerNoiseMultiplier": {
+  "Value": 0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Noise Multiplier",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "AIFreeSteerLaneAssistScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Lane Steer Assist Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIFreeSteerMinLookAheadDistance": {
+  "Value": 8.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Look Ahead Distance Min",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIFreeSteerMaxLookAheadDistance": {
+  "Value": 15.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Look Ahead Distance Max",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIFreeSteerLookAheadTime": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Look Ahead Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "AIFreeSteerTorqueStiffness": {
+  "Value": 1000.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Torque Spring Stiffness",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "AIFreeSteerTorqueDamping": {
+  "Value": 42.7599983215332,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Torque Spring Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIFreeSteerTorqueMax": {
+  "Value": 500.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Torque Spring Max",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "RaycastCarMaxYawSpeed": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Assist/Yaw/Max Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "RaycastCarYawAssistMaxImpulse": {
+  "Value": 1000.0,
+  "DebugMenuPath": "Car/Assist/Yaw/Max Impulse",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "AIMinLookAheadDistance": {
+  "Value": 14.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Min Look Ahead Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "AIMaxLookAheadDistance": {
+  "Value": 25.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Max Look Ahead Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "AILookAheadTime": {
+  "Value": 0.3499999940395355,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Look Ahead Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "LateralGripFactorLookup": {
+  "DebugMenuPath": "Car/Steering/Lateral Grip Factor",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 400.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 100.0,
+    "y": 0.0
+   },
+   {
+    "x": 250.0,
+    "y": 0.0
+   },
+   {
+    "x": 300.0,
+    "y": 1.75
+   },
+   {
+    "x": 400.0,
+    "y": 2.5
+   }
+  ]
+ },
+ "AILateralGripFactorLookup": {
+  "DebugMenuPath": "Car/Steering/AI Lateral Grip Factor",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 400.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 100.0,
+    "y": 0.0
+   },
+   {
+    "x": 250.0,
+    "y": 0.5
+   },
+   {
+    "x": 300.0,
+    "y": 1.75
+   },
+   {
+    "x": 400.0,
+    "y": 2.5
+   }
+  ]
+ },
+ "AILateralGripFactor": {
+  "Value": 0.15000000596046448,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Lateral Grip Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AISteeringMaxAngle": {
+  "Value": 45.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Max Steering Angle (degrees)",
+  "SliderMin": 0.0,
+  "SliderMax": 45.0
+ },
+ "AISteeringMinAngle": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Min Steering Angle (degrees)",
+  "SliderMin": 0.0,
+  "SliderMax": 45.0
+ },
+ "AISteeringDamping": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/FreeSteer/Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AISteeringProportionalCoefficient": {
+  "Value": 0.8999999761581421,
+  "DebugMenuPath": "AI/Steering/PID/Proportional",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AISteeringIntegralCoefficient": {
+  "Value": 0.008999999612569809,
+  "DebugMenuPath": "AI/Steering/PID/Integral",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AISteeringDerivativeCoefficient": {
+  "Value": 0.008999999612569809,
+  "DebugMenuPath": "AI/Steering/PID/Derivative",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AISteeringWallCollisionRadiusScale": {
+  "Value": 0.800000011920929,
+  "DebugMenuPath": "AI/Steering/Collision/Wall Collision Radius Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "AIFollowRacingLineSteeringTargetNoiseScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/Follow Racing Line/Noise/Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIFollowRacingLineSteeringTargetNoiseSpeed": {
+  "Value": 0.029999999329447746,
+  "DebugMenuPath": "AI/Steering/Follow Racing Line/Noise/Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "AIFollowRacingLineSteeringTargetNoiseFilterRate": {
+  "Value": 0.5699999928474426,
+  "DebugMenuPath": "AI/Steering/Follow Racing Line/Noise/Filter Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AICollisionAvoidanceSteeringTargetMinLookAheadTime": {
+  "Value": 0.25,
+  "DebugMenuPath": "AI/Steering/Collision Avoidance/Min Look Ahead Time",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AICollisionAvoidanceSteeringTargetLookAheadTimeCollisionTimeOffset": {
+  "Value": 0.20999999344348907,
+  "DebugMenuPath": "AI/Steering/Collision Avoidance/Look Ahead Time Collision Time Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "AIExpectedSpeedScale": {
+  "DebugMenuPath": "AI/Stats/Expected Speed Percent Decrease",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.20000000298023224
+   },
+   {
+    "x": 0.10000000149011612,
+    "y": 0.10000000149011612
+   },
+   {
+    "x": 0.20000000298023224,
+    "y": 0.10000000149011612
+   },
+   {
+    "x": 0.30000001192092896,
+    "y": 0.10000000149011612
+   },
+   {
+    "x": 0.4000000059604645,
+    "y": 0.10000000149011612
+   },
+   {
+    "x": 0.5,
+    "y": 0.10000000149011612
+   },
+   {
+    "x": 0.6000000238418579,
+    "y": 0.07500000298023224
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 0.07500000298023224
+   },
+   {
+    "x": 0.800000011920929,
+    "y": 0.05000000074505806
+   },
+   {
+    "x": 0.8999999761581421,
+    "y": 0.05000000074505806
+   },
+   {
+    "x": 1.0,
+    "y": 0.05000000074505806
+   }
+  ]
+ },
+ "RacerRubberbandingConfig": {
+  "DebugMenuPath": "AI/Rubber Banding/Racer",
+  "Cooldown": {
+   "Value": 1.0,
+   "SliderMin": 0.0,
+   "SliderMax": 120.0
+  },
+  "CatchUp": {
+   "MinAccelerateDistance": {
+    "Value": 10.0,
+    "SliderMin": 0.0,
+    "SliderMax": 200.0
+   },
+   "MaxAccelerateDistance": {
+    "Value": 75.0,
+    "SliderMin": 0.0,
+    "SliderMax": 600.0
+   },
+   "DisabledDistance": {
+    "Value": 25.0,
+    "SliderMin": 0.0,
+    "SliderMax": 200.0
+   },
+   "MaxSpeedIncrease": {
+    "Value": 200.0,
+    "SliderMin": 0.0,
+    "SliderMax": 200.0
+   },
+   "MinPedalValue": {
+    "Value": 0.6000000238418579,
+    "SliderMin": 0.0,
+    "SliderMax": 1.0
+   },
+   "MaxPedalValue": {
+    "Value": 1.0,
+    "SliderMin": 0.0,
+    "SliderMax": 1.0
+   },
+   "Curve": {
+    "Type": {
+     "Value": 17
+    },
+    "InverseX": {
+     "Value": false
+    },
+    "InverseY": {
+     "Value": false
+    }
+   }
+  },
+  "SlowDown": {
+   "CoastingDistance": {
+    "Value": 5.0,
+    "SliderMin": 0.0,
+    "SliderMax": 200.0
+   },
+   "MinBrakingDistance": {
+    "Value": 40.0,
+    "SliderMin": 0.0,
+    "SliderMax": 200.0
+   },
+   "MaxBrakingDistance": {
+    "Value": 230.0,
+    "SliderMin": 0.0,
+    "SliderMax": 600.0
+   },
+   "DisabledDistance": {
+    "Value": 15.0,
+    "SliderMin": 0.0,
+    "SliderMax": 200.0
+   },
+   "MaxSpeedReduction": {
+    "Value": 65.0,
+    "SliderMin": 0.0,
+    "SliderMax": 100.0
+   },
+   "MinPedalValue": {
+    "Value": 0.10000000149011612,
+    "SliderMin": 0.0,
+    "SliderMax": 1.0
+   },
+   "MaxPedalValue": {
+    "Value": 0.6499999761581421,
+    "SliderMin": 0.0,
+    "SliderMax": 1.0
+   },
+   "Curve": {
+    "Type": {
+     "Value": 1
+    },
+    "InverseX": {
+     "Value": false
+    },
+    "InverseY": {
+     "Value": false
+    }
+   }
+  }
+ },
+ "DistanceBehindPlayerCopNitroEnableThreshold": {
+  "Value": 50,
+  "DebugMenuPath": "AI/Rubber Banding/Racer/Distance behind player cop nitro enable threshold",
+  "SliderMin": 4294967196,
+  "SliderMax": 200
+ },
+ "AICopRubberBanding": {
+  "DebugMenuPath": "AI/Rubber Banding/Cop/Config",
+  "CatchUp": {
+   "ValueSpeedScale": 0.5,
+   "Distance": {
+    "Near": 0,
+    "Far": 20.0
+   },
+   "SpeedOffset": {
+    "Near": 100,
+    "Far": 200.0
+   },
+   "PedalScale": {
+    "Near": 2.5,
+    "Far": 3.0
+   }
+  },
+  "SlowDown": {
+   "ValueSpeedScale": 0.5,
+   "Distance": {
+    "Near": 5.0,
+    "Far": 30.0
+   },
+   "SpeedOffset": {
+    "Near": -50.0,
+    "Far": -200.0
+   },
+   "PedalScale": {
+    "Near": 2.5,
+    "Far": 3.0
+   },
+   "MinRacingLineSpeedScale": {
+    "Near": 1.0,
+    "Far": 0.30000001192092896
+   }
+  }
+ },
+ "AICopRaceRubberBandingTarget": {
+  "DebugMenuPath": "AI/Rubber Banding/Cop/Target",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": -100.0,
+  "SliderMaxY": 300.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 3000.0,
+    "y": 0.0
+   }
+  ]
+ },
+ "AINitroRangeOffsetUsesRubberBandingDistance": {
+  "Value": false,
+  "DebugMenuPath": "AI/Nitro/Range/Use Rubber Banding Distance"
+ },
+ "AINitroRangeEnterOffset": {
+  "Value": 5.0,
+  "DebugMenuPath": "AI/Nitro/Range/Allow Nitro At Distance",
+  "SliderMin": -50.0,
+  "SliderMax": 150.0
+ },
+ "AINitroRangeExitOffset": {
+  "Value": 15.0,
+  "DebugMenuPath": "AI/Nitro/Range/Disallow Nitro At Distance",
+  "SliderMin": -50.0,
+  "SliderMax": 150.0
+ },
+ "AIWaitTimeAfterEnteringNitroRangeMin": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Nitro/Range/Wait Time After Allowing Nitro/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "AIWaitTimeAfterEnteringNitroRangeMax": {
+  "Value": 6.5,
+  "DebugMenuPath": "AI/Nitro/Range/Wait Time After Allowing Nitro/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "AIWaitTimeAfterStoppingNitroEasyMin": {
+  "Value": 3.0,
+  "DebugMenuPath": "AI/Nitro/Wait Time After Stopping Nitro/Easy/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIWaitTimeAfterStoppingNitroEasyMax": {
+  "Value": 5.0,
+  "DebugMenuPath": "AI/Nitro/Wait Time After Stopping Nitro/Easy/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIWaitTimeAfterStoppingNitroHardMin": {
+  "Value": 3.0,
+  "DebugMenuPath": "AI/Nitro/Wait Time After Stopping Nitro/Hard/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIWaitTimeAfterStoppingNitroHardMax": {
+  "Value": 5.0,
+  "DebugMenuPath": "AI/Nitro/Wait Time After Stopping Nitro/Hard/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "AIMinNitroPercentage": {
+  "Value": 0.3499999940395355,
+  "DebugMenuPath": "AI/Nitro/Start Nitro Min Capacity",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AIMinDistanceOffRacingLine": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Steering/Off Racing Line Lookahead/Min Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 8.0
+ },
+ "AIOffRacingLineLookAheadScale": {
+  "Value": 6.099999904632568,
+  "DebugMenuPath": "AI/Steering/Off Racing Line Lookahead/Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 30.0
+ },
+ "AIMaxOffRacingLineForLookAheadScale": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Steering/Off Racing Line Lookahead/Max Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "RubberBandingTrainShuffleCooldown": {
+  "Value": 15.0,
+  "DebugMenuPath": "AI/Rubber Banding/Racer/Train Shuffle Cooldown",
+  "SliderMin": 0.0,
+  "SliderMax": 120.0
+ },
+ "PursuitRoadBlockDamageAmount": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "AI/Pursuit/Damage Done By Roadblock",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitNitroBackoffDistance": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Pursuit/Nitro Backoff Distance (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PursuitNitroBackoffMinNitro": {
+  "Value": 0.5,
+  "DebugMenuPath": "AI/Pursuit/Nitro Backoff Min Nitro",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitEBrakeBackoffDistance": {
+  "Value": 15.0,
+  "DebugMenuPath": "AI/Pursuit/HandBrake Backoff Distance (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PursuitEBrakeBackoffTime": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Pursuit/HandBrake Backoff Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "PursuitEBrakeSpeedLoss": {
+  "Value": 0.4000000059604645,
+  "DebugMenuPath": "AI/Pursuit/HandBrake Speed Loss",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitEBrakeNitroRecharge": {
+  "Value": 0.5,
+  "DebugMenuPath": "AI/Pursuit/HandBrake Nitro Recharge",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitCopsDamagedByPlayer": {
+  "Value": false,
+  "DebugMenuPath": "AI/Pursuit/Cops Only Damaged By Player"
+ },
+ "PursuitSideSwipeDamageTakenScale": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "AI/Pursuit/Damage Done To Cops In Side Swipe",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitSideSwipeDamageDoneScale": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "AI/Pursuit/Damage Done By Cops In Side Swipe",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitActivationRange": {
+  "Value": 250.0,
+  "DebugMenuPath": "AI/Pursuit/Activation Range (Cops) (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PursuitActivationRangeInitialCop": {
+  "Value": 120.0,
+  "DebugMenuPath": "AI/Pursuit/Activation Range (1st Cop) (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PursuitActivationRangeSpikeCop": {
+  "Value": 250.0,
+  "DebugMenuPath": "AI/Pursuit/Activation Range (Spike Cop) (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PursuitEnableBattleMechanic": {
+  "Value": true,
+  "DebugMenuPath": "AI/Pursuit/Enable Battling"
+ },
+ "PursuitBustedEnabled": {
+  "Value": false,
+  "DebugMenuPath": "Busted/Enabled"
+ },
+ "PursuitBustedMaxDistance": {
+  "Value": 30.0,
+  "DebugMenuPath": "Busted/Max Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "PursuitBustedMinSpeedKPH": {
+  "Value": 20.0,
+  "DebugMenuPath": "Busted/Min Speed KPH",
+  "SliderMin": 0.0,
+  "SliderMax": 400.0
+ },
+ "PursuitBustedMaxSpeedKPH": {
+  "Value": 50.0,
+  "DebugMenuPath": "Busted/Max Speed KPH",
+  "SliderMin": 0.0,
+  "SliderMax": 400.0
+ },
+ "PursuitBustedRate": {
+  "Value": 0.5,
+  "DebugMenuPath": "Busted/Maximum Rate (At min speed)",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitBustedDecayRate": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "Busted/Decay Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitDynamicPursuitEnabled": {
+  "Value": false,
+  "DebugMenuPath": "AI/Pursuit/Dynamic Pursuit Enabled"
+ },
+ "PursuitSpikeStripFrequency": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Pursuit/Spike Strip Cooldown Time (s)",
+  "SliderMin": 1.0,
+  "SliderMax": 180.0
+ },
+ "PursuitSpikeStripRangeLateralEasy": {
+  "Value": 4.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Spike Strip Range Lateral (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitSpikeStripRangeMinEasy": {
+  "Value": 120.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Spike Strip Range Min (m)",
+  "SliderMin": 1.0,
+  "SliderMax": 200.0
+ },
+ "PursuitSpikeStripRangeMaxEasy": {
+  "Value": 150.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Spike Strip Range Max (m)",
+  "SliderMin": 1.0,
+  "SliderMax": 200.0
+ },
+ "PursuitSpikeStripMinRoadWidthEasy": {
+  "Value": 12.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Spike Strip Min Road Width (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 30.0
+ },
+ "PursuitSpikeStripNoAttackZone": {
+  "Value": 150.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Spike Strip No AttackZone (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PursuitSpawnSpikeStrip": {
+  "Value": false,
+  "DebugMenuPath": "AI/Pursuit/Spawning Cops Do Spike Strip Attack"
+ },
+ "PursuitSpikeStripSpawnOnRoad": {
+  "Value": true,
+  "DebugMenuPath": "AI/Pursuit/Spike Strip Spawn On Road"
+ },
+ "PursuitSpikeStripSpawnDistance": {
+  "Value": 6000.0,
+  "DebugMenuPath": "AI/Pursuit/Spike Strip Spawn Distance (m)",
+  "SliderMin": 100.0,
+  "SliderMax": 10000.0
+ },
+ "PursuitSpikeStripSpawnStart": {
+  "Value": 300.0,
+  "DebugMenuPath": "AI/Pursuit/Spike Strip Spawn Startline Buffer (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "PursuitSpikeStripSpawnFinish": {
+  "Value": 300.0,
+  "DebugMenuPath": "AI/Pursuit/Spike Strip Spawn Finishline Buffer (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "PursuitSpikeStripRangeLateralHard": {
+  "Value": 4.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Spike Strip Range Lateral (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitSpikeStripRangeMinHard": {
+  "Value": 70.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Spike Strip Range Min (m)",
+  "SliderMin": 1.0,
+  "SliderMax": 200.0
+ },
+ "PursuitSpikeStripRangeMaxHard": {
+  "Value": 100.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Spike Strip Range Max (m)",
+  "SliderMin": 1.0,
+  "SliderMax": 200.0
+ },
+ "PursuitSpikeStripMinRoadWidthHard": {
+  "Value": 12.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Spike Strip Min Road Width (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 30.0
+ },
+ "SpikeStripChargeLength": {
+  "Value": 10.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Charge Length (Seconds)",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "SpikeStripDeploymentDelay": {
+  "Value": 1.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Deployment Delay",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "SpikeStripMinimumLifetime": {
+  "Value": 7.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Minimum Lifetime (Seconds)",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "SpikeStripDespawnDistance": {
+  "Value": 200.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Despawn Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "SpikeStripDespawnFadeOutLength": {
+  "Value": 1.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Fade Out Length (Seconds)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "SpikeStripHitSteerLength": {
+  "Value": 0.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Hit Steer Length (Seconds)",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "SpikeStripHitTorque": {
+  "Value": 0.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Hit Torque",
+  "SliderMin": 0.0,
+  "SliderMax": 25000.0
+ },
+ "PlayerSpikeStripHitTorqueScale": {
+  "Value": 0.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Player Hit Torque Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "SpikeStripPlayerSpeedLoss": {
+  "Value": 0.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Player Speed Loss Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "SpikeStripOpponentSpeedLoss": {
+  "Value": 0.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Opponent Speed Loss Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "SpikeStripDamageAmountRacer": {
+  "Value": 0.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Damage Amount (Racer)",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "SpikeStripDamageAmountCop": {
+  "Value": 0.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Damage Amount (Cop)",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "SpikeStripDamageAmountFromPlayerCop": {
+  "Value": 1.0,
+  "DebugMenuPath": "Blacklist Tech/Spike Strip/Damage Amount (FromPlayerCop)",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "BlacklistEMPRechargeTime": {
+  "Value": 5.0,
+  "DebugMenuPath": "Blacklist Tech/EMP/Recharge Time (Sec)",
+  "SliderMin": 0.0,
+  "SliderMax": 15.0
+ },
+ "BlacklistEMPMinDistance": {
+  "Value": 1.0,
+  "DebugMenuPath": "Blacklist Tech/EMP/Range: Min Distance From Car",
+  "SliderMin": 0,
+  "SliderMax": 150.0
+ },
+ "BlacklistEMPMaxDistance": {
+  "Value": 50,
+  "DebugMenuPath": "Blacklist Tech/EMP/Range: Max Distance From Car",
+  "SliderMin": 1,
+  "SliderMax": 150.0
+ },
+ "BlacklistEMPScreenPercentage": {
+  "Value": 0.6000000238418579,
+  "DebugMenuPath": "Blacklist Tech/EMP/Tracking Screen Percentage",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 1.0
+ },
+ "BlacklistEMPLockingDuration": {
+  "Value": 2,
+  "DebugMenuPath": "Blacklist Tech/EMP/Locking Duration",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 5.0
+ },
+ "BlacklistEMPOutOfRangeDuration": {
+  "Value": 0.5,
+  "DebugMenuPath": "Blacklist Tech/EMP/Out Of Range Duration",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 2.0
+ },
+ "BlacklistEMPStickinessDuration": {
+  "Value": 1.0,
+  "DebugMenuPath": "Blacklist Tech/EMP/Stickiness Duration",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 5.0
+ },
+ "BlacklistEMPEnableStickinessLogic": {
+  "Value": true,
+  "DebugMenuPath": "Blacklist Tech/EMP/Enable Stickiness Logic"
+ },
+ "BlacklistEMPHitDamageMin": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "Blacklist Tech/EMP/Damage/OnHit Health Percent Min",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "BlacklistEMPHitDamageMax": {
+  "Value": 0.5,
+  "DebugMenuPath": "Blacklist Tech/EMP/Damage/OnHit Health Percent Max",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "BlacklistEMPSlowdownDuration": {
+  "Value": 2.0,
+  "DebugMenuPath": "Blacklist Tech/EMP/Hit/Slowdown Duration",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "BlacklistEMPSteeringNoiseMultiplier": {
+  "Value": 2.5,
+  "DebugMenuPath": "Blacklist Tech/EMP/Hit/Steering Noise Multiplier",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "BlacklistEMPEnableStatusEffect": {
+  "Value": true,
+  "DebugMenuPath": "Blacklist Tech/EMP/Status/Enable Status Effect"
+ },
+ "BlacklistEMPStatusEffectDuration": {
+  "Value": 3.0,
+  "DebugMenuPath": "Blacklist Tech/EMP/Status/Effect Duration",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 5.0
+ },
+ "BlacklistEMPStatusEffectDamageMultiplier": {
+  "Value": 10.0,
+  "DebugMenuPath": "Blacklist Tech/EMP/Status/Damage Multiplier",
+  "SliderMin": 1.0,
+  "SliderMax": 1000.0
+ },
+ "BlacklistTechEnableTriggerOnDoubleTap": {
+  "Value": true,
+  "DebugMenuPath": "Blacklist Tech/Enable Trigger on Double Tap"
+ },
+ "PursuitMaxOvertakeSpeedDiffEasy": {
+  "Value": 30.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Max Overtake Speed Difference (kmh)",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "PursuitMaxOvertakeSpeedDiffHard": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Max Overtake Speed Difference (kmh)",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "PursuitWarningForwardChance": {
+  "Value": 0.4000000059604645,
+  "DebugMenuPath": "AI/Pursuit/Agression/Warning Forward Chance",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitWarningForwardTargetOffsetEasy": {
+  "Value": 50.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Warning/Forward Target Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "PursuitWarningForwardTargetOffsetHard": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Warning/Forward Target Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "PursuitWarningBehindTargetOffsetEasy": {
+  "Value": 50.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Warning/Behind Target Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "PursuitWarningBehindTargetOffsetHard": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Warning/Behind Target Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "PursuitWarningStateMinLengthEasy": {
+  "Value": 10.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Warning/Warning Min Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitWarningStateMaxLengthEasy": {
+  "Value": 7.5,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Warning/Warning Max Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitWarningStateMinLengthHard": {
+  "Value": 0.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Warning/Warning Min Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitWarningStateMaxLengthHard": {
+  "Value": 1.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Warning/Hard/Warning Max Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitThreatenStateMinLengthEasy": {
+  "Value": 3.5,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Threaten/Threaten Min Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitThreatenStateMaxLengthEasy": {
+  "Value": 5.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Threaten/Threaten Max Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitThreatenStateMinLengthHard": {
+  "Value": 10,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Threaten/Threaten Min Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitThreatenStateMaxLengthHard": {
+  "Value": 20,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Threaten/Threaten Max Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitDespawnDistance": {
+  "Value": 300.0,
+  "DebugMenuPath": "AI/Pursuit/Pursuit Despawn Distance (m)",
+  "SliderMin": 10.0,
+  "SliderMax": 500.0
+ },
+ "OpenPursuitDespawnDistance": {
+  "Value": 200.0,
+  "DebugMenuPath": "AI/Pursuit/Open Pursuit Despawn Distance (m)",
+  "SliderMin": 10.0,
+  "SliderMax": 5000.0
+ },
+ "PursuitMinLaunchSpeed": {
+  "Value": 120.0,
+  "DebugMenuPath": "AI/Pursuit/Cop Min Launch Speed (kmh)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "PursuitLaunchRatio": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "AI/Pursuit/Cop Launch Speed Relative To Target",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "PursuitSpawnAheadDistance": {
+  "Value": 250.0,
+  "DebugMenuPath": "AI/Pursuit/Cop Spawn Ahead Distance (m)",
+  "SliderMin": 10.0,
+  "SliderMax": 500.0
+ },
+ "PursuitSpawnMinRoadWidth": {
+  "Value": 5.0,
+  "DebugMenuPath": "AI/Pursuit/Cop Spawn Min Road Width (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "PursuitSideSwipeFrequencyHard": {
+  "Value": 0.5,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Side Swipe Cooldown Time (s)",
+  "SliderMin": 0.5,
+  "SliderMax": 10.0
+ },
+ "PursuitSideSwipeDelayHard": {
+  "Value": 0.009999999776482582,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Side Swipe Delay Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "PursuitSideSwipeRangeInlineHard": {
+  "Value": 3.5,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Side Swipe Inline Range (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitSideSwipeRangeLateralHard": {
+  "Value": 5.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Side Swipe Lateral Range (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitSideSwipeAttackTimeHard": {
+  "Value": 0.75,
+  "DebugMenuPath": "AI/Pursuit/Agression/Hard/Side Swipe Attack Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "PursuitSideSwipeFrequencyEasy": {
+  "Value": 0.75,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Side Swipe Cooldown Time (s)",
+  "SliderMin": 0.5,
+  "SliderMax": 10.0
+ },
+ "PursuitSideSwipeDelayEasy": {
+  "Value": 3.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Side Swipe Delay Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "PursuitSideSwipeRangeInlineEasy": {
+  "Value": 4.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Side Swipe Inline Range (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitSideSwipeRangeInlineOffset": {
+  "Value": -1.5,
+  "DebugMenuPath": "AI/Pursuit/Agression/Side Swipe Inline Offset (m)",
+  "SliderMin": -20.0,
+  "SliderMax": 20.0
+ },
+ "PursuitSideSwipeRangeLateralEasy": {
+  "Value": 4.0,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Side Swipe Lateral Range (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "PursuitSideSwipeAttackTimeEasy": {
+  "Value": 0.25,
+  "DebugMenuPath": "AI/Pursuit/Agression/Easy/Side Swipe Attack Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "PursuitSideSwipeLateralGrip": {
+  "Value": 1.5,
+  "DebugMenuPath": "AI/Pursuit/Cop Car/Side Swipe Grip",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CarRegainGripRate": {
+  "Value": 0.8999999761581421,
+  "DebugMenuPath": "AI/Pursuit/Cop Car/Regain Grip Rate",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 5.0
+ },
+ "CopCarGripLossCurve": {
+  "DebugMenuPath": "AI/Pursuit/Cop Car/Grip Loss Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 100.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.8999999761581421
+   },
+   {
+    "x": 7.0,
+    "y": 0.10000000149011612
+   }
+  ]
+ },
+ "RacerCarGripLossCurve": {
+  "DebugMenuPath": "AI/Racer/Grip Loss Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 100.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 1.0
+   },
+   {
+    "x": 7.0,
+    "y": 0.10000000149011612
+   }
+  ]
+ },
+ "CopCollisionTorque": {
+  "Value": 15000.0,
+  "DebugMenuPath": "AI/Pursuit/Cop Car/Collision Torque",
+  "SliderMin": 0.0,
+  "SliderMax": 25000.0
+ },
+ "MaxCopCollisionStayGrip": {
+  "Value": 0.6000000238418579,
+  "DebugMenuPath": "AI/Pursuit/Cop Car/Max Collision Stay Grip",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "MaxRacerCollisionStayGrip": {
+  "Value": 0.6000000238418579,
+  "DebugMenuPath": "AI/Racer/Max Collision Stay Grip",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "RevEngineInertia": {
+  "DebugMenuPath": "Car/Engine/Inertia",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 0.5,
+  "Nodes": [
+   {
+    "x": 0.10000000149011612,
+    "y": 0.44999998807907104
+   },
+   {
+    "x": 0.20000000298023224,
+    "y": 0.44999998807907104
+   },
+   {
+    "x": 0.5,
+    "y": 0.3499999940395355
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 0.25
+   },
+   {
+    "x": 1.0,
+    "y": 0.25
+   }
+  ]
+ },
+ "RevEngineFriction": {
+  "DebugMenuPath": "Car/Engine/Friction",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 0.20000000298023224,
+  "Nodes": [
+   {
+    "x": 0.10000000149011612,
+    "y": 0.019999999552965164
+   },
+   {
+    "x": 0.20000000298023224,
+    "y": 0.019999999552965164
+   },
+   {
+    "x": 0.5,
+    "y": 0.029999999329447746
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 0.03999999910593033
+   },
+   {
+    "x": 1.0,
+    "y": 0.03400000184774399
+   }
+  ]
+ },
+ "AccelerationTargetSpeed": {
+  "Value": 100.0,
+  "DebugMenuPath": "Car/Engine/Acceleration/Target Speed",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "CarCardToConfigStatRemapping": {
+  "DebugMenuPath": "Car/Stat Remapping",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 10.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.5,
+    "y": 1.0
+   },
+   {
+    "x": 1.0,
+    "y": 2.0
+   },
+   {
+    "x": 1.5,
+    "y": 3.0
+   },
+   {
+    "x": 2.5,
+    "y": 4.0
+   },
+   {
+    "x": 3.5,
+    "y": 5.0
+   },
+   {
+    "x": 4.5,
+    "y": 6.0
+   },
+   {
+    "x": 6.0,
+    "y": 7.0
+   },
+   {
+    "x": 7.5,
+    "y": 8.0
+   },
+   {
+    "x": 9.0,
+    "y": 9.0
+   },
+   {
+    "x": 11.0,
+    "y": 10.0
+   },
+   {
+    "x": 13.0,
+    "y": 11.5
+   },
+   {
+    "x": 15.0,
+    "y": 13.0
+   }
+  ]
+ },
+ "AccelerationTargetTime": {
+  "DebugMenuPath": "Car/Engine/Acceleration/Target Time",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 0.20000000298023224,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 8.0
+   },
+   {
+    "x": 0.10000000149011612,
+    "y": 6.0
+   },
+   {
+    "x": 0.20000000298023224,
+    "y": 5.5
+   },
+   {
+    "x": 0.30000001192092896,
+    "y": 5.0
+   },
+   {
+    "x": 0.4000000059604645,
+    "y": 4.5
+   },
+   {
+    "x": 0.5,
+    "y": 4.0
+   },
+   {
+    "x": 0.6000000238418579,
+    "y": 3.5
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 3.0
+   },
+   {
+    "x": 0.800000011920929,
+    "y": 2.5
+   },
+   {
+    "x": 0.8999999761581421,
+    "y": 2.0999999046325684
+   },
+   {
+    "x": 1.0,
+    "y": 1.7000000476837158
+   },
+   {
+    "x": 1.100000023841858,
+    "y": 1.399999976158142
+   },
+   {
+    "x": 1.2000000476837158,
+    "y": 1.100000023841858
+   },
+   {
+    "x": 1.2999999523162842,
+    "y": 0.8999999761581421
+   }
+  ]
+ },
+ "SpeedTopSpeedCurve": {
+  "DebugMenuPath": "Car/Display/Speed/TopSpeed",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 100.0,
+  "SliderMaxY": 950.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 100
+   },
+   {
+    "x": 0.10000000149011612,
+    "y": 230
+   },
+   {
+    "x": 0.20000000298023224,
+    "y": 240
+   },
+   {
+    "x": 0.30000001192092896,
+    "y": 250
+   },
+   {
+    "x": 0.4000000059604645,
+    "y": 280
+   },
+   {
+    "x": 0.5,
+    "y": 310
+   },
+   {
+    "x": 0.6000000238418579,
+    "y": 330
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 350
+   },
+   {
+    "x": 0.800000011920929,
+    "y": 400
+   },
+   {
+    "x": 0.8999999761581421,
+    "y": 500
+   },
+   {
+    "x": 1.0,
+    "y": 515
+   },
+   {
+    "x": 1.100000023841858,
+    "y": 550
+   },
+   {
+    "x": 1.2000000476837158,
+    "y": 585
+   },
+   {
+    "x": 1.2999999523162842,
+    "y": 620
+   }
+  ]
+ },
+ "NitroTopSpeedWeight": {
+  "Value": 0.8500000238418579,
+  "DebugMenuPath": "Car/Nitro/Top Speed Weight",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "NitroAccelerationWeight": {
+  "Value": 0.8500000238418579,
+  "DebugMenuPath": "Car/Nitro/Acceleration Weight",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarDisplay_NitroCapacity": {
+  "DebugMenuPath": "Car/Nitro/Nitro Capacity(s)",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 10.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 3.0
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 5.0
+   }
+  ]
+ },
+ "CarDisplay_NitroTopSpeedBoost": {
+  "DebugMenuPath": "Car/Nitro/Nitro Top Speed Boost(KPH)",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 100.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 75
+   },
+   {
+    "x": 1.0,
+    "y": 150
+   },
+   {
+    "x": 1.2999999523162842,
+    "y": 172.5
+   }
+  ]
+ },
+ "CarDisplay_NitroAccelerationBoost": {
+  "DebugMenuPath": "Car/Nitro/Nitro Acceleration Boost(s)",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 10.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 1.75
+   },
+   {
+    "x": 1.0,
+    "y": 3.5
+   },
+   {
+    "x": 1.2999999523162842,
+    "y": 4.025000095367432
+   }
+  ]
+ },
+ "SlipStreamMinSpeed": {
+  "Value": 120.0,
+  "DebugMenuPath": "Car/SlipStream/Min SlipStream Speed (kmh)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "SlipStreamMinDistance": {
+  "Value": 25.0,
+  "DebugMenuPath": "Car/SlipStream/Min SlipStream Distance (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 300.0
+ },
+ "SlipStreamTopSpeedBoost": {
+  "DebugMenuPath": "Car/SlipStream/Slipstream Top Speed Boost (KPH)",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 100.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 10.0
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 10.0
+   }
+  ]
+ },
+ "SlipStreamAccelerationBoost": {
+  "DebugMenuPath": "Car/SlipStream/Slipstream Acceleration Boost (s)",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 10.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.3499999940395355
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 0.3499999940395355
+   }
+  ]
+ },
+ "SlipStreamMaxAngle": {
+  "Value": 8.0,
+  "DebugMenuPath": "Car/SlipStream/Slipstream Max Angle (degrees)",
+  "SliderMin": 0.0,
+  "SliderMax": 45.0
+ },
+ "AccelerationHPCurve": {
+  "DebugMenuPath": "Car/Display/Acceleration/HP",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 100.0,
+  "SliderMaxY": 950.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 50.0
+   },
+   {
+    "x": 0.10000000149011612,
+    "y": 160.0
+   },
+   {
+    "x": 0.20000000298023224,
+    "y": 200.0
+   },
+   {
+    "x": 0.30000001192092896,
+    "y": 230.0
+   },
+   {
+    "x": 0.4000000059604645,
+    "y": 282.0
+   },
+   {
+    "x": 0.5,
+    "y": 380.0
+   },
+   {
+    "x": 0.6000000238418579,
+    "y": 485.0
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 600.0
+   },
+   {
+    "x": 0.800000011920929,
+    "y": 700.0
+   },
+   {
+    "x": 0.8999999761581421,
+    "y": 800.0
+   },
+   {
+    "x": 1.0,
+    "y": 900.0
+   }
+  ]
+ },
+ "PRTimeDefaultDistance": {
+  "Value": 3000.0,
+  "DebugMenuPath": "Car/PR/PR Time Default Distance (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 5000.0
+ },
+ "PRTimeCurve": {
+  "DebugMenuPath": "Car/PR/PR Time Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 100.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1000.0,
+  "Nodes": [
+   {
+    "x": 21.350000381469727,
+    "y": 1400
+   },
+   {
+    "x": 24.850000381469727,
+    "y": 1200
+   },
+   {
+    "x": 28.5,
+    "y": 999
+   },
+   {
+    "x": 35,
+    "y": 800
+   },
+   {
+    "x": 40,
+    "y": 650
+   },
+   {
+    "x": 45,
+    "y": 500
+   },
+   {
+    "x": 50,
+    "y": 350
+   },
+   {
+    "x": 57,
+    "y": 200
+   },
+   {
+    "x": 110,
+    "y": 150
+   }
+  ]
+ },
+ "PRTimeNitroActivationThreshold": {
+  "Value": 0.11999999731779099,
+  "DebugMenuPath": "Car/PR/Nitro Activation Threshold",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "DifficultyThresholdModifierPRSpline": {
+  "DebugMenuPath": "Car/PR/Difficulty Threshold Modifier PR",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 999.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 3.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 1.0
+   },
+   {
+    "x": 500.0,
+    "y": 1.0
+   },
+   {
+    "x": 999.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "DifficultyThresholdModifierLengthSpline": {
+  "DebugMenuPath": "Car/PR/Difficulty Threshold Modifier Length",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 5000.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 3.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 1.0
+   },
+   {
+    "x": 2500.0,
+    "y": 1.0
+   },
+   {
+    "x": 5000.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "UnderLaunchBoostAccelerationMap": {
+  "DebugMenuPath": "GripPowerRatio/Under Launch Acceleration Scale",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10000.0,
+  "SliderMinY": -2000.0,
+  "SliderMaxY": 2000.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.9300000071525574
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 0.8100000023841858
+   }
+  ]
+ },
+ "UnderLaunchBoostLengthMap": {
+  "DebugMenuPath": "GripPowerRatio/Under Launch Boost Length",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10000.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 10.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 2.0
+   },
+   {
+    "x": 1.0,
+    "y": 2.0
+   }
+  ]
+ },
+ "GoodLaunchBoostLengthMap": {
+  "DebugMenuPath": "GripPowerRatio/Good Launch Boost Length",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10000.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 10.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.5
+   },
+   {
+    "x": 1.0,
+    "y": 0.5
+   }
+  ]
+ },
+ "GoodLaunchBoostPowerMap": {
+  "DebugMenuPath": "GripPowerRatio/Good Launch Boost Power",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10000.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 20.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 1.0
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "PerfectLaunchBoostLengthMap": {
+  "DebugMenuPath": "GripPowerRatio/Perfect Launch Boost Length",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10000.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 10.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.5
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 0.5
+   }
+  ]
+ },
+ "PerfectLaunchBoostPowerMap": {
+  "DebugMenuPath": "GripPowerRatio/Perfect Launch Boost Power",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 10000.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 50.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 5.5
+   },
+   {
+    "x": 1.0,
+    "y": 14.0
+   }
+  ]
+ },
+ "MinMaxLongitudinalGrip": {
+  "Value": 1.2999999523162842,
+  "DebugMenuPath": "Car/Grip/Longitudinal/Min/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 3.0
+ },
+ "MinMaxLongitudinalGripSlipRatio": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Car/Grip/Longitudinal/Min/Max Slip Ratio",
+  "SliderMin": 0.0,
+  "SliderMax": "=1.0"
+ },
+ "MinMinLongitudinalGrip": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Grip/Longitudinal/Min/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 3.0
+ },
+ "MinMinLongitudinalGripSlipRatio": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Grip/Longitudinal/Min/Min Slip Ratio",
+  "SliderMin": 0.0,
+  "SliderMax": 3.0
+ },
+ "MaxMaxLongitudinalGrip": {
+  "Value": 2.299999952316284,
+  "DebugMenuPath": "Car/Grip/Longitudinal/Max/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 3.0
+ },
+ "MaxMaxLongitudinalGripSlipRatio": {
+  "Value": 0.07999999821186066,
+  "DebugMenuPath": "Car/Grip/Longitudinal/Max/Max Slip Ratio",
+  "SliderMin": 0.0,
+  "SliderMax": "=1.0"
+ },
+ "MaxMinLongitudinalGrip": {
+  "Value": 1.7999999523162842,
+  "DebugMenuPath": "Car/Grip/Longitudinal/Max/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 3.0
+ },
+ "MaxMinLongitudinalGripSlipRatio": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Grip/Longitudinal/Max/Min Slip Ratio",
+  "SliderMin": 0.0,
+  "SliderMax": 3.0
+ },
+ "BlacklistRacersDamagedByPlayer": {
+  "Value": true,
+  "DebugMenuPath": "AI/Racer/Blacklist Cars Only Damaged By Player"
+ },
+ "RacingLineIterationCount": {
+  "Value": 1000,
+  "DebugMenuPath": "Racing Line/Iteration Count",
+  "SliderMin": 0,
+  "SliderMax": 1000
+ },
+ "RacingLineStartVelocityDamping": {
+  "Value": 0.9959999918937683,
+  "DebugMenuPath": "Racing Line/Start Velocity Damping",
+  "SliderMin": 0.8999999761581421,
+  "SliderMax": 1.0
+ },
+ "RacingLineFinishVelocityDamping": {
+  "Value": 0.9919999837875366,
+  "DebugMenuPath": "Racing Line/Finish Velocity Damping",
+  "SliderMin": 0.800000011920929,
+  "SliderMax": 1.0
+ },
+ "RacingLineVelocityDampingExponent": {
+  "Value": 2,
+  "DebugMenuPath": "Racing Line/Velocity Damping Exponent",
+  "SliderMin": 1,
+  "SliderMax": 20
+ },
+ "MinSkidSoundSlipAngle": {
+  "Value": 4.0,
+  "DebugMenuPath": "Sound/Tyre Sounds/Min Skid Sound Slip Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "MaxSkidSoundSlipAngle": {
+  "Value": 7.0,
+  "DebugMenuPath": "Sound/Tyre Sounds/Max Skid Sound Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "SkidSoundAdaptionRate": {
+  "Value": 0.9599999785423279,
+  "DebugMenuPath": "Sound/Tyre Sounds/Skid Sound Adaption Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "WheelRollSoundAdaptionRate": {
+  "Value": 0.25,
+  "DebugMenuPath": "Sound/Tyre Sounds/Wheel Roll Sound Adaption Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "WheelGroundedAdaptionRate": {
+  "Value": 0.9800000190734863,
+  "DebugMenuPath": "Sound/Tyre Sounds/Wheel Grounded Adaption Rate",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "RacingLineSpringForce": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "Racing Line/Spring Force",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "DisableVFXDiskCache": {
+  "Value": false,
+  "DebugMenuPath": "Particle Effects/Force Reload"
+ },
+ "ShowVFXUsageStats": {
+  "Value": false,
+  "DebugMenuPath": "Particle Effects/Show Effect Usage Stats"
+ },
+ "TraceVFXUsageStats": {
+  "Value": false,
+  "DebugMenuPath": "Particle Effects/Trace Effect Usage Stats"
+ },
+ "CacheVFXResources": {
+  "Value": false,
+  "DebugMenuPath": "Particle Effects/Cache Effect Resources"
+ },
+ "EnableVFXShaderWarming": {
+  "Value": false,
+  "DebugMenuPath": "Particle Effects/Enable VFX Shader Warming"
+ },
+ "MinSmokeSlipAngle": {
+  "Value": 5.0,
+  "DebugMenuPath": "Particle Effects/Wheels/Min Smoke Slip Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "MaxSmokeSlipAngle": {
+  "Value": 10.0,
+  "DebugMenuPath": "Particle Effects/Wheels/Max Smoke Slip Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "EnableWheelSmoke": {
+  "Value": true,
+  "DebugMenuPath": "Particle Effects/Wheels/Enable Wheel Smoke"
+ },
+ "WheelSmokeOutside": {
+  "Value": false,
+  "DebugMenuPath": "Particle Effects/Wheels/Smoke Outside Wheels"
+ },
+ "HardCollisionSparkMultiplier": {
+  "Value": 1,
+  "DebugMenuPath": "Particle Effects/Collision/Hard Sparks Multiplier",
+  "SliderMin": 1,
+  "SliderMax": 10
+ },
+ "MediumCollisionSparkMultiplier": {
+  "Value": 1,
+  "DebugMenuPath": "Particle Effects/Collision/Medium Sparks Multiplier",
+  "SliderMin": 1,
+  "SliderMax": 10
+ },
+ "LightCollisionSparkMultiplier": {
+  "Value": 1,
+  "DebugMenuPath": "Particle Effects/Collision/Light Sparks Multiplier",
+  "SliderMin": 1,
+  "SliderMax": 10
+ },
+ "TrafficCollisionSparks": {
+  "Value": false,
+  "DebugMenuPath": "Particle Effects/Collision/Enable Traffic Collision Sparks"
+ },
+ "EnableCollisionSparks": {
+  "Value": true,
+  "DebugMenuPath": "Particle Effects/Collision/Enable Collision Sparks"
+ },
+ "MaxAllocatedSmokeParticles": {
+  "Value": 100,
+  "DebugMenuPath": "Particle Effects/Allocations/Max Smoke Particles",
+  "SliderMin": 0,
+  "SliderMax": 100
+ },
+ "MaxAllocatedCollisionSparkParticlesHigh": {
+  "Value": 25,
+  "DebugMenuPath": "Particle Effects/Allocations/Max Collision Spark Particles (High)",
+  "SliderMin": 0,
+  "SliderMax": 50
+ },
+ "MaxAllocatedCollisionSparkParticlesLow": {
+  "Value": 12,
+  "DebugMenuPath": "Particle Effects/Allocations/Max Collision Spark Particles (low)",
+  "SliderMin": 0,
+  "SliderMax": 50
+ },
+ "SparksDelayTime": {
+  "Value": 0.009999999776482582,
+  "DebugMenuPath": "Particle Effects/Collision/Sparks Hit Delay Time",
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "SparksScrapeDelayTime": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Particle Effects/Collision/Sparks Scrape Delay Time",
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "WheelSmokeViaSteering": {
+  "Value": true,
+  "DebugMenuPath": "Particle Effects/Wheels/Enable Steering-Based Smoke"
+ },
+ "CopLightsFadeDistanceMin": {
+  "Value": 20.0,
+  "DebugMenuPath": "Effects/Cop Lights/Fade Distance Min",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CopLightsFadeDistanceMax": {
+  "Value": 60.0,
+  "DebugMenuPath": "Effects/Cop Lights/Fade Distance Max",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "SkidsMaxSegmentsPerSkidHigh": {
+  "Value": 40,
+  "DebugMenuPath": "Effects/Skids/Max Segments Per Skid (High)",
+  "SliderMin": 1,
+  "SliderMax": 50
+ },
+ "SkidsMaxSkidsHigh": {
+  "Value": 50,
+  "DebugMenuPath": "Effects/Skids/Max Skids (High)",
+  "SliderMin": 1,
+  "SliderMax": 60
+ },
+ "SkidsMaxSegmentsPerSkidLow": {
+  "Value": 20,
+  "DebugMenuPath": "Effects/Skids/Max Segments Per Skid (Low)",
+  "SliderMin": 1,
+  "SliderMax": 50
+ },
+ "SkidsMaxSkidsLow": {
+  "Value": 25,
+  "DebugMenuPath": "Effects/Skids/Max Skids (Low)",
+  "SliderMin": 1,
+  "SliderMax": 60
+ },
+ "UpgradeDefaultSkipCostPerMinute": {
+  "Value": 1.0,
+  "DebugMenuPath": "Metagame/Upgrade Default Skip Cost per Minute",
+  "SliderMin": 0.0,
+  "SliderMax": 15.0
+ },
+ "ResprayCost": {
+  "Value": 2500,
+  "DebugMenuPath": "Metagame/Respray Cost",
+  "SliderMin": 0,
+  "SliderMax": 10000
+ },
+ "InitialSpeedPoints": {
+  "Value": 0,
+  "DebugMenuPath": "Metagame/Initial Speed Points",
+  "SliderMin": 0,
+  "SliderMax": 1000
+ },
+ "InitialCash": {
+  "Value": 12000,
+  "DebugMenuPath": "Metagame/Initial Cash",
+  "SliderMin": 0,
+  "SliderMax": 12000
+ },
+ "NitroPRGenerationRechargeBonus": {
+  "Value": 1.100000023841858,
+  "DebugMenuPath": "Nitro/PR Generation Recharge Bonus",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "NitroColourCorrectionScale": {
+  "Value": 0.800000011920929,
+  "DebugMenuPath": "Nitro/Colour Correction Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "NitroCapacity": {
+  "Value": 2.0,
+  "DebugMenuPath": "Nitro/Capacity",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "NitroRechargeTime": {
+  "Value": 25.0,
+  "DebugMenuPath": "Nitro/Recharge Time",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "NitroCooldownTime": {
+  "Value": 1.0,
+  "DebugMenuPath": "Nitro/Cooldown Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "NitroActivationThreshold": {
+  "Value": 0.11999999731779099,
+  "DebugMenuPath": "Nitro/Activation Threshold",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "NitroMinSpeedKPH": {
+  "Value": 100.0,
+  "DebugMenuPath": "Nitro/Min Speed KMH",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "NitroResetAmount": {
+  "Value": 0.0,
+  "DebugMenuPath": "Nitro/Reset Amount",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "NitroReverseScale": {
+  "Value": 2.0,
+  "DebugMenuPath": "Nitro/Reverse Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "StopNitroWithBrake": {
+  "Value": true,
+  "DebugMenuPath": "Nitro/Stop With Brake Input"
+ },
+ "ControlSirenWithNitro": {
+  "Value": true,
+  "DebugMenuPath": "Nitro/Control Siren with Nitro"
+ },
+ "BrakingNitroRechargeRate": {
+  "Value": 4.0,
+  "DebugMenuPath": "Nitro/Recharge Rate while Braking",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "NitroVFXMaxScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Nitro/VFX/Max Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "NitroVFXMinScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Nitro/VFX/Min Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "NitroVFXMaxColourR": {
+  "Value": 255,
+  "DebugMenuPath": "Nitro/VFX/Max Colour/R",
+  "SliderMin": 0,
+  "SliderMax": 255
+ },
+ "NitroVFXMaxColourG": {
+  "Value": 255,
+  "DebugMenuPath": "Nitro/VFX/Max Colour/G",
+  "SliderMin": 0,
+  "SliderMax": 255
+ },
+ "NitroVFXMaxColourB": {
+  "Value": 255,
+  "DebugMenuPath": "Nitro/VFX/Max Colour/B",
+  "SliderMin": 0,
+  "SliderMax": 255
+ },
+ "NitroVFXMinColourR": {
+  "Value": 255,
+  "DebugMenuPath": "Nitro/VFX/Min Colour/R",
+  "SliderMin": 0,
+  "SliderMax": 255
+ },
+ "NitroVFXMinColourG": {
+  "Value": 255,
+  "DebugMenuPath": "Nitro/VFX/Min Colour/G",
+  "SliderMin": 0,
+  "SliderMax": 255
+ },
+ "NitroVFXMinColourB": {
+  "Value": 255,
+  "DebugMenuPath": "Nitro/VFX/Min Colour/B",
+  "SliderMin": 0,
+  "SliderMax": 255
+ },
+ "BrakeLightHaloAlpha": {
+  "DebugMenuPath": "Car/Brake Lights/Alpha Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 0.5
+   },
+   {
+    "x": 30.0,
+    "y": 1.0
+   },
+   {
+    "x": 200.0,
+    "y": 0.5
+   },
+   {
+    "x": 350.0,
+    "y": 0.0
+   }
+  ]
+ },
+ "BrakeLightHaloScale": {
+  "DebugMenuPath": "Car/Brake Lights/Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 40.0,
+    "y": 1.0
+   },
+   {
+    "x": 70.0,
+    "y": 1.25
+   },
+   {
+    "x": 200.0,
+    "y": 1.5
+   },
+   {
+    "x": 250.0,
+    "y": 1.5
+   },
+   {
+    "x": 300.0,
+    "y": 1.0
+   },
+   {
+    "x": 350.0,
+    "y": 0.5
+   }
+  ]
+ },
+ "BrakeLightHaloAspect": {
+  "DebugMenuPath": "Car/Brake Lights/AspectCurve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 0.5
+   },
+   {
+    "x": 20.0,
+    "y": 0.5
+   },
+   {
+    "x": 53.0,
+    "y": 0.5
+   },
+   {
+    "x": 70.0,
+    "y": 0.5
+   },
+   {
+    "x": 82.0,
+    "y": 0.5
+   },
+   {
+    "x": 200.0,
+    "y": 0.5
+   },
+   {
+    "x": 210.0,
+    "y": 0.5
+   }
+  ]
+ },
+ "BrakeLightHaloScaleGlancing": {
+  "DebugMenuPath": "Car/Brake Lights/Glancing Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 0.0
+   },
+   {
+    "x": 20.0,
+    "y": 0.0
+   },
+   {
+    "x": 53.0,
+    "y": 0.0
+   },
+   {
+    "x": 70.0,
+    "y": 0.0
+   },
+   {
+    "x": 82.0,
+    "y": 0.0
+   },
+   {
+    "x": 200.0,
+    "y": 0.0
+   },
+   {
+    "x": 210.0,
+    "y": 0.0
+   }
+  ]
+ },
+ "BrakeLightHaloAspectGlancing": {
+  "DebugMenuPath": "Car/Brake Lights/Glancing Aspect Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 0.5
+   },
+   {
+    "x": 20.0,
+    "y": 0.5
+   },
+   {
+    "x": 53.0,
+    "y": 0.5
+   },
+   {
+    "x": 70.0,
+    "y": 0.5
+   },
+   {
+    "x": 82.0,
+    "y": 0.5
+   },
+   {
+    "x": 200.0,
+    "y": 0.5
+   },
+   {
+    "x": 210.0,
+    "y": 0.5
+   }
+  ]
+ },
+ "HeadLightScale_Hero": {
+  "DebugMenuPath": "Car/Head Light/Hero/Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.699999988079071
+   },
+   {
+    "x": 40.0,
+    "y": 1.0
+   },
+   {
+    "x": 70.0,
+    "y": 1.5
+   },
+   {
+    "x": 200.0,
+    "y": 2.0
+   },
+   {
+    "x": 250.0,
+    "y": 2.5
+   }
+  ]
+ },
+ "HeadLightAspect_Hero": {
+  "DebugMenuPath": "Car/Head Light/Hero/Aspect Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 15.0,
+    "y": 0.75
+   },
+   {
+    "x": 40.0,
+    "y": 0.75
+   },
+   {
+    "x": 70.0,
+    "y": 1.5
+   },
+   {
+    "x": 200.0,
+    "y": 1.5
+   },
+   {
+    "x": 250.0,
+    "y": 1.5
+   }
+  ]
+ },
+ "HeadLightScaleGlancing_Hero": {
+  "DebugMenuPath": "Car/Head Light/Hero/Glancing Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 15.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 40.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 70.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 200.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 250.0,
+    "y": 0.6000000238418579
+   }
+  ]
+ },
+ "HeadLightAspectGlancing_Hero": {
+  "DebugMenuPath": "Car/Head Light/Hero/Glancing Aspect Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 1.0
+   },
+   {
+    "x": 20.0,
+    "y": 1.0
+   },
+   {
+    "x": 53.0,
+    "y": 1.0
+   },
+   {
+    "x": 70.0,
+    "y": 1.0
+   },
+   {
+    "x": 82.0,
+    "y": 1.0
+   },
+   {
+    "x": 200.0,
+    "y": 1.0
+   },
+   {
+    "x": 210.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "HeadLightScale_Traffic": {
+  "DebugMenuPath": "Car/Head Light/Traffic/Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 2.5
+   },
+   {
+    "x": 40.0,
+    "y": 2
+   },
+   {
+    "x": 70.0,
+    "y": 1.75
+   },
+   {
+    "x": 200.0,
+    "y": 1.5
+   },
+   {
+    "x": 250.0,
+    "y": 1.25
+   }
+  ]
+ },
+ "HeadLightAspect_Traffic": {
+  "DebugMenuPath": "Car/Head Light/Traffic/Aspect Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 15.0,
+    "y": 0.75
+   },
+   {
+    "x": 40.0,
+    "y": 0.75
+   },
+   {
+    "x": 70.0,
+    "y": 1.5
+   },
+   {
+    "x": 200.0,
+    "y": 1.5
+   },
+   {
+    "x": 250.0,
+    "y": 1.5
+   }
+  ]
+ },
+ "HeadLightScaleGlancing_Traffic": {
+  "DebugMenuPath": "Car/Head Light/Traffic/Glancing Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 15.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 40.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 70.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 200.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 250.0,
+    "y": 0.6000000238418579
+   }
+  ]
+ },
+ "HeadLightAspectGlancing_Traffic": {
+  "DebugMenuPath": "Car/Head Light/Traffic/Glancing Aspect Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 1.0
+   },
+   {
+    "x": 20.0,
+    "y": 1.0
+   },
+   {
+    "x": 53.0,
+    "y": 1.0
+   },
+   {
+    "x": 70.0,
+    "y": 1.0
+   },
+   {
+    "x": 82.0,
+    "y": 1.0
+   },
+   {
+    "x": 200.0,
+    "y": 1.0
+   },
+   {
+    "x": 210.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "HeadLightScale_Cops": {
+  "DebugMenuPath": "Car/Head Light/Cops/Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 1.649999976158142
+   },
+   {
+    "x": 40.0,
+    "y": 1.649999976158142
+   },
+   {
+    "x": 70.0,
+    "y": 1.649999976158142
+   },
+   {
+    "x": 200.0,
+    "y": 1.649999976158142
+   },
+   {
+    "x": 250.0,
+    "y": 1.649999976158142
+   }
+  ]
+ },
+ "HeadLightAspect_Cops": {
+  "DebugMenuPath": "Car/Head Light/Cops/Aspect Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 15.0,
+    "y": 0.75
+   },
+   {
+    "x": 40.0,
+    "y": 0.75
+   },
+   {
+    "x": 70.0,
+    "y": 1.5
+   },
+   {
+    "x": 200.0,
+    "y": 1.5
+   },
+   {
+    "x": 250.0,
+    "y": 1.5
+   }
+  ]
+ },
+ "HeadLightScaleGlancing_Cops": {
+  "DebugMenuPath": "Car/Head Light/Cops/Glancing Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 15.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 40.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 70.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 200.0,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 250.0,
+    "y": 0.6000000238418579
+   }
+  ]
+ },
+ "HeadLightAspectGlancing_Cops": {
+  "DebugMenuPath": "Car/Head Light/Cops/Glancing Aspect Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 500.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 5.0,
+    "y": 1.0
+   },
+   {
+    "x": 20.0,
+    "y": 1.0
+   },
+   {
+    "x": 53.0,
+    "y": 1.0
+   },
+   {
+    "x": 70.0,
+    "y": 1.0
+   },
+   {
+    "x": 82.0,
+    "y": 1.0
+   },
+   {
+    "x": 200.0,
+    "y": 1.0
+   },
+   {
+    "x": 210.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "CarResetTime": {
+  "Value": 1.5,
+  "DebugMenuPath": "Car/Reset/Reset Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "WrongWayResetTime": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Car/Reset/Wrong Way Reset Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CarResetSpeed": {
+  "Value": 150.0,
+  "DebugMenuPath": "Car/Reset/Reset Speed (kmh)",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CarResetDistance": {
+  "Value": 80.0,
+  "DebugMenuPath": "Car/Reset/Reset Distance Ahead (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 400.0
+ },
+ "ChassisPitchDamping": {
+  "Value": 0.699999988079071,
+  "DebugMenuPath": "Car/Pitch Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "InRaceMinimumRideHeightOffset": {
+  "Value": -0.02500000037252903,
+  "DebugMenuPath": "Car/In Race/Minimum Ride Height Offset",
+  "SliderMin": 0.0,
+  "SliderMax": -0.10000000149011612
+ },
+ "InRaceMaximumSuspensionTravel": {
+  "Value": 0.029999999329447746,
+  "DebugMenuPath": "Car/In Race/Maximum Suspension Travel",
+  "SliderMin": 0.0,
+  "SliderMax": 0.10000000149011612
+ },
+ "CarWheelLoadScaleFilterSpeed": {
+  "Value": 0.9100000262260437,
+  "DebugMenuPath": "Car/Wheel Load Scale Filter Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "DriftAngularVelocityDamping": {
+  "Value": 0.949999988079071,
+  "DebugMenuPath": "Car/Drift/Angular Velocity/Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "DriftAngularFactor": {
+  "Value": 0.0,
+  "DebugMenuPath": "Car/Drift/Angular Velocity/Angular Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "DriftGripScale": {
+  "Value": 7.0,
+  "DebugMenuPath": "Car/Drift/Grip/Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 25.0
+ },
+ "DriftTyreMaxSlipAngle": {
+  "Value": 80.0,
+  "DebugMenuPath": "Car/Drift/Grip/Max Slip Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "DriftTyreCoefficientCurve": {
+  "DebugMenuPath": "Car/Drift/Grip/Coefficient Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.20000000298023224,
+    "y": 0.05000000074505806
+   },
+   {
+    "x": 0.5,
+    "y": 0.6000000238418579
+   },
+   {
+    "x": 0.75,
+    "y": 0.8500000238418579
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "CarSpeedTimeScale": {
+  "DebugMenuPath": "Car/Speed/Time Scale ",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.5,
+    "y": 1.0
+   },
+   {
+    "x": 0.75,
+    "y": 0.8999999761581421
+   }
+  ]
+ },
+ "LaneAssistScale": {
+  "DebugMenuPath": "Car/Lane/Assist/Scale",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.5,
+    "y": 0.10000000149011612
+   },
+   {
+    "x": 0.75,
+    "y": 0.15000000596046448
+   }
+  ]
+ },
+ "DriftAssistScale": {
+  "DebugMenuPath": "Car/Drift/Assist/Scale",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.5,
+    "y": 0.20000000298023224
+   },
+   {
+    "x": 0.75,
+    "y": 0.2800000011920929
+   }
+  ]
+ },
+ "DriftAssistMaxImpulseMagnitude": {
+  "Value": 655,
+  "DebugMenuPath": "Car/Drift/Assist/Max Impulse",
+  "SliderMin": 0.0,
+  "SliderMax": 10000.0
+ },
+ "DriftInitTorque": {
+  "Value": 0.0,
+  "DebugMenuPath": "Car/Drift/Init Torque",
+  "SliderMin": 0.0,
+  "SliderMax": 10000.0
+ },
+ "DriftMinSteeringFactor": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Car/Drift/Input/Min Steering Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "DriftSteeringTorque": {
+  "Value": 15000.0,
+  "DebugMenuPath": "Car/Drift/Steering Torque",
+  "SliderMin": 0.0,
+  "SliderMax": 30000.0
+ },
+ "DriftSpeedSpeedLossLookup": {
+  "DebugMenuPath": "Car/Drift/Speed Loss/Speed Lookup",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 250.0,
+    "y": 0.0
+   },
+   {
+    "x": 300.0,
+    "y": 1.2999999523162842
+   },
+   {
+    "x": 350.0,
+    "y": 2.0
+   },
+   {
+    "x": 400.0,
+    "y": 2.5
+   },
+   {
+    "x": 450.0,
+    "y": 2.9000000953674316
+   },
+   {
+    "x": 500.0,
+    "y": 3.200000047683716
+   },
+   {
+    "x": 550.0,
+    "y": 3.450000047683716
+   },
+   {
+    "x": 600.0,
+    "y": 3.6500000953674316
+   }
+  ]
+ },
+ "DriftAngleSpeedLossLookup": {
+  "DebugMenuPath": "Car/Drift/Speed Loss/Angle Lookup",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 30.0,
+    "y": 0.20000000298023224
+   },
+   {
+    "x": 45.0,
+    "y": 0.5
+   },
+   {
+    "x": 60.0,
+    "y": 0.8999999761581421
+   },
+   {
+    "x": 70.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "DriftSteeringWindowLength": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Drift/Input/Steering Window Length",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "DriftMinSpeed": {
+  "Value": 10.0,
+  "DebugMenuPath": "Car/Drift/Input/Minimum Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "DriftMaxAirborneTime": {
+  "Value": 2.0,
+  "DebugMenuPath": "Car/Drift/Input/Max Airborne Time",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "DriftSteeringCorrectionTorqueScale": {
+  "DebugMenuPath": "Car/Drift/Steering Torque/Input Scale",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.4000000059604645,
+    "y": 0.800000011920929
+   },
+   {
+    "x": 0.5,
+    "y": 1.0
+   },
+   {
+    "x": 0.625,
+    "y": 1.0
+   },
+   {
+    "x": 0.75,
+    "y": 1.0
+   },
+   {
+    "x": 0.875,
+    "y": 1.0
+   },
+   {
+    "x": 0.9375,
+    "y": 1.0
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "DriftMinSlidingAngle": {
+  "Value": 20.0,
+  "DebugMenuPath": "Car/Drift/Steering Torque/Min Sliding Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "DriftMinSteeringTorqueScale": {
+  "Value": 1.0499999523162842,
+  "DebugMenuPath": "Car/Drift/Steering Torque/Min Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "DriftMaxSlidingAngle": {
+  "Value": 30.0,
+  "DebugMenuPath": "Car/Drift/Steering Torque/Max Sliding Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "DriftMaxSteeringTorqueScale": {
+  "Value": 0.0,
+  "DebugMenuPath": "Car/Drift/Steering Torque/Max Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "DriftLaneAssistSteeringTorqueScale": {
+  "Value": 1.850000023841858,
+  "DebugMenuPath": "Car/Drift/Steering Torque/Lane Assist Scale Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "DriftEnableContinuousMode": {
+  "Value": true,
+  "DebugMenuPath": "Car/Drift/Continuous Mode"
+ },
+ "DriftContinueTime": {
+  "Value": 0.25,
+  "DebugMenuPath": "Car/Drift/Continue Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "DriftStopAngleContinuousMode": {
+  "Value": 7.5,
+  "DebugMenuPath": "Car/Drift/Stop Angle Continuous Mode",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "DriftStopAngleNonContinuousMode": {
+  "Value": 5.0,
+  "DebugMenuPath": "Car/Drift/Stop Angle Non Continuous Mode",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "DriftCancelCollisionForce": {
+  "Value": 15.0,
+  "DebugMenuPath": "Car/Drift/Drift Cancel Collision Force",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "EngineLoadRiseScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Engine/Load/Rise Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "EngineLoadFallScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Engine/Load/Fall Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "EngineLoadAdaptionRateRiseScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Engine/Load/Adaption Rate Rise Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "EngineLoadAdaptionRateFallScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Engine/Load/Adaption Rate Fall Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ReverseTopSpeedKPH": {
+  "Value": -100.0,
+  "DebugMenuPath": "Car/Reverse Gear/Reverse Top Speed KPH",
+  "SliderMin": -1.0,
+  "SliderMax": -100.0
+ },
+ "ReverseOffAccelerationScale": {
+  "Value": 2.5,
+  "DebugMenuPath": "Car/Reverse Gear/Reverse Off Acceleration Scale",
+  "SliderMin": 1.0,
+  "SliderMax": 5.0
+ },
+ "ReverseOffSpeedScale": {
+  "Value": 2.5,
+  "DebugMenuPath": "Car/Reverse Gear/Reverse Off Speed Scale",
+  "SliderMin": 1.0,
+  "SliderMax": 5.0
+ },
+ "SteeringCorrectionTorqueScale": {
+  "DebugMenuPath": "Car/Steering Correction Torque Scale",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.20000000298023224,
+    "y": 0.0
+   },
+   {
+    "x": 0.5,
+    "y": 0.75
+   },
+   {
+    "x": 0.625,
+    "y": 1.0
+   },
+   {
+    "x": 0.75,
+    "y": 1.0
+   },
+   {
+    "x": 0.875,
+    "y": 1.0
+   },
+   {
+    "x": 0.9375,
+    "y": 1.0
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "WrongWayMinSpeed": {
+  "Value": 15.0,
+  "DebugMenuPath": "Car/Wrong Way/Min Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "WrongWayTime": {
+  "Value": 0.5,
+  "DebugMenuPath": "Car/Wrong Way/Time Till Display",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CarDamageMinSpeed": {
+  "Value": 5.0,
+  "DebugMenuPath": "Car/Damage/Min Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "CarDamageMaxSpeed": {
+  "Value": 50.0,
+  "DebugMenuPath": "Car/Damage/Max Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "CarDamageImpactRadius": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Damage/Impact Radius",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CarDamageImpactStrength": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Damage/Impact Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarDamageScratchMultiplier": {
+  "Value": 0.5,
+  "DebugMenuPath": "Car/Damage/Scratch Multiplier",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarDamageScrapeStrength": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Car/Damage/Scrape Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarDamageDetachBreakStrength": {
+  "Value": 5,
+  "DebugMenuPath": "Car/Damage/Detach Break Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 30.0
+ },
+ "CarDamageDetachDetachStrength": {
+  "Value": 20.0,
+  "DebugMenuPath": "Car/Damage/Detach Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 30.0
+ },
+ "CarDamageDetachMaxLife": {
+  "Value": 10.0,
+  "DebugMenuPath": "Car/Damage/Detach Max Lifetime",
+  "SliderMin": 0.0,
+  "SliderMax": 60.0
+ },
+ "CarDamageDetachSpin": {
+  "Value": 10.0,
+  "DebugMenuPath": "Car/Damage/Detach Spin",
+  "SliderMin": 0.0,
+  "SliderMax": 60.0
+ },
+ "CarDamageSwapMinBreakStrength": {
+  "Value": 2.5,
+  "DebugMenuPath": "Car/Damage/Swap Min Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CarDamageSwapMaxBreakStrength": {
+  "Value": 7.0,
+  "DebugMenuPath": "Car/Damage/Swap Max Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CarDamageSwapReflectivity": {
+  "Value": 0.5,
+  "DebugMenuPath": "Car/Damage/Swap Reflectivity",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CopDamageRadiusScale": {
+  "Value": 1.5,
+  "DebugMenuPath": "Car/Damage/Cop Radius Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CopDamageStrengthScale": {
+  "Value": 1.2000000476837158,
+  "DebugMenuPath": "Car/Damage/Cop Strength Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CarHemisphereCameraHeightOffset": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Shader/Hemisphere/Camera/Height Offset",
+  "SliderMin": -5.0,
+  "SliderMax": 5.0
+ },
+ "CarHemisphereCameraFOV": {
+  "Value": 160.0,
+  "DebugMenuPath": "Car/Shader/Hemisphere/Camera/FOV",
+  "SliderMin": 0.0,
+  "SliderMax": 179.89999389648438
+ },
+ "CarHemisphereCameraAspectRatio": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Shader/Hemisphere/Camera/Aspect Ratio",
+  "SliderMin": 0.0,
+  "SliderMax": 1.5
+ },
+ "CarHemisphereCameraNearClip": {
+  "Value": 0.0010000000474974513,
+  "DebugMenuPath": "Car/Shader/Hemisphere/Camera/Near Clip",
+  "SliderMin": 0.0010000000474974513,
+  "SliderMax": 0.10000000149011612
+ },
+ "CarHemisphereCameraFarClip": {
+  "Value": 200.0,
+  "DebugMenuPath": "Car/Shader/Hemisphere/Camera/Far Clip",
+  "SliderMin": 100.0,
+  "SliderMax": 2000.0
+ },
+ "CarShaderDiffuseTextureWithPaint": {
+  "Value": false,
+  "DebugMenuPath": "Car/Shader/Enable diffuse texture in car paint material"
+ },
+ "CarShaderVertexColorWithPaint": {
+  "Value": false,
+  "DebugMenuPath": "Car/Shader/Enable vertex color in car paint material"
+ },
+ "CarShaderScratchesWithPaint": {
+  "Value": true,
+  "DebugMenuPath": "Car/Shader/Enable scratches on car paint material"
+ },
+ "CarShaderShatterOnGlass": {
+  "Value": true,
+  "DebugMenuPath": "Car/Shader/Enable shatter swap texture on glass materials"
+ },
+ "CarShaderAllowShadowsInGarage": {
+  "Value": false,
+  "DebugMenuPath": "Car/Shader/Allow shadows in garage"
+ },
+ "CarWheelBlurSpeed": {
+  "Value": 10.0,
+  "DebugMenuPath": "Car/Wheels/Blur Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 80.0
+ },
+ "CarWheelBlurMaxLOD": {
+  "Value": 3.0,
+  "DebugMenuPath": "Car/Wheels/Blur Max LOD",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CarWheelBlurForce": {
+  "Value": false,
+  "DebugMenuPath": "Car/Wheels/Force Blur On"
+ },
+ "ClutchInMoveDuration": {
+  "Value": 0.0,
+  "DebugMenuPath": "Car/Gear Shifts/Time For Clutch In To Move",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ClutchOutMoveDuration": {
+  "Value": 0.0,
+  "DebugMenuPath": "Car/Gear Shifts/Time For Clutch Out To Move",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "GearShiftDuration": {
+  "Value": 0.25,
+  "DebugMenuPath": "Car/Gear Shifts/Time For Gears To Change",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ImpulseOnGoodGearShift": {
+  "Value": 4.0,
+  "DebugMenuPath": "Car/Drag Effects/Force On Good Gear Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "LongitudalGoodShiftOffset": {
+  "Value": -3.0,
+  "DebugMenuPath": "Car/Drag Effects/Z Offset Good Shift",
+  "SliderMin": -10.0,
+  "SliderMax": 10.0
+ },
+ "ImpulseOnBadGearShift": {
+  "Value": 2.0,
+  "DebugMenuPath": "Car/Drag Effects/Force On Bad Gear Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "LongitudalBadShiftOffset": {
+  "Value": -3.5,
+  "DebugMenuPath": "Car/Drag Effects/Z Offset Bad Shift",
+  "SliderMin": -10.0,
+  "SliderMax": 10.0
+ },
+ "TimeToTransitionFromFullForceToNoForceGoodShift": {
+  "Value": 1.5,
+  "DebugMenuPath": "Car/Drag Effects/Good Shift Force Duration",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 5.0
+ },
+ "TimeToTransitionFromFullForceToNoForceBadShift": {
+  "Value": 1.5,
+  "DebugMenuPath": "Car/Drag Effects/Bad Shift Force Duration",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 5.0
+ },
+ "WheelSpinTimeOnGoodShift": {
+  "Value": 0.0,
+  "DebugMenuPath": "Car/Drag Effects/Wheel Spin Time On Good Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "WheelSpinTimeOnBadShift": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "Car/Drag Effects/Wheel Spin Time On Bad Shift",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CarGearShiftPerfectBoostAmount": {
+  "Value": 0.8500000238418579,
+  "DebugMenuPath": "Car/Boosts/Gear Shifts/ShiftPerfect Boost Amount",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CarGearShiftGoodBoostAmount": {
+  "Value": 0.75,
+  "DebugMenuPath": "Car/Boosts/Gear Shifts/ShiftGood Boost Amount",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CarGearShiftPerfectBoostDuration": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Boosts/Gear Shifts/ShiftPerfect Boost Duration(s)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CarGearShiftGoodBoostDuration": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Boosts/Gear Shifts/ShiftGood Boost Duration(s)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "ConstantCarBoostAmount": {
+  "Value": 0.7099999785423279,
+  "DebugMenuPath": "Car/Boosts/Constant Boost Amount",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "ConstantCarBoostDuration": {
+  "Value": 1.0,
+  "DebugMenuPath": "Car/Boosts/Constant Boost Duration (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "RPMOscillationRange": {
+  "Value": 400.0,
+  "DebugMenuPath": "Car/Boosts/RPM/Range",
+  "SliderMin": 0.0,
+  "SliderMax": 3000.0
+ },
+ "RPMOscillationFrequency": {
+  "Value": 20.0,
+  "DebugMenuPath": "Car/Boosts/RPM/Frequency",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "MinimapOffset": {
+  "Value": 50.0,
+  "DebugMenuPath": "Minimap/Center Offset",
+  "SliderMin": 4294966896,
+  "SliderMax": 400
+ },
+ "MinimapRange": {
+  "Value": 300.0,
+  "DebugMenuPath": "Minimap/Range",
+  "SliderMin": 1,
+  "SliderMax": 1000
+ },
+ "MinimapMinBadgeSize": {
+  "Value": 10.0,
+  "DebugMenuPath": "Minimap/Minimum Badge Size",
+  "SliderMin": 1.0,
+  "SliderMax": 32.0
+ },
+ "MinimapShowCopRadiusDistance": {
+  "Value": 100.0,
+  "DebugMenuPath": "Minimap/Show Cop Radius Distance",
+  "SliderMin": 1.0,
+  "SliderMax": 500.0
+ },
+ "CheckpointFlareInset": {
+  "Value": 3.0,
+  "DebugMenuPath": "Checkpoint/Flare Inset",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "ProfileActionDisplayTime": {
+  "Value": 1.5,
+  "DebugMenuPath": "ProfileActions/Display Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "ProfileActionDisplayCashReward": {
+  "Value": false,
+  "DebugMenuPath": "ProfileActions/Display Cash Reward"
+ },
+ "NitroPointsPerSecond": {
+  "Value": 5.0,
+  "DebugMenuPath": "ProfileActions/Nitro/Points",
+  "SliderMin": 0.0,
+  "SliderMax": 10000.0
+ },
+ "DriftMinPointsAngle": {
+  "Value": 0.0,
+  "DebugMenuPath": "ProfileActions/Drift/Minimum Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "DriftMaxPointsAngle": {
+  "Value": 75.0,
+  "DebugMenuPath": "ProfileActions/Drift/Maximum Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "DriftMinPointsSpeed": {
+  "Value": 65.0,
+  "DebugMenuPath": "ProfileActions/Drift/Speed Multiplier/Min Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 400.0
+ },
+ "DriftMaxPointsSpeed": {
+  "Value": 350.0,
+  "DebugMenuPath": "ProfileActions/Drift/Speed Multiplier/Max Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 400.0
+ },
+ "DriftMinSpeedMultiplier": {
+  "Value": 0.75,
+  "DebugMenuPath": "ProfileActions/Drift/Speed Multiplier/Min Multiplier",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "DriftMaxSpeedMultiplier": {
+  "Value": 1.100000023841858,
+  "DebugMenuPath": "ProfileActions/Drift/Speed Multiplier/Max Multiplier",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "DriftMinTime": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "ProfileActions/Drift/Minimum Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "DriftNitroRechargeMultiplier": {
+  "Value": 1.5,
+  "DebugMenuPath": "ProfileActions/Drift/Nitro RechargeMultiplier",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "GainPositionPoints": {
+  "Value": 20.0,
+  "DebugMenuPath": "ProfileActions/Gain/Position Points",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "GainPositionMaintainTime": {
+  "Value": 0.5,
+  "DebugMenuPath": "ProfileActions/Gain/Position Maintain Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CleanDrivingPoints": {
+  "Value": 4.0,
+  "DebugMenuPath": "ProfileActions/Clean/Driving Points",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "CleanDrivingMinTime": {
+  "Value": 20.0,
+  "DebugMenuPath": "ProfileActions/Clean/Driving Min Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CleanDrivingMinSpeed": {
+  "Value": 27.0,
+  "DebugMenuPath": "ProfileActions/Clean/Driving Min Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "NudgePoints": {
+  "Value": 20.0,
+  "DebugMenuPath": "ProfileActions/Nudge/Points",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "NudgeMaxStrength": {
+  "Value": 80.0,
+  "DebugMenuPath": "ProfileActions/Nudge/Max Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "NudgeMinStrength": {
+  "Value": 40.0,
+  "DebugMenuPath": "ProfileActions/Nudge/Min Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "NudgePendingTime": {
+  "Value": 0.5,
+  "DebugMenuPath": "ProfileActions/Nudge/Pending Time",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "NudgeCooldownTime": {
+  "Value": 3.0,
+  "DebugMenuPath": "ProfileActions/Nudge/Cooldown Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "GrindPointsPerSecond": {
+  "Value": 50.0,
+  "DebugMenuPath": "ProfileActions/Grind/Points",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "GrindMinTime": {
+  "Value": 0.4000000059604645,
+  "DebugMenuPath": "ProfileActions/Grind/Min Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "GrindMinSpeed": {
+  "Value": 30.0,
+  "DebugMenuPath": "ProfileActions/Grind/Min Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "TakedownPendingTime": {
+  "Value": 2.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Pending Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "TakedownMessageTime": {
+  "Value": 3.5999999046325684,
+  "DebugMenuPath": "ProfileActions/Takedown/HUD Popup Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "TakedownNitroReward": {
+  "Value": 5.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Takedown Nitro Reward (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "SingleTakedownPoints": {
+  "Value": 150.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Single Takedown Points",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "DoubleTakedownPoints": {
+  "Value": 65.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Double Takedown Points",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "TripleTakedownPoints": {
+  "Value": 80.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Triple Takedown Points",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "MayhemTakedownPoints": {
+  "Value": 100.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Mayhem Takedown Points",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "DoubleTakedownTime": {
+  "Value": 5.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Double Takedown Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "TripleTakedownTime": {
+  "Value": 5.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Triple Takedown Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "MayhemTakedownTime": {
+  "Value": 5.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Mayhem Takedown Time",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "AerialTakedownPointsMultiplier": {
+  "Value": 2.0,
+  "DebugMenuPath": "ProfileActions/Takedown/Aerial Takedown Points Multiplier",
+  "SliderMin": 1.0,
+  "SliderMax": 10.0
+ },
+ "NitroBonusPerProfileActionPoint": {
+  "Value": 0.014999999664723873,
+  "DebugMenuPath": "ProfileActions/Bonus Rewards/Nitro Amount Per Profile Action Point",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "ActiveNitroPoints": {
+  "Value": 30.0,
+  "DebugMenuPath": "ProfileActions/Active Nitro/Points",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "PassCheckpointPoints": {
+  "Value": 50.0,
+  "DebugMenuPath": "ProfileActions/Pass Checkpoint/Points",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "SuccessfulSpikeStripPoints": {
+  "Value": 200.0,
+  "DebugMenuPath": "ProfileActions/Successful Spike Strip/Points",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "CollidableAvoidanceTrafficCarPenalty": {
+  "Value": 100,
+  "DebugMenuPath": "ProfileActions/Collidable Avoidance/Traffic Car Penalty",
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "CollidableAvoidanceCollidablePenalty": {
+  "Value": 10,
+  "DebugMenuPath": "ProfileActions/Collidable Avoidance/Collidable Penalty",
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "DirectionalHitTimeoutAmount": {
+  "Value": 1.0,
+  "DebugMenuPath": "ProfileActions/Directional Hit/Timeout Amount Seconds",
+  "SliderMin": 0,
+  "SliderMax": 5
+ },
+ "EnableCrashOnCollidables": {
+  "Value": false,
+  "DebugMenuPath": "Crash/Enable Crash On Collidables"
+ },
+ "MinimumTruckCrashSpeed": {
+  "Value": 350.0,
+  "DebugMenuPath": "Crash/Minimum Truck Crash Speed (KPH)",
+  "SliderMin": 1.0,
+  "SliderMax": 500
+ },
+ "MinimumCrashSpeed": {
+  "Value": 180.0,
+  "DebugMenuPath": "Crash/Minimum Crash Speed (KPH)",
+  "SliderMin": 1.0,
+  "SliderMax": 250.0
+ },
+ "CrashCameraStartDistance": {
+  "Value": 10.0,
+  "DebugMenuPath": "Crash/Camera Start Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "CrashCameraVelocityScale": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "Crash/Camera Velocity Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CrashDuration": {
+  "Value": 4.0,
+  "DebugMenuPath": "Crash/Duration",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 20.0
+ },
+ "CrashShortDuration": {
+  "Value": 3.5,
+  "DebugMenuPath": "Crash/Short Duration",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 20.0
+ },
+ "CrashSlowdownDuration": {
+  "Value": 3.5,
+  "DebugMenuPath": "Crash/Slowdown/Duration",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 10.0
+ },
+ "CrashSlowdownTimeScale": {
+  "Value": 0.25,
+  "DebugMenuPath": "Crash/Slowdown/Timescale",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 1.0
+ },
+ "CrashSlowdownRampDownDuration": {
+  "Value": 0.009999999776482582,
+  "DebugMenuPath": "Crash/Slowdown/Ramp Down Duration",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 5.0
+ },
+ "CrashSlowdownRampUpDuration": {
+  "Value": 0.009999999776482582,
+  "DebugMenuPath": "Crash/Slowdown/Ramp Up Duration",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 5.0
+ },
+ "CrashUpImpulseStrength": {
+  "Value": 0.0,
+  "DebugMenuPath": "Crash/Car/Up Impulse Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 30.0
+ },
+ "CrashRotationalImpulseStrength": {
+  "Value": 0.0,
+  "DebugMenuPath": "Crash/Car/Rotational Impulse Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 30.0
+ },
+ "CrashDirectImpulseStrength": {
+  "Value": 23.0,
+  "DebugMenuPath": "Crash/Car/Direct Impulse Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "CrashStrengthAtMinSpeed": {
+  "Value": 0.6899999976158142,
+  "DebugMenuPath": "Crash/Car/Crash Speed Strength Scale/Min Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CrashStrengthAtMaxSpeed": {
+  "Value": 0.8299999833106995,
+  "DebugMenuPath": "Crash/Car/Crash Speed Strength Scale/Max Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CrashSpeedForMinStrength": {
+  "Value": 10.0,
+  "DebugMenuPath": "Crash/Car/Crash Speed Strength Scale/Min Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CrashSpeedForMaxStrength": {
+  "Value": 30.0,
+  "DebugMenuPath": "Crash/Car/Crash Speed Strength Scale/Max Speed",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CrashMinRollImpulseStrength": {
+  "Value": 1.0,
+  "DebugMenuPath": "Crash/Car/Min Roll Impulse Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CrashMinPitchImpulseStrength": {
+  "Value": 0.5,
+  "DebugMenuPath": "Crash/Car/Min Pitch Impulse Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CrashMaxRollImpulseStrength": {
+  "Value": 4.0,
+  "DebugMenuPath": "Crash/Car/Max Roll Impulse Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CrashMaxPitchImpulseStrength": {
+  "Value": 2.0,
+  "DebugMenuPath": "Crash/Car/Max Pitch Impulse Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "CrashCameraWobbleStrength": {
+  "Value": 0.25,
+  "DebugMenuPath": "Crash/Handicam/Wobble Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CrashCameraWobbleNoiseScale": {
+  "Value": 0.25,
+  "DebugMenuPath": "Crash/Handicam/Wobble Noise Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CrashCameraWobbleNoiseStrength": {
+  "Value": 0.10000000149011612,
+  "DebugMenuPath": "Crash/Handicam/Wobble Noise Strength",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CrashCameraZoomInStartTime": {
+  "Value": 3.0,
+  "DebugMenuPath": "Crash/Camera Zoom Start Time",
+  "SliderMin": 0.0,
+  "SliderMax": "20.0f"
+ },
+ "CrashCameraZoomInEndTime": {
+  "Value": 3.0,
+  "DebugMenuPath": "Crash/Camera Zoom End Time",
+  "SliderMin": 0.0,
+  "SliderMax": "20.0f"
+ },
+ "CrashCameraFOVStart": {
+  "Value": 40.0,
+  "DebugMenuPath": "Crash/Camera FOV Start",
+  "SliderMin": 10.0,
+  "SliderMax": "80.0f"
+ },
+ "CrashCameraMaxDistance": {
+  "Value": 80.0,
+  "DebugMenuPath": "Crash/Camera Max Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "CrashCameraMinFov": {
+  "Value": 10.0,
+  "DebugMenuPath": "Crash/Camera Min Fov",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 20.0
+ },
+ "CrashCarRollDamping": {
+  "Value": 0.6499999761581421,
+  "DebugMenuPath": "Crash/Car/Roll Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CrashCarAngularVelocityDamping": {
+  "Value": 0.15000000596046448,
+  "DebugMenuPath": "Crash/Car/Angular Velocity Damping",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CrashCarGroundFriction": {
+  "Value": 1.0,
+  "DebugMenuPath": "Crash/Car/Ground Friction",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CrashVariableImpulseEnabled": {
+  "Value": true,
+  "DebugMenuPath": "Crash/Car/Variable Impulse Enabled"
+ },
+ "CrashCarMaximumVelocity": {
+  "Value": 200.0,
+  "DebugMenuPath": "Crash/Car/Maximum Velocity (KPH)",
+  "SliderMin": 1.0,
+  "SliderMax": 250.0
+ },
+ "BaseDamageConfig": {
+  "DebugMenuPath": "Damage/Configs/Base",
+  "Wall": {
+   "DebugMenuPath": "Collide With/Wall",
+   "Speed": {
+    "MinValue": 25.0,
+    "MaxValue": 500.0,
+    "SliderMin": 1.0,
+    "SliderMax": 250.0
+   },
+   "Damage": {
+    "MinValue": 1.0,
+    "MaxValue": 35.0,
+    "SliderMin": 1.0,
+    "SliderMax": 100.0
+   }
+  },
+  "Traffic": {
+   "DebugMenuPath": "Collide With/Traffic",
+   "Speed": {
+    "MinValue": 75.0,
+    "MaxValue": 600.0,
+    "SliderMin": 1.0,
+    "SliderMax": 1000.0
+   },
+   "Damage": {
+    "MinValue": 20.0,
+    "MaxValue": 85.0,
+    "SliderMin": 1.0,
+    "SliderMax": 100.0
+   }
+  },
+  "Car": {
+   "DebugMenuPath": "Collide With/Car",
+   "Speed": {
+    "MinValue": 10.0,
+    "MaxValue": 500.0,
+    "SliderMin": 1.0,
+    "SliderMax": 1000.0
+   },
+   "Damage": {
+    "MinValue": 30.0,
+    "MaxValue": 100.0,
+    "SliderMin": 1.0,
+    "SliderMax": 100.0
+   }
+  },
+  "Collidable": {
+   "DebugMenuPath": "Collide With/Collidable",
+   "Speed": {
+    "MinValue": 7.5,
+    "MaxValue": 0.0,
+    "SliderMin": 1.0,
+    "SliderMax": 1000.0
+   },
+   "Damage": {
+    "MinValue": 0.0,
+    "MaxValue": 0.0,
+    "SliderMin": 1.0,
+    "SliderMax": 100.0
+   }
+  },
+  "DamageScaleFront": {
+   "Value": 1.0,
+   "DebugMenuPath": "Damage Scale/Front",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "DamageScaleSide": {
+   "Value": 0.5,
+   "DebugMenuPath": "Damage Scale/Side",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "DamageScaleBack": {
+   "Value": 1.0,
+   "DebugMenuPath": "Damage Scale/Back",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "CanPlayerTakeWallScrapeDamage": {
+   "Value": true,
+   "DebugMenuPath": "Wall Scraping/Can Player Take Damage"
+  },
+  "CopCanOnlyTakeWallScrapeDamageInvolvingPlayer": {
+   "Value": false,
+   "DebugMenuPath": "Wall Scraping/Cop Can Only Take Damage Involving Player"
+  },
+  "AICanOnlyTakeWallScrapeDamageInvolvingPlayer": {
+   "Value": false,
+   "DebugMenuPath": "Wall Scraping/AI Can Only Take Damage Involving Player"
+  },
+  "WallScrapeMinSpeed": {
+   "Value": 50.0,
+   "DebugMenuPath": "Wall Scraping/Min Speed (KPH)",
+   "SliderMin": 0.0,
+   "SliderMax": 200.0
+  },
+  "WallScrapePlayerDamageRate": {
+   "Value": 10.0,
+   "DebugMenuPath": "Wall Scraping/Player Damage Rate",
+   "SliderMin": 0.0,
+   "SliderMax": 100.0
+  },
+  "WallScrapeCopDamageRate": {
+   "Value": 10.0,
+   "DebugMenuPath": "Wall Scraping/Cop Damage Rate",
+   "SliderMin": 0.0,
+   "SliderMax": 100.0
+  },
+  "WallScrapeOpponentDamageRate": {
+   "Value": 25.0,
+   "DebugMenuPath": "Wall Scraping/Opponent Damage Rate",
+   "SliderMin": 0.0,
+   "SliderMax": 100.0
+  },
+  "MinCopHeadOnDamageReductionSpeed": {
+   "Value": 20.0,
+   "DebugMenuPath": "Collide With/Cop/Min Cop Head On Damage Reduction Speed (KPH)",
+   "SliderMin": 0.0,
+   "SliderMax": 200.0
+  },
+  "MaxCopHeadOnDamageReductionSpeed": {
+   "Value": 70.0,
+   "DebugMenuPath": "Collide With/Cop/Max Cop Head On Damage Reduction Speed (KPH)",
+   "SliderMin": 0.0,
+   "SliderMax": 200.0
+  },
+  "CopNitroDamageScale": {
+   "Value": 1.0,
+   "DebugMenuPath": "Collide With/Cop/Cop Nitro Damage Scale",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "CopGeneralDamageScale": {
+   "Value": 0.5,
+   "DebugMenuPath": "Collide With/Cop/Cop General Damage Scale",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "CopNonPlayerDamageScale": {
+   "Value": 0.20000000298023224,
+   "DebugMenuPath": "Collide With/Cop/Cop Non Player Damage Scale",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "CopHitBackDamageScale": {
+   "Value": 0.10000000149011612,
+   "DebugMenuPath": "Collide With/Cop/Cop Hit Back Damage Scale",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "DamageMinKillAmount": {
+   "Value": 35.0,
+   "DebugMenuPath": "Death/Minimum Takedown Damage",
+   "SliderMin": 0.0,
+   "SliderMax": 100.0
+  },
+  "OpponentDamageCullingThreshold": {
+   "Value": 0.0,
+   "DebugMenuPath": "Death/Percentage Amount of health to cull an opponent after they're damaged",
+   "SliderMin": "0.0f",
+   "SliderMax": "1.0f"
+  },
+  "DamageOpponentOpponentMultiplier": {
+   "Value": 1.0,
+   "DebugMenuPath": "Collide With/Opponent/Opponent to opponent multiplier",
+   "SliderMin": 0.0,
+   "SliderMax": 2.0
+  },
+  "DamageOpponentOpponentRecentPlayerHitMultiplier": {
+   "Value": 1.0,
+   "DebugMenuPath": "Collide With/Opponent/Opponent to opponent recent player hit multiplier",
+   "SliderMin": 0.0,
+   "SliderMax": 2.0
+  },
+  "DamageOpponentPlayerRecentHitTimeThreshold": {
+   "Value": 1.0,
+   "DebugMenuPath": "Collide With/Opponent/Opponent to player recent hit time threshold",
+   "SliderMin": 0.10000000149011612,
+   "SliderMax": 2.0
+  }
+ },
+ "CopGameplayDamageConfig": {
+  "DebugMenuPath": "Damage/Configs/Cops",
+  "Wall": {
+   "DebugMenuPath": "Collide With/Wall",
+   "Speed": {
+    "MinValue": 10.0,
+    "MaxValue": 100.0,
+    "SliderMin": 1.0,
+    "SliderMax": 250.0
+   },
+   "Damage": {
+    "MinValue": 5.0,
+    "MaxValue": 30.0,
+    "SliderMin": 1.0,
+    "SliderMax": 100.0
+   }
+  },
+  "Traffic": {
+   "DebugMenuPath": "Collide With/Traffic",
+   "Speed": {
+    "MinValue": 75.0,
+    "MaxValue": 600.0,
+    "SliderMin": 1.0,
+    "SliderMax": 1000.0
+   },
+   "Damage": {
+    "MinValue": 20.0,
+    "MaxValue": 85.0,
+    "SliderMin": 1.0,
+    "SliderMax": 100.0
+   }
+  },
+  "Car": {
+   "DebugMenuPath": "Collide With/Car",
+   "Speed": {
+    "MinValue": 8.0,
+    "MaxValue": 150.0,
+    "SliderMin": 1.0,
+    "SliderMax": 1000.0
+   },
+   "Damage": {
+    "MinValue": 5.0,
+    "MaxValue": 60.0,
+    "SliderMin": 1.0,
+    "SliderMax": 100.0
+   }
+  },
+  "Collidable": {
+   "DebugMenuPath": "Collide With/Collidable",
+   "Speed": {
+    "MinValue": 7.5,
+    "MaxValue": 0.0,
+    "SliderMin": 1.0,
+    "SliderMax": 1000.0
+   },
+   "Damage": {
+    "MinValue": 0.0,
+    "MaxValue": 0.0,
+    "SliderMin": 1.0,
+    "SliderMax": 100.0
+   }
+  },
+  "DamageScaleFront": {
+   "Value": 0.4000000059604645,
+   "DebugMenuPath": "Damage Scale/Front",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "DamageScaleSide": {
+   "Value": 1.0,
+   "DebugMenuPath": "Damage Scale/Side",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "DamageScaleBack": {
+   "Value": 1.0,
+   "DebugMenuPath": "Damage Scale/Back",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "CanPlayerTakeWallScrapeDamage": {
+   "Value": true,
+   "DebugMenuPath": "Wall Scraping/Can Player Take Damage"
+  },
+  "CopCanOnlyTakeWallScrapeDamageInvolvingPlayer": {
+   "Value": false,
+   "DebugMenuPath": "Wall Scraping/Cop Can Only Take Damage Involving Player"
+  },
+  "AICanOnlyTakeWallScrapeDamageInvolvingPlayer": {
+   "Value": false,
+   "DebugMenuPath": "Wall Scraping/AI Can Only Take Damage Involving Player"
+  },
+  "WallScrapeMinSpeed": {
+   "Value": 40.0,
+   "DebugMenuPath": "Wall Scraping/Min Speed (KPH)",
+   "SliderMin": 0.0,
+   "SliderMax": 200.0
+  },
+  "WallScrapePlayerDamageRate": {
+   "Value": 10.0,
+   "DebugMenuPath": "Wall Scraping/Player Damage Rate",
+   "SliderMin": 0.0,
+   "SliderMax": 100.0
+  },
+  "WallScrapeCopDamageRate": {
+   "Value": 10.0,
+   "DebugMenuPath": "Wall Scraping/Cop Damage Rate",
+   "SliderMin": 0.0,
+   "SliderMax": 100.0
+  },
+  "WallScrapeOpponentDamageRate": {
+   "Value": 75.0,
+   "DebugMenuPath": "Wall Scraping/Opponent Damage Rate",
+   "SliderMin": 0.0,
+   "SliderMax": 100.0
+  },
+  "MinCopHeadOnDamageReductionSpeed": {
+   "Value": 20.0,
+   "DebugMenuPath": "Collide With/Cop/Min Cop Head On Damage Reduction Speed (KPH)",
+   "SliderMin": 0.0,
+   "SliderMax": 200.0
+  },
+  "MaxCopHeadOnDamageReductionSpeed": {
+   "Value": 70.0,
+   "DebugMenuPath": "Collide With/Cop/Max Cop Head On Damage Reduction Speed (KPH)",
+   "SliderMin": 0.0,
+   "SliderMax": 200.0
+  },
+  "CopNitroDamageScale": {
+   "Value": 1.0,
+   "DebugMenuPath": "Collide With/Cop/Cop Nitro Damage Scale",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "CopGeneralDamageScale": {
+   "Value": 0.5,
+   "DebugMenuPath": "Collide With/Cop/Cop General Damage Scale",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "CopNonPlayerDamageScale": {
+   "Value": 0.20000000298023224,
+   "DebugMenuPath": "Collide With/Cop/Cop Non Player Damage Scale",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "CopHitBackDamageScale": {
+   "Value": 0.10000000149011612,
+   "DebugMenuPath": "Collide With/Cop/Cop Hit Back Damage Scale",
+   "SliderMin": 0.0,
+   "SliderMax": 5.0
+  },
+  "DamageMinKillAmount": {
+   "Value": 10.0,
+   "DebugMenuPath": "Death/Minimum Takedown Damage",
+   "SliderMin": 0.0,
+   "SliderMax": 100.0
+  },
+  "OpponentDamageCullingThreshold": {
+   "Value": 0.05000000074505806,
+   "DebugMenuPath": "Death/Percentage Amount of health to cull an opponent after they're damaged",
+   "SliderMin": "0.0f",
+   "SliderMax": "1.0f"
+  },
+  "DamageOpponentOpponentMultiplier": {
+   "Value": 0.25,
+   "DebugMenuPath": "Collide With/Opponent/Opponent to opponent multiplier",
+   "SliderMin": 0.0,
+   "SliderMax": 2.0
+  },
+  "DamageOpponentOpponentRecentPlayerHitMultiplier": {
+   "Value": 0.75,
+   "DebugMenuPath": "Collide With/Opponent/Opponent to opponent recent player hit multiplier",
+   "SliderMin": 0.0,
+   "SliderMax": 2.0
+  },
+  "DamageOpponentPlayerRecentHitTimeThreshold": {
+   "Value": 1.0,
+   "DebugMenuPath": "Collide With/Opponent/Opponent to player recent hit time threshold",
+   "SliderMin": 0.10000000149011612,
+   "SliderMax": 2.0
+  }
+ },
+ "UIDriftIndicatorShowAfterDriftedDistance": {
+  "Value": 10.0,
+  "DebugMenuPath": "UI/Drift Indicator/Show After Drifted Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "UIDriftIndicatorHideWaitSeconds": {
+  "Value": 0.0,
+  "DebugMenuPath": "UI/Drift Indicator/Hide Wait (Seconds)",
+  "SliderMin": 0.0,
+  "SliderMax": 3.0
+ },
+ "UIDamageIndicatorHideWaitSeconds": {
+  "Value": 1.0,
+  "DebugMenuPath": "UI/Damage Indicator/Hide Wait (Seconds)",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CheckpointSlideMax": {
+  "Value": 16.0,
+  "DebugMenuPath": "UI/Checkpoints/Slide Max",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "CheckpointSlideDistanceMin": {
+  "Value": 10.0,
+  "DebugMenuPath": "UI/Checkpoints/Slide Distance Min",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CheckpointSlideDistanceMax": {
+  "Value": 100.0,
+  "DebugMenuPath": "UI/Checkpoints/Slide Distance Max",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CheckpointNearAlphaDistanceMin": {
+  "Value": 20.0,
+  "DebugMenuPath": "UI/Checkpoints/Near Alpha Distance Min",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CheckpointNearAlphaDistanceMax": {
+  "Value": 40.0,
+  "DebugMenuPath": "UI/Checkpoints/Near Alpha Distance Max",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CheckpointFarAlphaDistanceMin": {
+  "Value": 150.0,
+  "DebugMenuPath": "UI/Checkpoints/Far Alpha Distance Min",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "CheckpointFarAlphaDistanceMax": {
+  "Value": 200.0,
+  "DebugMenuPath": "UI/Checkpoints/Far Alpha Distance Max",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "EngineEnableReverb": {
+  "Value": false,
+  "DebugMenuPath": "Sound/Engine Sounds/Enable Engine Sound Reverb"
+ },
+ "TunnelReverbStrengthScaler": {
+  "Value": 1.0,
+  "DebugMenuPath": "Sound/Tunnel Reverb Strength Scalar",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "LowEndDeviceEngineScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Sound/Engine Sounds/Low End Device Engine Volume Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "CutsceneEngineVolumeScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Sound/Engine Sounds/Intro Cutscene Volume Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "EngineAudioLevel": {
+  "Value": 1,
+  "DebugMenuPath": "Sound/Engine Sounds/Engine Level ID",
+  "SliderMin": 1,
+  "SliderMax": 5
+ },
+ "EngineFilterRPMSmoothStart": {
+  "Value": 0.07500000298023224,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Engine RPM Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "EngineFilterLoadSmoothStart": {
+  "Value": 0.75,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Engine Load Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "EngineFilterLoadScaleStart": {
+  "Value": 5.0,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Engine Load Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "TurboFilterRPMSmoothStart": {
+  "Value": 0.07500000298023224,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Turbo RPM Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TurboFilterLoadSmoothStart": {
+  "Value": 0.75,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Turbo Load Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TurboFilterLoadScaleStart": {
+  "Value": 5.0,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Turbo Load Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "TransFilterRPMSmoothStart": {
+  "Value": 0.07500000298023224,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Trans RPM Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TransFilterLoadSmoothStart": {
+  "Value": 0.75,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Trans Load Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TransFilterLoadScaleStart": {
+  "Value": 5.0,
+  "DebugMenuPath": "Sound/Engine Filters/StartLine/Trans Load Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "EngineFilterRPMSmoothRace": {
+  "Value": 0.02500000037252903,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Engine RPM Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "EngineFilterLoadSmoothRace": {
+  "Value": 0.5,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Engine Load Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "EngineFilterLoadScaleRace": {
+  "Value": 5.0,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Engine Load Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "TurboFilterRPMSmoothRace": {
+  "Value": 0.02500000037252903,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Turbo RPM Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TurboFilterLoadSmoothRace": {
+  "Value": 0.5,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Turbo Load Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TurboFilterLoadScaleRace": {
+  "Value": 5.0,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Turbo Load Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "TransFilterRPMSmoothRace": {
+  "Value": 0.02500000037252903,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Trans RPM Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TransFilterLoadSmoothRace": {
+  "Value": 0.5,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Trans Load Smooth",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "TransFilterLoadScaleRace": {
+  "Value": 5.0,
+  "DebugMenuPath": "Sound/Engine Filters/Race/Trans Load Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "EnableEngineSoundFilters": {
+  "Value": false,
+  "DebugMenuPath": "Sound/Engine Filters/Enable Engine Sound Filters"
+ },
+ "ClutchDumpFactor": {
+  "Value": 0.75,
+  "DebugMenuPath": "Car/Engine/Clutch Dump Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "MaxCopSirensInRoadblock": {
+  "Value": 2,
+  "DebugMenuPath": "Sound/Cops/Max Roadblock Siren Sounds",
+  "SliderMin": 0,
+  "SliderMax": 10
+ },
+ "EnableCopSirenReverb": {
+  "Value": false,
+  "DebugMenuPath": "Sound/Cops/Enable Siren Reverb"
+ },
+ "LowPassIntro": {
+  "Value": false,
+  "DebugMenuPath": "Sound/Low Pass/Enable Lowpass Filter In Intros"
+ },
+ "LowPassCutoffMin": {
+  "Value": 10,
+  "DebugMenuPath": "Sound/Low Pass/Lowpass Cutoff Min",
+  "SliderMin": 10.0,
+  "SliderMax": 22000.0
+ },
+ "LowPassCutoffMax": {
+  "Value": 22000,
+  "DebugMenuPath": "Sound/Low Pass/Lowpass Cutoff Max",
+  "SliderMin": 10.0,
+  "SliderMax": 22000.0
+ },
+ "DraggableItemMinPointDelta": {
+  "Value": 1,
+  "DebugMenuPath": "UI/DragArea/DraggableItemMinPointDelta",
+  "SliderMin": 0,
+  "SliderMax": 50
+ },
+ "NFSScrollPercentOverFlow": {
+  "Value": 1,
+  "DebugMenuPath": "UI/NFSScroll/PercentOverFlow",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "NFSScrollSnapBackSpeed": {
+  "Value": 5,
+  "DebugMenuPath": "UI/NFSScroll/Snap Back Speed",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 30.0
+ },
+ "NFSScrollDragFriction": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "UI/NFSScroll/Drag Velocity Friction",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "ScrollVelocityFriction": {
+  "Value": 850.0,
+  "DebugMenuPath": "Scroll/Velocity Friction",
+  "SliderMin": 0.0,
+  "SliderMax": 5000.0
+ },
+ "ScrollBounce": {
+  "Value": 20.0,
+  "DebugMenuPath": "Scroll/Bounce",
+  "SliderMin": 0.0,
+  "SliderMax": 40.0
+ },
+ "ScrollBounceFriction": {
+  "Value": 15000.0,
+  "DebugMenuPath": "Scroll/Bounce Friction",
+  "SliderMin": 0.0,
+  "SliderMax": 20000.0
+ },
+ "ScrollSettleTriggerVelocity": {
+  "Value": 1450.0,
+  "DebugMenuPath": "Scroll/Settle Velocity Trigger",
+  "SliderMin": 0.0,
+  "SliderMax": 2000.0
+ },
+ "ScrollSettleBounce": {
+  "Value": 15.0,
+  "DebugMenuPath": "Scroll/Settle Bounce",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "ScrollSettleFriction": {
+  "Value": 6500.0,
+  "DebugMenuPath": "Scroll/Settle Friction",
+  "SliderMin": 0.0,
+  "SliderMax": 10000.0
+ },
+ "MapScrollVelocityFriction": {
+  "Value": 4.0,
+  "DebugMenuPath": "Map/Velocity Friction",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "DistanceNotificationOffset": {
+  "Value": 1,
+  "DebugMenuPath": "Distance Notification/Offset"
+ },
+ "DistanceNotificationBetween": {
+  "Value": 2,
+  "DebugMenuPath": "Distance Notification/Distance Between"
+ },
+ "DistanceNotificationCount": {
+  "Value": 3,
+  "DebugMenuPath": "Distance Notification/Count"
+ },
+ "ChallengeHUDFeedbackCooldown": {
+  "DebugMenuPath": "Challenges/HUD Feedback Cooldown",
+  "Value": 1.0,
+  "SliderMin": 0,
+  "SliderMax": 5
+ },
+ "ShadowLength": {
+  "Value": 1.100000023841858,
+  "DebugMenuPath": "Shadow/Length Scale Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 4.0
+ },
+ "ShadowWidth": {
+  "Value": 1.2000000476837158,
+  "DebugMenuPath": "Shadow/Width Scale Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 4.0
+ },
+ "ShadowGroundOffset": {
+  "Value": 0.041999999433755875,
+  "DebugMenuPath": "Shadow/Ground Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 0.10000000149011612
+ },
+ "ShadowDepthOffset": {
+  "Value": 400.0,
+  "DebugMenuPath": "Shadow/Depth Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 10000
+ },
+ "ShadowCullDistance": {
+  "Value": 125.0,
+  "DebugMenuPath": "Shadow/Cull Distance (m)",
+  "SliderMin": 0.0,
+  "SliderMax": 400.0
+ },
+ "ShadowMaxAlpha": {
+  "Value": 0.699999988079071,
+  "DebugMenuPath": "Shadow/Max Alpha",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowMaxAlphaThumbnail": {
+  "Value": 1.0,
+  "DebugMenuPath": "Shadow/Max Alpha Thumbnail",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowMaxAngle": {
+  "Value": 35.0,
+  "DebugMenuPath": "Shadow/Max Vertical Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "ShadowOcclusionLength": {
+  "Value": 3.299999952316284,
+  "DebugMenuPath": "Shadow Occlusion/Length Scale Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 4.0
+ },
+ "ShadowOcclusionWidth": {
+  "Value": 2.0,
+  "DebugMenuPath": "Shadow Occlusion/Width Scale Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 4.0
+ },
+ "ShadowOcclusionMaxHeight": {
+  "Value": 0.5,
+  "DebugMenuPath": "Shadow Occlusion/Max Height",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowOcclusionMaxAlpha": {
+  "Value": 1.0,
+  "DebugMenuPath": "Shadow Occlusion/Max Alpha",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowOcclusionMaxAlphaThumbnail": {
+  "Value": 0.6499999761581421,
+  "DebugMenuPath": "Shadow Occlusion/Max Alpha Thumbnail",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowOcclusionMaxAngle": {
+  "Value": 35.0,
+  "DebugMenuPath": "Shadow Occlusion/Max Vertical Angle",
+  "SliderMin": 0.0,
+  "SliderMax": 90.0
+ },
+ "ShadowWheelOcclusionLength": {
+  "Value": 0.699999988079071,
+  "DebugMenuPath": "Shadow Wheel Occlusion/Length Scale Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowWheelOcclusionWidth": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "Shadow Wheel Occlusion/Width Scale Factor",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowWheelOcclusionMaxHeight": {
+  "Value": 0.5,
+  "DebugMenuPath": "Shadow Wheel Occlusion/Max Height",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowWheelOcclusionMaxAlpha": {
+  "Value": 1.0,
+  "DebugMenuPath": "Shadow Wheel Occlusion/Max Alpha",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ShadowWheelOcclusionMaxAlphaThumbnail": {
+  "Value": 1.0,
+  "DebugMenuPath": "Shadow Wheel Occlusion/Max Alpha Thumbnail",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "GhostTransparencyMaxDistance": {
+  "Value": 6,
+  "DebugMenuPath": "Replays/Ghost Transparency Max Distance",
+  "SliderMin": 5.0,
+  "SliderMax": 25.0
+ },
+ "GhostTransparencyMinDistance": {
+  "Value": 2,
+  "DebugMenuPath": "Replays/Ghost Transparency Min Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "GhostTransparencyMaxAlpha": {
+  "Value": 1.0,
+  "DebugMenuPath": "Replays/Ghost Transparency Max Alpha",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "GhostTransparencyMinAlpha": {
+  "Value": 0.15000000596046448,
+  "DebugMenuPath": "Replays/Ghost Transparency Min Alpha",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "GhostTransparencyMinAlphaCutscenes": {
+  "Value": 0.0,
+  "DebugMenuPath": "Replays/Ghost Transparency Min Alpha (Cutscenes)",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "GhostTransparencyLerpTime": {
+  "Value": 0.25,
+  "DebugMenuPath": "Replays/Ghost Transparency Lerp Time",
+  "SliderMin": 0.0,
+  "SliderMax": 2.5
+ },
+ "EnableGhostTransparencyForTraffic": {
+  "Value": true,
+  "DebugMenuPath": "Enable Ghost Transparency For Traffic"
+ },
+ "GhostTrafficTransparencyMaxDistance": {
+  "Value": 5,
+  "DebugMenuPath": "Replays/Ghost Traffic Transparency Max Distance",
+  "SliderMin": 2.5,
+  "SliderMax": 25.0
+ },
+ "GhostTrafficTransparencyMinDistance": {
+  "Value": 1.5,
+  "DebugMenuPath": "Replays/Ghost Traffic Transparency Min Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 10.0
+ },
+ "GhostTrafficTransparencyMaxAlpha": {
+  "Value": 1.0,
+  "DebugMenuPath": "Replays/Ghost Traffic Transparency Max Alpha",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "GhostTrafficTransparencyMinAlpha": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "Replays/Ghost Traffic Transparency Min Alpha",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "ReplayKeyframeTime": {
+  "Value": 33,
+  "DebugMenuPath": "Replays/Keyframe Time",
+  "SliderMin": 20,
+  "SliderMax": 500
+ },
+ "ReplayPositionSnap": {
+  "Value": 0.009999999776482582,
+  "DebugMenuPath": "Replays/Position Snap",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 4.0
+ },
+ "ReplayDisableSteeringAngle": {
+  "Value": true,
+  "DebugMenuPath": "Replays/Disable Steering Angle"
+ },
+ "ReplaySkipKeyframes": {
+  "Value": 1,
+  "DebugMenuPath": "Replays/Skip Keyframes",
+  "SliderMin": 1,
+  "SliderMax": 100
+ },
+ "SimpleCarTyrePhysicsMinSpeed": {
+  "Value": 1,
+  "DebugMenuPath": "Car/SimpleCar Physics/Tyre Physics Speed Min",
+  "SliderMin": 0,
+  "SlideMax": 1000
+ },
+ "SimpleCarMaxTyreImpulseSlipAngle": {
+  "Value": 10,
+  "DebugMenuPath": "Car/SimpleCar Physics/Tyre slip angle",
+  "SliderMin": 0,
+  "SliderMax": 90
+ },
+ "SimpleCarMaxTyreImpulse": {
+  "Value": 325,
+  "DebugMenuPath": "Car/SimpleCar Physics/Max tyre impulse",
+  "SliderMin": 0,
+  "SliderMax": 1000
+ },
+ "RoadBlockDespawnTrafficDistance": {
+  "Value": 50.0,
+  "DebugMenuPath": "Road Block/Despawn Traffic Distance (m)",
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "RoadBlockSpawnAheadDistance": {
+  "Value": 250.0,
+  "DebugMenuPath": "Road Block/Spawn Ahead Distance (m)",
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "RoadBlockDespawnBehindDistance": {
+  "Value": 30.0,
+  "DebugMenuPath": "Road Block/Despawn Behind Distance (m)",
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "RoadBlockSpawnMaxDistanceOpenWorld": {
+  "Value": 250.0,
+  "DebugMenuPath": "Road Block/Open World Spawn Distance Max (m)",
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "RoadBlockSpawnMinDistanceOpenWorld": {
+  "Value": 150.0,
+  "DebugMenuPath": "Road Block/Open World Spawn Distance Min (m)",
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "RoadBlockDespawnDistanceOpenWorld": {
+  "Value": 75.0,
+  "DebugMenuPath": "Road Block/Open World Despawn Distance (m)",
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "RoadBlockSpawnFrequencyMax": {
+  "Value": 10.0,
+  "DebugMenuPath": "Road Block/Open World Spawn Frequency Max (s)",
+  "SliderMin": 0,
+  "SliderMax": 60
+ },
+ "RoadBlockSpawnFrequencyMin": {
+  "Value": 30.0,
+  "DebugMenuPath": "Road Block/Open World Spawn Frequency Min (s)",
+  "SliderMin": 0,
+  "SliderMax": 60
+ },
+ "SmashableInitialHitVelocityFactor": {
+  "Value": 0.0,
+  "DebugMenuPath": "Smashable/Initial Hit Velocity Factor",
+  "SliderMin": 0,
+  "SliderMax": 1.0
+ },
+ "SmashableVelocityDampingFactor": {
+  "Value": 0.0,
+  "DebugMenuPath": "Smashable/Velocity Damping Factor",
+  "SliderMin": 0,
+  "SliderMax": 1.0
+ },
+ "AwardMinimumDistanceForJumpTotal": {
+  "Value": 50.0,
+  "DebugMenuPath": "Awards/Jump Total - Minimum Distance",
+  "SliderMin": 0,
+  "SliderMax": 300.0
+ },
+ "TutorialDelay": {
+  "Value": 5.0,
+  "DebugMenuPath": "Tutorial/Popup Delay",
+  "SliderMin": 0.0,
+  "SliderMax": 30.0
+ },
+ "PostLightHeadlightGlobalScale": {
+  "Value": 1.309999942779541,
+  "DebugMenuPath": "Effects/PostLight/Headlight/Global Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "PostLightHeadlightOffset": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 5.199999809265137,
+  "DebugMenuPath": "Effects/PostLight/Headlight/Offset",
+  "SliderMin": -1.0,
+  "SliderMax": 10.0
+ },
+ "PostLightHeadlightScale": {
+  "x": 2.9100000858306885,
+  "y": 0.23999999463558197,
+  "z": 3.9000000953674316,
+  "DebugMenuPath": "Effects/PostLight/Headlight/Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "PostLightTaillightGlobalScale": {
+  "Value": 0.36000001430511475,
+  "DebugMenuPath": "Effects/PostLight/Taillight/Global Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "PostLightTaillightOffset": {
+  "x": 0.0,
+  "y": -0.07999999821186066,
+  "z": 0.949999988079071,
+  "DebugMenuPath": "Effects/PostLight/Taillight/Offset",
+  "SliderMin": -5.0,
+  "SliderMax": 10.0
+ },
+ "PostLightTaillightScale": {
+  "x": 0.5899999737739563,
+  "y": 0.7099999785423279,
+  "z": 2.700000047683716,
+  "DebugMenuPath": "Effects/PostLight/Taillight/Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "StaticLod_EnvForeground_MinDistance": {
+  "Value": 4294967286,
+  "DebugMenuPath": "Static LOD/env_foreground/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "StaticLod_EnvForeground_MaxDistance": {
+  "Value": 100,
+  "DebugMenuPath": "Static LOD/env_foreground/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "StaticLod_EnvForeground_Lod1Distance": {
+  "Value": 100,
+  "DebugMenuPath": "Static LOD/env_foreground/Lod 1",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "StaticLod_EnvMidground_MinDistance": {
+  "Value": 4294967286,
+  "DebugMenuPath": "Static LOD/env_midground/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "StaticLod_EnvMidground_MaxDistance": {
+  "Value": 430,
+  "DebugMenuPath": "Static LOD/env_midground/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "StaticLod_EnvBackground_MinDistance": {
+  "Value": 4294967286,
+  "DebugMenuPath": "Static LOD/env_background/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 500.0
+ },
+ "StaticLod_EnvBackground_MaxDistance": {
+  "Value": 2000,
+  "DebugMenuPath": "Static LOD/env_background/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 2000.0
+ },
+ "StaticLod_EnvRoad_MinDistance": {
+  "Value": 4294967286,
+  "DebugMenuPath": "Static LOD/road/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "StaticLod_EnvRoad_MaxDistance": {
+  "Value": 220,
+  "DebugMenuPath": "Static LOD/road/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "StaticLod_EnvSupportRoad_MinDistance": {
+  "Value": 4294967286,
+  "DebugMenuPath": "Static LOD/supportroad/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "StaticLod_EnvSupportRoad_MaxDistance": {
+  "Value": 100,
+  "DebugMenuPath": "Static LOD/supportroad/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "Foliage_MaxDistance": {
+  "Value": 100,
+  "DebugMenuPath": "Foliage/Max Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "Foliage_MinDistance": {
+  "Value": 30,
+  "DebugMenuPath": "Foliage/Min Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "Foliage_MaxMeshDistance": {
+  "Value": 50,
+  "DebugMenuPath": "Foliage/Max Mesh Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "Foliage_MaxScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "Foliage/Max Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 4.0
+ },
+ "Foliage_CoronaScale": {
+  "Value": 0.30000001192092896,
+  "DebugMenuPath": "Foliage/Corona Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "Foliage_CoronaMaxAlpha": {
+  "Value": 1.0,
+  "DebugMenuPath": "Foliage/Corona Max Alpha",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "Foliage_CoronaDistance": {
+  "Value": 30.0,
+  "DebugMenuPath": "Foliage/Corona Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "Foliage_CoronaDistanceFalloff": {
+  "Value": 30.0,
+  "DebugMenuPath": "Foliage/Corona Distance Falloff",
+  "SliderMin": 0.0,
+  "SliderMax": 50.0
+ },
+ "CoronaPositionOffset": {
+  "Value": 0.6000000238418579,
+  "DebugMenuPath": "Corona/Position Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CoronaReflectionScaleX": {
+  "Value": 0.5,
+  "DebugMenuPath": "Corona/Reflection Scale X",
+  "SliderMin": 0.0,
+  "SliderMax": 2.5
+ },
+ "CoronaReflectionScaleY": {
+  "Value": 2.5,
+  "DebugMenuPath": "Corona/Reflection Scale Y",
+  "SliderMin": 0.0,
+  "SliderMax": 2.5
+ },
+ "CoronaCarLightReflectionScaleX": {
+  "Value": 0.07000000029802322,
+  "DebugMenuPath": "Corona/Car Light Reflection Scale X",
+  "SliderMin": 0.0,
+  "SliderMax": 0.5
+ },
+ "CoronaCarLightReflectionScaleY": {
+  "Value": 0.07000000029802322,
+  "DebugMenuPath": "Corona/Car Light Reflection Scale Y",
+  "SliderMin": 0.0,
+  "SliderMax": 0.5
+ },
+ "ReflectionCube_FarClip": {
+  "Value": 200.0,
+  "DebugMenuPath": "Reflection Cube/Far Clip",
+  "SliderMin": 1.0,
+  "SliderMax": 2000.0
+ },
+ "CarEnableAABBPhantoms": {
+  "Value": true,
+  "DebugMenuPath": "Car/Physics/Enable AABB Phantoms For Raycasts"
+ },
+ "ShadowRaycastLength": {
+  "Value": 10.0,
+  "DebugMenuPath": "Car/Physics/Shadow Raycast Length",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ },
+ "CarDisplay_HPMin": {
+  "Value": 150.0,
+  "DebugMenuPath": "Car/Display/Acceleration/HP/Min",
+  "SliderMin": 150.0,
+  "SliderMax": 1500.0
+ },
+ "CarDisplay_HPMax": {
+  "Value": 1200.0,
+  "DebugMenuPath": "Car/Display/Acceleration/HP/Max",
+  "SliderMin": 150.0,
+  "SliderMax": 1500.0
+ },
+ "CarDisplay_RedlineMin": {
+  "Value": 8000.0,
+  "DebugMenuPath": "Car/Display/Acceleration/Redline/Min",
+  "SliderMin": 5000.0,
+  "SliderMax": 7000.0
+ },
+ "CarDisplay_RedlineMax": {
+  "Value": 8000.0,
+  "DebugMenuPath": "Car/Display/Acceleration/Redline/Max",
+  "SliderMin": 5000.0,
+  "SliderMax": 7000.0
+ },
+ "CarDisplay_TopSpeedMin": {
+  "Value": 250.0,
+  "DebugMenuPath": "Car/Display/Acceleration/TopSpeed/Min",
+  "SliderMin": 150.0,
+  "SliderMax": 250.0
+ },
+ "CarDisplay_TopSpeedMax": {
+  "Value": 430.0,
+  "DebugMenuPath": "Car/Display/Acceleration/TopSpeed/Max",
+  "SliderMin": 250.0,
+  "SliderMax": 450.0
+ },
+ "CarDisplay_ShiftTimeMin": {
+  "Value": 0.25,
+  "DebugMenuPath": "Car/Display/Acceleration/Shift Time/Min",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 0.699999988079071
+ },
+ "CarDisplay_ShiftTimeMax": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "Car/Display/Acceleration/Shift Time/Max",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 0.10000000149011612
+ },
+ "CarDisplay_GripMin": {
+  "Value": 2.0,
+  "DebugMenuPath": "Car/Display/Handling/Grip/Min",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CarDisplay_GripMax": {
+  "Value": 2.0,
+  "DebugMenuPath": "Car/Display/Handling/Grip/Max",
+  "SliderMin": 0.0,
+  "SliderMax": 2.0
+ },
+ "CarDisplay_LateralSteeringSpeed": {
+  "DebugMenuPath": "Car/Display/Handling/Steering/Lateral Steering",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 60.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 15.0
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 25.0
+   }
+  ]
+ },
+ "CarDisplay_LateralNitroSteeringSpeed": {
+  "DebugMenuPath": "Car/Display/Handling/Steering/Lateral Nitro Steering",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 60.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 15.0
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 25.0
+   }
+  ]
+ },
+ "CarDisplay_LateralGripFactor": {
+  "DebugMenuPath": "Car/Display/Handling/Steering/Lateral Factor",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.15000000596046448
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 0.05000000074505806
+   }
+  ]
+ },
+ "CarDisplay_FrontLateralGrip": {
+  "DebugMenuPath": "Car/Display/Handling/Grip/Front Lateral",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 2.0
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 2.5
+   }
+  ]
+ },
+ "CarDisplay_RearLateralGrip": {
+  "DebugMenuPath": "Car/Display/Handling/Grip/Rear Lateral",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 5.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 4.0
+   },
+   {
+    "x": 0.699999988079071,
+    "y": 4.0
+   }
+  ]
+ },
+ "CarDisplay_StrengthHealthMin": {
+  "Value": 500.0,
+  "DebugMenuPath": "Car/Display/Strength/Health Min",
+  "SliderMin": 0.0,
+  "SliderMax": 1000.0
+ },
+ "CarDisplay_StrengthHealthMax": {
+  "Value": 500.0,
+  "DebugMenuPath": "Car/Display/Strength/Health Max",
+  "SliderMin": 0.0,
+  "SliderMax": 3000.0
+ },
+ "CarSpecs_EnableNitroFactorCalculation": {
+  "Value": false,
+  "DebugMenuPath": "Car/CarSpecs/Enable Nitro Factor Calculation"
+ },
+ "DefaultUnitsMetric": {
+  "Value": true,
+  "DebugMenuPath": "Use Metric Units"
+ },
+ "DisableRenderingLuaErrors": {
+  "Value": false,
+  "DebugMenuPath": "Disable Rendering of Lua Errors"
+ },
+ "BehindCamMaxScale": {
+  "Value": 1.0,
+  "DebugMenuPath": "UI/Markers/Opponent/Behind Cam Max Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "BehindCamMinScale": {
+  "Value": 0.75,
+  "DebugMenuPath": "UI/Markers/Opponent/Behind Cam Min Scale",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "AdditionalSideClampOffset": {
+  "Value": 0.25,
+  "DebugMenuPath": "UI/Markers/Opponent/Additional Side Clamp Offset",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "BehindScaleMinDistance": {
+  "Value": 0.0,
+  "DebugMenuPath": "UI/Markers/Opponent/Behind Min Scale Dist",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "BehindScaleMaxDistance": {
+  "Value": 20.0,
+  "DebugMenuPath": "UI/Markers/Opponent/Behind Max Scale Dist",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "BehindMaxDistanceAllowed": {
+  "Value": 200.0,
+  "DebugMenuPath": "UI/Markers/Opponent/Behind Max Dist",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "HeadLightCutoutScaleCurve": {
+  "DebugMenuPath": "Headlight/Cutout/Cutout Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 1.0
+   },
+   {
+    "x": 0.30000001192092896,
+    "y": 0.5
+   },
+   {
+    "x": 1.0,
+    "y": 0.0
+   }
+  ]
+ },
+ "BrakelightMinimumDistance": {
+  "Value": 7.0,
+  "DebugMenuPath": "Brakelight/Minimum Distance/Minimum Distance",
+  "SliderMin": 0.0,
+  "SliderMax": 200.0
+ },
+ "BrakelightMinimumDistanceBlend": {
+  "Value": 10.0,
+  "DebugMenuPath": "Brakelight/Minimum Distance/Blend",
+  "SliderMin": 0.0,
+  "SliderMax": 100.0
+ },
+ "BrakeLightMinimumDistanceScaleCurve": {
+  "DebugMenuPath": "Brakelight/Minimum Distance/Scale Curve",
+  "SliderMinX": 0.0,
+  "SliderMaxX": 1.0,
+  "SliderMinY": 0.0,
+  "SliderMaxY": 1.0,
+  "Nodes": [
+   {
+    "x": 0.0,
+    "y": 0.0
+   },
+   {
+    "x": 0.75,
+    "y": 0.5
+   },
+   {
+    "x": 1.0,
+    "y": 1.0
+   }
+  ]
+ },
+ "MaxContinuousRulesPerFrame": {
+  "DebugMenuPath": "Game/Continuous Rules Per Frame",
+  "Value": 1,
+  "SliderMin": 0,
+  "SliderMax": 100
+ },
+ "RefershPvpSeasonContinuousRuleRefreshRate": {
+  "DebugMenuPath": "PVP/Season Refresh Rate",
+  "Value": 30,
+  "SliderMin": 0,
+  "SliderMax": 100
+ },
+ "AnimatedCarStickToGroundSmoothSpeedMin": {
+  "DebugMenuPath": "Car/Animated/Stick To Ground Smooth Factor Speed Min",
+  "Value": 25,
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "AnimatedCarStickToGroundSmoothSpeedMax": {
+  "DebugMenuPath": "Car/Animated/Stick To Ground Smooth Factor Speed Max",
+  "Value": 100,
+  "SliderMin": 0,
+  "SliderMax": 500
+ },
+ "AnimatedCarStickToGroundSmoothFactorMin": {
+  "DebugMenuPath": "Car/Animated/Stick To Ground Smooth Factor Min",
+  "Value": 0.75,
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "AnimatedCarStickToGroundSmoothFactorMax": {
+  "DebugMenuPath": "Car/Animated/Stick To Ground Smooth Factor Max",
+  "Value": 0.25,
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "DefaultStanceOption": {
+  "DebugMenuPath": "Car/Stance/DefaultOption",
+  "Value": 2,
+  "SliderMin": 0,
+  "SliderMax": 2
+ },
+ "AnimatedCameraStickToGroundSmoothFactor": {
+  "DebugMenuPath": "Camera/Animated/Stick To Ground Smooth Factor",
+  "Value": 0.75,
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "ParticleRainChangeRate": {
+  "DebugMenuPath": "Rain/Particle Rain Change Rate",
+  "Value": 0.07500000298023224,
+  "SliderMin": 0,
+  "SliderMax": 1
+ },
+ "NitroEnableUnderSteer": {
+  "Value": false,
+  "DebugMenuPath": "Car/Nitro/Enable Understeer When Nitro Active"
+ },
+ "FreeLookUseAutoSaveCamera": {
+  "Value": false,
+  "DebugMenuPath": "Camera/FreeLook/Use Auto Save Camera"
+ },
+ "FreeLookUseAutoLoadCamera": {
+  "Value": false,
+  "DebugMenuPath": "Camera/FreeLook/Use Auto Load Camera"
+ },
+ "FreeLookUseMouseLook": {
+  "Value": true,
+  "DebugMenuPath": "Camera/FreeLook/Use Mouse Look Camera on PC"
+ },
+ "KeepLTSOpenWhenComplete": {
+  "Value": false,
+  "DebugMenuPath": "Keep LTS Open After Last Event"
+ },
+ "EnableThreadSafeJobsAndFutures": {
+  "Value": false,
+  "DebugMenuPath": "Enable Threadsafe Jobs and Futures"
+ },
+ "NeonFrontScale": {
+  "x": 1.1200000047683716,
+  "y": 1.0,
+  "z": 2.25,
+  "DebugMenuPath": "Neon/Front/Scale",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 4.0
+ },
+ "NeonRearScale": {
+  "x": 0.949999988079071,
+  "y": 1.0,
+  "z": 2.359999895095825,
+  "DebugMenuPath": "Neon/Rear/Scale",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 4.0
+ },
+ "NeonSidesScale": {
+  "x": 2.5999999046325684,
+  "y": 1.0,
+  "z": 1.100000023841858,
+  "DebugMenuPath": "Neon/Sides/Scale",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 4.0
+ },
+ "NeonFrontOffset": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": 0.054999999701976776,
+  "DebugMenuPath": "Neon/Front/Offset",
+  "SliderMin": -2.0,
+  "SliderMax": 4.0
+ },
+ "NeonRearOffset": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": -0.05000000074505806,
+  "DebugMenuPath": "Neon/Rear/Offset",
+  "SliderMin": -2.0,
+  "SliderMax": 4.0
+ },
+ "NeonSidesOffset": {
+  "x": -0.18700000643730164,
+  "y": 0.0,
+  "z": 0.0,
+  "DebugMenuPath": "Neon/Sides/Offset",
+  "SliderMin": -2.0,
+  "SliderMax": 3.0
+ },
+ "NeonCutoffDistance": {
+  "Value": 10,
+  "DebugMenuPath": "Neon/Cutoff Distance",
+  "SliderMin": 0.10000000149011612,
+  "SliderMax": 1000
+ },
+ "NeonCutoffAngle": {
+  "Value": 25,
+  "DebugMenuPath": "Neon/Cutoff Angle",
+  "SliderMin": 0,
+  "SliderMax": 180
+ },
+ "NeonSpreadRate": {
+  "Value": 1,
+  "DebugMenuPath": "Neon/Spread Rate",
+  "SliderMin": 0.009999999776482582,
+  "SliderMax": 5
+ },
+ "NeonFalloffNear": {
+  "Value": 1,
+  "DebugMenuPath": "Neon/Falloff Near",
+  "SliderMin": 0.0010000000474974513,
+  "SliderMax": 10
+ },
+ "NeonFalloffFar": {
+  "Value": 1,
+  "DebugMenuPath": "Neon/Falloff Far",
+  "SliderMin": 0.0010000000474974513,
+  "SliderMax": 10
+ },
+ "NeonIntensity": {
+  "Value": 1,
+  "DebugMenuPath": "Neon/Intensity",
+  "SliderMin": 0,
+  "SliderMax": 10
+ },
+ "NeonGroundSampleDistance": {
+  "Value": 0,
+  "DebugMenuPath": "Neon/Ground Sample Distance",
+  "SliderMin": 4294967295,
+  "SliderMax": 5
+ },
+ "NeonFrontUVs": {
+  "x": 0.3450999855995178,
+  "y": 0.011699999682605267,
+  "z": 0.6549000144004822,
+  "w": 0.9883000254631042,
+  "DebugMenuPath": "Neon/Front/UVs",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "NeonRearUVs": {
+  "x": 0.9883000254631042,
+  "y": 0.011699999682605267,
+  "z": 0.6783999800682068,
+  "w": 0.9883000254631042,
+  "DebugMenuPath": "Neon/Rear/UVs",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "NeonLeftUVs": {
+  "x": 0.011699999682605267,
+  "y": 0.011699999682605267,
+  "z": 0.3215999901294708,
+  "w": 0.9883000254631042,
+  "DebugMenuPath": "Neon/Sides/Left UVs",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "NeonRightUVs": {
+  "x": 0.3215999901294708,
+  "y": 0.011699999682605267,
+  "z": 0.011699999682605267,
+  "w": 0.9883000254631042,
+  "DebugMenuPath": "Neon/Sides/Right UVs",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "NeonEnabledInThumbnails": {
+  "Value": true,
+  "DebugMenuPath": "Neon/Enable in thumbnails"
+ },
+ "NeonGroundHeightOffset": {
+  "Value": 0.05000000074505806,
+  "DebugMenuPath": "Neon/Ground Height Offset",
+  "SliderMin": 0,
+  "SliderMax": 0.20000000298023224
+ },
+ "NeonGroundHeightStartAngle": {
+  "Value": 15,
+  "DebugMenuPath": "Neon/Ground Height Start Angle",
+  "SliderMin": 0,
+  "SliderMax": 90
+ },
+ "NeonGroundHeightMaxAngle": {
+  "Value": 18,
+  "DebugMenuPath": "Neon/Ground Height Max Angle",
+  "SliderMin": 0,
+  "SliderMax": 90
+ },
+ "ShouldCrashWhenThreadLocked": {
+  "Value": true,
+  "DebugMenuPath": "Crash when Suspend causes threadlock"
+ },
+ "TimeoutSecondsBeforeCrashing": {
+  "Value": 8,
+  "DebugMenuPath": "Timeout in seconds before Suspend threadlock crashes",
+  "SliderMin": 0,
+  "SliderMax": 60
+ },
+ "FlipAllTimePerCard": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "FlipAll/TimePerCard",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "FlipAllScrollDelay": {
+  "Value": 0.20000000298023224,
+  "DebugMenuPath": "FlipAll/ScrollDelay",
+  "SliderMin": 0.0,
+  "SliderMax": 1.0
+ },
+ "CopHudEscapeDistanceWarningTime": {
+  "Value": 15.0,
+  "DebugMenuPath": "UI/COPS/Escape Distance Warning",
+  "SliderMin": 0.0,
+  "SliderMax": 40.0
+ },
+ "OpponentMarkerNearDistanceThreshold": {
+  "Value": 140,
+  "DebugMenuPath": "UI/Opponent marker near distance threshold",
+  "SliderMin": 30,
+  "SliderMax": 200
+ },
+ "OpponentMarkerNearDistanceHysteresis": {
+  "Value": 10,
+  "DebugMenuPath": "UI/Opponent marker near distance hysteresis",
+  "SliderMin": 1,
+  "SliderMax": 20
+ },
+ "OfferPresentationCarRenderWidth": {
+  "Value": 1128,
+  "DebugMenuPath": "Offer Presentation/Car/Resolution/Width",
+  "SliderMin": 128,
+  "SliderMax": 2048
+ },
+ "OfferPresentationCarRenderHeight": {
+  "Value": 810,
+  "DebugMenuPath": "Offer Presentation/Car/Resolution/Height",
+  "SliderMin": 128,
+  "SliderMax": 2048
+ },
+ "OfferPresentationCarTurnSpeed": {
+  "Value": 3.0,
+  "DebugMenuPath": "Offer Presentation/Car/Auto Turn Speed",
+  "SliderMin": -20.0,
+  "SliderMax": 20.0
+ },
+ "OfferPresentationCarTurnPauseTime": {
+  "Value": 2.0,
+  "DebugMenuPath": "Offer Presentation/Car/Auto Turn Pause Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "OfferPresentationCarTurnEasingTime": {
+  "Value": 2.0,
+  "DebugMenuPath": "Offer Presentation/Car/Auto Turn Easing Time (s)",
+  "SliderMin": 0.0,
+  "SliderMax": 5.0
+ },
+ "OfferPresentationCarCameraLookAtHeight": {
+  "Value": -0.3499999940395355,
+  "DebugMenuPath": "Offer Presentation/Car/Camera Height",
+  "SliderMin": -1.0,
+  "SliderMax": 1.0
+ },
+ "OfferPresentationCarFov": {
+  "Value": 33.0,
+  "DebugMenuPath": "Offer Presentation/Car/FOV",
+  "SliderMin": 0.0,
+  "SliderMax": 120.0
+ },
+ "OfferPresentationCarMaxPitch": {
+  "Value": 25.0,
+  "DebugMenuPath": "Offer Presentation/Car/Max Pitch",
+  "SliderMin": -90.0,
+  "SliderMax": 90.0
+ },
+ "OfferPresentationCarMinPitch": {
+  "Value": 0.0,
+  "DebugMenuPath": "Offer Presentation/Car/Min Pitch",
+  "SliderMin": -90.0,
+  "SliderMax": 90.0
+ },
+ "OfferPresentationCarStartingPitch": {
+  "Value": 6.25,
+  "DebugMenuPath": "Offer Presentation/Car/Starting Camera Pitch",
+  "SliderMin": -90.0,
+  "SliderMax": 90.0
+ },
+ "OfferPresentationCarStartingRotation": {
+  "Value": -60.0,
+  "DebugMenuPath": "Offer Presentation/Car/Starting Camera Rotation",
+  "SliderMin": -180.0,
+  "SliderMax": 180.0
+ },
+ "OfferPresentationCarDistToCamera": {
+  "Value": 6.699999809265137,
+  "DebugMenuPath": "Offer Presentation/Car/Distance To Camera",
+  "SliderMin": 0.0,
+  "SliderMax": 20.0
+ }
+}
