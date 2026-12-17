@@ -254,11 +254,18 @@
       <section v-if="selist?.length > 0" class="panel">
         <header class="panel-head static"><h3>开启时间</h3><span class="panel-count">{{ selist.length }} 次</span></header>
         <div class="panel-body tight scrolly">
-          <div v-for="(seitem, i) in __list(selist)" :key="i" class="tl-item" :class="{ first: i == 0 }">
-            <div class="tl-date">{{ seitem[0] }}</div>
-            <div class="tl-main">{{ seitem[2] }} 天赛 · {{ seitem[3] ? '唯一赛事' : '第' + seitem[4] + '顺位' }}</div>
-            <div class="tl-sub">『{{ seitem[1] }}』</div>
-          </div>
+          <template v-for="(t, i) in __seTimeline(selist, cur_id)" :key="i">
+            <div v-if="t.vault" class="tl-item vault" title="日期为游戏数据导出日，赛事通常随之后几天的版本更新进入赛事库">
+              <div class="tl-date">{{ t.vault[0] }}</div>
+              <div class="tl-main">进赛事库 · {{ t.vault[1] == 'bounty' ? '赏金 ' + t.vault[4] + ' 档' : (t.vault[1] == 'story' ? '剧情' : '') }}<template v-if="t.vault[1] == 'bounty'">（{{ langMode == 2 ? t.vault[3] : t.vault[2] }}）</template><template v-else-if="t.vault[2]"> · {{ langMode == 2 ? t.vault[3] : t.vault[2] }}</template></div>
+              <div v-if="t.vault[6] || t.vault[5]" class="tl-sub">『{{ t.vault[6] || t.vault[5] }}』</div>
+            </div>
+            <div v-else class="tl-item" :class="{ first: t.se == selist[0] }">
+              <div class="tl-date">{{ t.se[0] }}</div>
+              <div class="tl-main">{{ t.se[2] }} 天赛 · {{ t.se[3] ? '唯一赛事' : '第' + t.se[4] + '顺位' }}</div>
+              <div class="tl-sub">『{{ t.se[1] }}』</div>
+            </div>
+          </template>
         </div>
       </section>
 
