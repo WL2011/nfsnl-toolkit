@@ -444,7 +444,7 @@
   "a": "Unlikely. Material-level input would be very tedious, materials change often, and frequent input and updates aren't practical for players. Some cars also have part structures unlike other cars of their class, which makes full support very hard, and a material input interface is a lot of work. In fact, one car's materials at one level are a small share of what the whole 108-car garage needs. Don't worry about it too much."
  },
  {
-  "q": "Can you simulate the blue 2 parts of the yellow dog, black horse and Ken's Fiesta?",
+  "q": "Can you simulate the blue 2 parts of the SRT8 Snoop, Mustang Razor and Fiesta (Ken)?",
   "a": "Not much point. These cars have unusual part structures that are hard to support. And choosing blue 2 or blue 3 makes no difference to the final resources (scrap, cash, materials), since you'll swap to the top parts like purple 4 or gold 5 and fill those with materials anyway."
  },
  {
