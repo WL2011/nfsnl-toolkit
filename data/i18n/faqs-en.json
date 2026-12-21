@@ -180,10 +180,6 @@
   "a": "Your save on the server is what counts. Progress on your device is only a local save until it's uploaded. A rollback goes back to an earlier save: upload manually before a key action, and if the result isn't what you wanted (a hard event failed, a farming race accidentally won, unwanted crate contents), go back to the earlier save before the game auto-uploads, and play it again. It works by clearing the local save: on Android, clear the game's app data and reconnect to download the server save; on iOS, delete the game (which deletes its data) and reinstall; or switch devices, which downloads the old server save."
  },
  {
-  "q": "Which car is \"the snake\"? What nicknames do cars have?",
-  "a": "Chinese players' nicknames (meaning in brackets):\nViper GTS: snake, \"gold-part farming car\"\nAE86: tofu car\nSupra: pork chop, Bull Demon King\nMustang Razor: black horse\nCamaro Z/28: Bumblebee\nGT500: Shelby, Cobra\nShelby GT500 (Snoop) / SRT8 Snoop: green dog / yellow dog\nHellcat: cat\nGiulia Quadrifoglio: four-leaf clover\nDiablo SV: big pineapple, monster\nTime Attaxi: taxi\nGazella GT: antelope\nCorvette Z06 (C7): Wuling\nGT-R R35: \"chicken kicks duck\" (GT-R)\nF132: tractor\nXJ220: catfish\nMurciélago: bat\nHuracán: hurricane, little bull\nHuayra: wind god, \"black-part farming car\"\nC-X75: ultimate jaguar\nAventador: big bull\n911 GT2 RS: widowmaker\nVeneno: poison\nCentenario: centenary\nCCX: kebab\nLaFerrari: F70\nP1: fart king\nOne:1: Wangwang\nRegera: ruler\nLa Voiture Noire: LVN, black car\nVenom GT: venom\nBolide: fireball\nExorcist: exorcist\nSesto Elemento: sixth element\nValkyrie: valkyrie\nDB5: 007\nIntensa Emozione: IE\nUrus: gourd flute"
- },
- {
   "q": "What are the (old) three gods?",
   "a": "Usually the LaFerrari, P1 and 918."
  },

@@ -603,6 +603,8 @@ const DATA_INJECT = {
     + `;(function(c){ex.seCovers={};Object.keys(c).forEach(function(k){var id=/^[0-9]+$/.test(k)?+k:res(k);if(id!==undefined)ex.seCovers[id]=c[k]})})(${JSON.stringify(coverUrls(ovr.seCovers || {}))})`
     + `;ex.carVault=${JSON.stringify(carVault())}`
     + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.sesNew || {})))},${noMeta(ovr.activity)});`,
+  // faqsCut: mini program FAQs to drop, by question (data/i18n/faqs-en.json follows the list after the cut)
+  'data/faqs.js': `;(function(ex,cut){ex.faqs=ex.faqs.filter(function(f){return cut.indexOf(f.q)<0})})(module.exports,${JSON.stringify(ovr.faqsCut || [])});`,
   // game version notes the mini program does not have yet, put before the existing ones (the list is newest first);
   // versinfoCut: sentences to remove from a version's notes, then the trailing blank lines
   'data/vers.js': `;(function(ex,add,cut){var o={};Object.keys(add).forEach(function(v){if(!(v in ex.versinfo))o[v]=add[v]});`
