@@ -582,6 +582,8 @@ const DATA_INJECT = {
     + `})(module.exports.cars,${noMeta(ovr.cars)},${JSON.stringify(ovr.images || {})},${JSON.stringify(JSON.parse(noMeta(ovr.carNames || {})))});`
     // newCars: the activity page's 即将登场新车, replaced by the unreleased cars found in the game data
     + `;if(${JSON.stringify(ovr.newCars || null)})module.exports.new_cars=${JSON.stringify(ovr.newCars || [])};`,
+  // npcs: [zh, SE car id, en, image] — the characters met in that special event only, names and portraits from the game
+  'data/npcs.js': ovr.npcs ? `;module.exports.npcs=${JSON.stringify(ovr.npcs)};` : '',
   // ses: full SE entries decoded from the game data (shape of data/ses.js), used while the mini program has none
   // for that car (or, with replace: true, instead of the mini program's when that one is an event the game no longer
   // runs); they replace a sesX stub.

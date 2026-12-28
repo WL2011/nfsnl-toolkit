@@ -224,8 +224,8 @@
         <div class="panel-body tight npc-grid">
           <template v-for="(item, index) in npcs" :key="index">
             <div v-if="item[1] == cur_id" class="npc">
-              <img :src="ImageUrl + 'npcs/' + index + '.jpg'" alt="" loading="lazy">
-              <span>{{ item[0] }}</span>
+              <img :src="item[3]" alt="" loading="lazy">
+              <span>{{ langMode == 2 ? item[2] : item[0] }}</span>
             </div>
           </template>
         </div>
