@@ -644,6 +644,8 @@ for (let i = 0; i < ms.length; i++) {
   // drop what follows each define (auto-registration `require("pages/x/x.js")`, __wxRoute bookkeeping);
   // the runtime registers pages itself
   body = body.slice(0, body.lastIndexOf('});') + 3) + '\n';
+  // UGR round numbers on the car page: 廿九 / 卅一 -> 二十九 / 三十一
+  if (modName === 'pages/car/car.js') body = body.replace(/"([廿卅])([一二三四五六七八九]?)"/g, (m, t, u) => `"${t === '廿' ? '二十' : '三十'}${u}"`);
   if (DATA_INJECT[modName]) { const at = body.lastIndexOf('});'); body = body.slice(0, at) + DATA_INJECT[modName] + '\n' + body.slice(at); }
   modOut += body.trim() + '\n';
 }
