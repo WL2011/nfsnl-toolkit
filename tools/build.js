@@ -604,7 +604,14 @@ const DATA_INJECT = {
     + `ex.activity.unshift({ver:a.ver,acts:a.acts.map(function(x){return x.cars===undefined?x:Object.assign({},x,{cars:res(x.cars)})})})})`
     + `;(function(c){ex.seCovers={};Object.keys(c).forEach(function(k){var id=/^[0-9]+$/.test(k)?+k:res(k);if(id!==undefined)ex.seCovers[id]=c[k]})})(${JSON.stringify(coverUrls(ovr.seCovers || {}))})`
     + `;ex.carVault=${JSON.stringify(carVault())}`
-    + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.sesNew || {})))},${noMeta(ovr.activity)});`,
+    + `})(module.exports,${JSON.stringify(JSON.parse(noMeta(ovr.sesNew || {})))},${noMeta(ovr.activity)});`
+    // the schedule's dates are UTC days (an event starts at 00:00 UTC): show the current schedule, and the SE dates in it,
+    // as the visitor's local date; the UTC day stays in act.utc
+    + `;(function(ex){var p=function(n){return(n<10?"0":"")+n};`
+    + `var loc=function(d){var x=new Date(Date.parse(d));return isNaN(x)?d:x.getFullYear()+"-"+p(x.getMonth()+1)+"-"+p(x.getDate())};var se={};`
+    + `ex.activity[0].acts=ex.activity[0].acts.map(function(a){if(a.type<2)se[a.Date]=1;return Object.assign({},a,{utc:a.Date,Date:loc(a.Date)})});`
+    + `Object.keys(ex.sesNew).forEach(function(v){ex.sesNew[v].events.forEach(function(e){if(se[e.Date])e.Date=loc(e.Date)})})`
+    + `})(module.exports);`,
   // faqsCut: mini program FAQs to drop, by question (data/i18n/faqs-en.json follows the list after the cut);
   // faqsFix: text replacements [from, to] in a FAQ's question and answer, by its original question
   'data/faqs.js': `;(function(ex,cut,fix){ex.faqs=ex.faqs.filter(function(f){return cut.indexOf(f.q)<0});`
@@ -648,6 +655,21 @@ for (let i = 0; i < ms.length; i++) {
   body = body.slice(0, body.lastIndexOf('});') + 3) + '\n';
   // UGR round numbers on the car page: 廿九 / 卅一 -> 二十九 / 三十一
   if (modName === 'pages/car/car.js') body = body.replace(/"([廿卅])([一二三四五六七八九]?)"/g, (m, t, u) => `"${t === '廿' ? '二十' : '三十'}${u}"`);
+  // home page ticker 今天 / 明天 / …: by the visitor's local date; an event stays until it really ends (start + days, in UTC)
+  if (modName === 'pages/index/index.js') {
+    const i = body.indexOf('for(var U=e.activity[0].acts'), j = body.indexOf('}catch(t){}B.setData(', i);
+    if (i < 0 || j < 0) throw new Error('index.js: activity ticker not found');
+    body = body.slice(0, i) + `var D=864e5,now=Date.now(),day=function(x){x=new Date(x);return Math.round(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())/D)},n0=day(now),G=[];`
+      + `e.activity[0].acts.forEach(function(x){var s=Date.parse(x.utc||x.Date),n=x.days||1;if(s+n*D<=now)return;`
+      + `var one=x.type<3&&x.type!==1,txt="：["+e.ActivityType[x.type]+"]"+(one?t.cars[x.cars].ShortName:""),f=Math.max(0,day(s)-n0),l=day(s+(n-1)*D)-n0;`
+      + `(l>f?[f,l]:[f]).forEach(function(k){var m=_[k]+txt;if(k>3||G.some(function(g){return g[1].msg===m}))return;G.push([k,one?{msg:m,id:x.cars}:{msg:m}])})});`
+      + `G.sort(function(a,b){return a[0]-b[0]}).forEach(function(g){W.push(g[1])});` + body.slice(j);
+  }
+  // activity page: an event is over when it really ends, not when its first day is
+  if (modName === 'pages/activity/activity.js') {
+    if (!body.includes('IsPassed:w<=u')) throw new Error('activity.js: IsPassed not found');
+    body = body.replace('IsPassed:w<=u', 'IsPassed:Date.parse(g[y].utc||g[y].Date)+864e5*(g[y].days||1)<=Date.now()');
+  }
   if (DATA_INJECT[modName]) { const at = body.lastIndexOf('});'); body = body.slice(0, at) + DATA_INJECT[modName] + '\n' + body.slice(at); }
   modOut += body.trim() + '\n';
 }
